@@ -7,8 +7,8 @@ echo ========================================
 echo.
 
 REM Configurar rutas (AJUSTAR SEGUN TU INSTALACION)
-set CPLEX_LIB_PATH=C:\Program Files\IBM\ILOG\CPLEX_Studio_Community2212\cplex\bin\x64_win64
-set CPLEX_JAR_PATH=C:\Program Files\IBM\ILOG\CPLEX_Studio_Community2212\cplex\lib\cplex.jar
+set CPLEX_LIB_PATH=C:\Program Files\IBM\ILOG\CPLEX_Studio2211\cplex\bin\x64_win64
+set CPLEX_JAR_PATH=C:\Program Files\IBM\ILOG\CPLEX_Studio2211\cplex\lib\cplex.jar
 
 echo [1/3] Compilando codigo...
 javac -cp "lib\commons-math3-3.6.1.jar;%CPLEX_JAR_PATH%;ecj" -d bin src/model/*.java src/terminals/*.java src/functions/*.java

@@ -16,7 +16,7 @@ if not exist ".env" (
         echo # ================================================================
         echo.
         echo # Ruta de instalación de CPLEX ^(bibliotecas nativas^)
-        echo CPLEX_LIB_PATH=C:\Program Files\IBM\ILOG\CPLEX_Studio_Community2212\cplex\bin\x64_win64
+        echo CPLEX_LIB_PATH=C:\Program Files\IBM\ILOG\CPLEX_Studio2211\cplex\bin\x64_win64
         echo.
         echo # Archivo JAR de CPLEX
         echo CPLEX_JAR_NAME=cplex.jar
