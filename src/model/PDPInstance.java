@@ -426,7 +426,7 @@ public class PDPInstance {
 
     //RESTRICCION QUE VERIFICA QUE LA CARGA DE CADA CAMION NO SE VEA SUPERADA EN NINGUN PUNTO DE LA RUTA (AL AGREGAR UN NODO)
     private boolean intermediateRestriction(Integer routeIndex, Integer node, Integer position) {
-
+        //position ES EL INDICE QUE OCUPARA EL NODO NUEVO EN LA RUTA
 
         //SE OBTIENEN LAS CARGAS DEL VEHICULO  EN CADA NODO
         List<Float> vehicleLoadNodes = this.currentVehiclesLoadNodes.get(routeIndex);
@@ -435,19 +435,21 @@ public class PDPInstance {
         //SE OBTIENE LA CARGA A ENTREGAR DEL NUEVO NODO
         Float deliveryQuantity = this.deliveryQuantities.get(node - 1);
 
-        //SE VERIFICA QUE LA CARGA A RECOGER NO SUPERE LA CAPACIDAD DEL VEHICULO
-        for (int i = position; i < vehicleLoadNodes.size(); i++) {
-            if (vehicleLoadNodes.get(i) + pickupQuantity > this.vehicleCapacity) {
-                return false;
-            }
-
-
-        }
-
-
-        //SE VERIFICA QUE LA CARGA A ENTREGAR NO SUPERE LA CAPACIDAD DEL VEHICULO EN CADA NODO QUE VISITA
+        //ANTES DEL NODO NUEVO EL VEHICULO LLEVA ADEMAS LA ENTREGA DE ESE NODO
         for (int i = 0; i < position; i++) {
             if (vehicleLoadNodes.get(i) + deliveryQuantity > this.vehicleCapacity) {
+                return false;
+            }
+        }
+
+        //AL SALIR DEL NODO NUEVO: CARGA CON QUE LLEGA (INCLUIDA SU ENTREGA) - ENTREGA + RECOGIDA
+        if (vehicleLoadNodes.get(position - 1) + pickupQuantity > this.vehicleCapacity) {
+            return false;
+        }
+
+        //DESPUES DEL NODO NUEVO EL VEHICULO LLEVA ADEMAS LA RECOGIDA DE ESE NODO
+        for (int i = position; i < vehicleLoadNodes.size(); i++) {
+            if (vehicleLoadNodes.get(i) + pickupQuantity > this.vehicleCapacity) {
                 return false;
             }
         }
@@ -540,7 +542,7 @@ public class PDPInstance {
                     if (cost < bestCost
                             && pickupRestriction(routeIndex, notVisitedNode)
                             && deliveryRestriction(routeIndex, notVisitedNode)
-                            && intermediateRestriction(routeIndex, notVisitedNode, route.size() - 2)
+                            && intermediateRestriction(routeIndex, notVisitedNode, route.size() - 1)
                     ) {
                         bestCost = cost;
                         bestNeighbor = notVisitedNode;
@@ -728,7 +730,7 @@ public class PDPInstance {
                     if (cost > worstCost
                             && pickupRestriction(routeIndex, notVisitedNode)
                             && deliveryRestriction(routeIndex, notVisitedNode)
-                            && intermediateRestriction(routeIndex, notVisitedNode, route.size() - 2)
+                            && intermediateRestriction(routeIndex, notVisitedNode, route.size() - 1)
                     ) {
                         worstCost = cost;
                         bestNeighbor = notVisitedNode;
@@ -1109,81 +1111,17 @@ public class PDPInstance {
     }
 
     public boolean best_move() {
-        resetLastchanges();
-        if (optimal) {
-            return false;
-        }
-        if (routes.size() < 2) {
-            return false;
-        }
-
-        double bestCost = this.totalCost;
-        boolean bestCheck = false;
-        List<ArrayList<Integer>> routesCopy = getRoutesCopy();
-        List<ArrayList<Integer>> routesCopy2 = getRoutesCopy();
-        List<ArrayList<Integer>> bestRoutes = getRoutesCopy();
-
-        for (int i = 0; i < routesCopy.size(); i++) {
-            ArrayList<Integer> routeFrom = routesCopy2.get(i);
-
-            for (int j = 1; j < routeFrom.size() - 1; j++) {
-                routeFrom = routesCopy.get(i);
-
-                Integer node = routeFrom.get(j);
-                routeFrom.remove(j);
-                if (routeFrom.size() <= 2) {
-                    routesCopy2.remove(i);
-                }
-
-
-                for (int k = 0; k < routesCopy2.size() + 1; k++) {
-
-                    List<ArrayList<Integer>> routesCopy3 = getRoutesCopy(routesCopy2);
-                    //System.out.printf("i: %d j: %d k: %d routeCopySize: %d\n",i,j,k,routesCopy2.size());
-
-                    ArrayList<Integer> routeTo;
-                    if (k == routesCopy2.size()) {
-                        routeTo = createNewRoute();
-                        routesCopy3.add(routeTo);
-                    } else {
-                        routeTo = routesCopy3.get(k);
-                    }
-
-                    for (int l = 1; l < routeTo.size(); l++) {
-                        //System.out.printf("i: %d j: %d k: %d l: %d routeToSize: %d\n",i,j,k,l,routeTo.size());
-                        routeTo.add(l, node);
-
-                        List<Float> currentDeliveryQuantities = getCurrentDeliveryQuantitiesFromRoutes(routesCopy3);
-                        List<Float> currentPickupQuantities = getCurrentPickupQuantitiesFromRoutes(routesCopy3);
-                        List<ArrayList<Float>> currentLoadNodes = getCurrentLoadNodesFromRoutes(routesCopy3);
-                        double cost = getTotalCostFromRoutes(routesCopy3);
-                        if (cost < bestCost && deliveryRestriction(currentDeliveryQuantities) && pickupRestriction(currentPickupQuantities) && intermediateRestriction(currentLoadNodes)) {
-                            bestCost = cost;
-                            bestRoutes = getRoutesCopy(routesCopy3);
-                            bestCheck = true;
-                        }
-                        routeTo.remove(l);
-                    }
-                }
-                routesCopy2 = getRoutesCopy();
-            }
-
-        }
-
-        List<Float> currentDeliveryQuantities = getCurrentDeliveryQuantitiesFromRoutes(bestRoutes);
-        List<Float> currentPickupQuantities = getCurrentPickupQuantitiesFromRoutes(bestRoutes);
-        List<ArrayList<Float>> currentLoadNodes = getCurrentLoadNodesFromRoutes(bestRoutes);
-        this.setCurrentDeliveryQuantities(currentDeliveryQuantities);
-        this.setCurrentPickupQuantities(currentPickupQuantities);
-        this.setCurrentVehiclesLoadNodes(currentLoadNodes);
-        this.setTotalCost(bestCost);
-        this.setRoutes(bestRoutes);
-        lastChange = true;
-
-        return bestCheck;
+        return relocateNode(true);
     }
 
     public boolean worst_move() {
+        return relocateNode(false);
+    }
+
+    //REUBICA UN CLIENTE EN OTRA POSICION DE CUALQUIER RUTA (O EN UNA RUTA NUEVA).
+    //ENTRE TODAS LAS REUBICACIONES FACTIBLES APLICA LA DE MENOR COSTO (improve = true)
+    //O LA DE MAYOR COSTO (improve = false), SIEMPRE QUE MEJORE (O EMPEORE) EL COSTO ACTUAL.
+    private boolean relocateNode(boolean improve) {
         resetLastchanges();
         if (optimal) {
             return false;
@@ -1191,71 +1129,57 @@ public class PDPInstance {
         if (routes.size() < 2) {
             return false;
         }
-        double worstCost = this.totalCost;
-        boolean bestCheck = false;
 
-        List<ArrayList<Integer>> routesCopy = getRoutesCopy();
-        List<ArrayList<Integer>> worstRoutes = getRoutesCopy();
+        double selectedCost = this.totalCost;
+        List<ArrayList<Integer>> selectedRoutes = null;
 
-        for (int i = 0; i < routesCopy.size(); i++) {
-            ArrayList<Integer> routeFrom = routesCopy.get(i);
-
-            for (int j = 1; j < routeFrom.size() - 1; j++) {
-                routeFrom = routesCopy.get(i);
-                Integer node = routeFrom.get(j);
-                routeFrom.remove(j);
-                if (routeFrom.size() <= 2) {
-                    routesCopy.remove(i);
+        for (int i = 0; i < this.routes.size(); i++) {
+            for (int j = 1; j < this.routes.get(i).size() - 1; j++) {
+                //SOLUCION SIN EL CLIENTE QUE SE REUBICA
+                List<ArrayList<Integer>> routesWithoutNode = getRoutesCopy();
+                Integer node = routesWithoutNode.get(i).remove(j);
+                if (routesWithoutNode.get(i).size() <= 2) {
+                    routesWithoutNode.remove(i);
                 }
 
-
-                for (int k = 0; k < routesCopy.size() + 1; k++) {
-
-                    List<ArrayList<Integer>> routesCopy2 = getRoutesCopy(routesCopy);
-                    //System.out.printf("i: %d j: %d k: %d routeCopySize: %d\n",i,j,k,routesCopy2.size());
-
+                for (int k = 0; k < routesWithoutNode.size() + 1; k++) {
+                    List<ArrayList<Integer>> candidate = getRoutesCopy(routesWithoutNode);
                     ArrayList<Integer> routeTo;
-                    if (k == routesCopy.size()) {
+                    if (k == routesWithoutNode.size()) {
                         routeTo = createNewRoute();
-                        routesCopy2.add(routeTo);
+                        candidate.add(routeTo);
                     } else {
-                        routeTo = routesCopy2.get(k);
+                        routeTo = candidate.get(k);
                     }
 
                     for (int l = 1; l < routeTo.size(); l++) {
-                        //System.out.printf("i: %d j: %d k: %d l: %d routeToSize: %d\n",i,j,k,l,routeTo.size());
                         routeTo.add(l, node);
 
-                        List<Float> currentDeliveryQuantities = getCurrentDeliveryQuantitiesFromRoutes(routesCopy2);
-                        List<Float> currentPickupQuantities = getCurrentPickupQuantitiesFromRoutes(routesCopy2);
-                        List<ArrayList<Float>> currentLoadNodes = getCurrentLoadNodesFromRoutes(routesCopy2);
-                        double cost = getTotalCostFromRoutes(routesCopy2);
-                        if (cost > worstCost && deliveryRestriction(currentDeliveryQuantities) && pickupRestriction(currentPickupQuantities) && intermediateRestriction(currentLoadNodes)) {
-                            worstCost = cost;
-                            worstRoutes = getRoutesCopy(routesCopy2);
-                            bestCheck = true;
+                        double cost = getTotalCostFromRoutes(candidate);
+                        boolean better = improve ? cost < selectedCost : cost > selectedCost;
+                        if (better
+                                && deliveryRestriction(getCurrentDeliveryQuantitiesFromRoutes(candidate))
+                                && pickupRestriction(getCurrentPickupQuantitiesFromRoutes(candidate))
+                                && intermediateRestriction(getCurrentLoadNodesFromRoutes(candidate))) {
+                            selectedCost = cost;
+                            selectedRoutes = getRoutesCopy(candidate);
                         }
                         routeTo.remove(l);
                     }
                 }
-                routesCopy = getRoutesCopy();
             }
-
         }
 
-        List<Float> currentDeliveryQuantities = getCurrentDeliveryQuantitiesFromRoutes(worstRoutes);
-        List<Float> currentPickupQuantities = getCurrentPickupQuantitiesFromRoutes(worstRoutes);
-        List<ArrayList<Float>> currentLoadNodes = getCurrentLoadNodesFromRoutes(worstRoutes);
-        this.setCurrentDeliveryQuantities(currentDeliveryQuantities);
-        this.setCurrentPickupQuantities(currentPickupQuantities);
-        this.setCurrentVehiclesLoadNodes(currentLoadNodes);
-        this.setTotalCost(worstCost);
-        this.setRoutes(worstRoutes);
-
-
+        if (selectedRoutes != null) {
+            this.setCurrentDeliveryQuantities(getCurrentDeliveryQuantitiesFromRoutes(selectedRoutes));
+            this.setCurrentPickupQuantities(getCurrentPickupQuantitiesFromRoutes(selectedRoutes));
+            this.setCurrentVehiclesLoadNodes(getCurrentLoadNodesFromRoutes(selectedRoutes));
+            this.setTotalCost(selectedCost);
+            this.setRoutes(selectedRoutes);
+        }
         lastChange = true;
 
-        return bestCheck;
+        return selectedRoutes != null;
     }
 
     private void resetLastchanges() {
@@ -1399,7 +1323,8 @@ public class PDPInstance {
             }
 
             for (int i = 1; i < n; i++) {
-                cplex.addEq(cplex.sum(SumYij[i], NegativeSumYji[i]), d.get(i - 1));
+                //CARGA POR ENTREGAR: LO QUE LLEGA AL CLIENTE MENOS LO QUE SALE ES SU ENTREGA
+                cplex.addEq(cplex.sum(SumYij[i], NegativeSumYji[i]), -d.get(i - 1));
             }
 
             //sum zij -sum zji = 0 para cada j en C
@@ -1426,7 +1351,8 @@ public class PDPInstance {
             }
 
             for (int i = 1; i < n; i++) {
-                cplex.addEq(cplex.sum(SumZji[i], NegativeSumZij[i]), p.get(i - 1));
+                //CARGA RECOGIDA: LO QUE SALE DEL CLIENTE MENOS LO QUE LLEGA ES SU RECOGIDA
+                cplex.addEq(cplex.sum(SumZji[i], NegativeSumZij[i]), -p.get(i - 1));
             }
 
             //yij + zij < Qxij para cada i,i i distinto de j
@@ -1439,17 +1365,7 @@ public class PDPInstance {
                 }
             }
 
-            double[][] startValues = transformSolutionToCplexFormat();
-
-            IloNumVar[] startVar = new IloIntVar[n * n];
-            double[] startVal = new double[n * n];
-            for (int i = 0, idx = 0; i < n; ++i)
-                for (int j = 0; j < n; ++j) {
-                    startVar[idx] = x[i][j];
-                    startVal[idx] = startValues[i][j];
-                    ++idx;
-                }
-            cplex.addMIPStart(startVar, startVal, IloCplex.MIPStartEffort.SolveMIP);
+            addCurrentSolutionAsMIPStart(cplex, x, n);
             cplex.setParam(IloCplex.Param.ClockType, 1);
             cplex.setParam(IloCplex.Param.TimeLimit, 3);
             cplex.setParam(IloCplex.Param.Simplex.Display, 0);
@@ -1541,8 +1457,9 @@ public class PDPInstance {
         List<Float> p = this.getPickupQuantities();
         Float Q = this.getVehicleCapacity();
 
+        IloCplex cplex = null;
         try {
-            IloCplex cplex = new IloCplex();
+            cplex = new IloCplex();
             cplex.setOut(null);
             //variables
             IloIntVar[][] x = new IloIntVar[n][];
@@ -1619,7 +1536,8 @@ public class PDPInstance {
             }
 
             for (int i = 1; i < n; i++) {
-                cplex.addEq(cplex.sum(SumYij[i], NegativeSumYji[i]), d.get(i - 1));
+                //CARGA POR ENTREGAR: LO QUE LLEGA AL CLIENTE MENOS LO QUE SALE ES SU ENTREGA
+                cplex.addEq(cplex.sum(SumYij[i], NegativeSumYji[i]), -d.get(i - 1));
             }
 
             //sum zij -sum zji = 0 para cada j en C
@@ -1646,7 +1564,8 @@ public class PDPInstance {
             }
 
             for (int i = 1; i < n; i++) {
-                cplex.addEq(cplex.sum(SumZji[i], NegativeSumZij[i]), p.get(i - 1));
+                //CARGA RECOGIDA: LO QUE SALE DEL CLIENTE MENOS LO QUE LLEGA ES SU RECOGIDA
+                cplex.addEq(cplex.sum(SumZji[i], NegativeSumZij[i]), -p.get(i - 1));
             }
 
             //yij + zij < Qxij para cada i,i i distinto de j
@@ -1659,17 +1578,7 @@ public class PDPInstance {
                 }
             }
 
-            double[][] startValues = transformSolutionToCplexFormat();
-
-            IloNumVar[] startVar = new IloIntVar[n * n];
-            double[] startVal = new double[n * n];
-            for (int i = 0, idx = 0; i < n; ++i)
-                for (int j = 0; j < n; ++j) {
-                    startVar[idx] = x[i][j];
-                    startVal[idx] = startValues[i][j];
-                    ++idx;
-                }
-            cplex.addMIPStart(startVar, startVal, IloCplex.MIPStartEffort.SolveMIP);
+            addCurrentSolutionAsMIPStart(cplex, x, n);
             cplex.setParam(IloCplex.Param.ClockType, 1);
             // USAR EL LIMITE DE TIEMPO PARAMETRIZADO
             cplex.setParam(IloCplex.Param.TimeLimit, timeLimitSeconds);
@@ -1728,13 +1637,11 @@ public class PDPInstance {
                     if (this.optimal) {
                         //System.out.println("Optimal: " + totalCost);
                     }
-                    cplex.end();
                     //System.out.println("cplex.end");
                     cplexLastChange = true;
                     return timeUsed; // Retornar tiempo usado
 
                 } else {
-                    cplex.end();
                     cplexLastChange = false;
                     return timeUsed; // Retornar tiempo usado aunque no mejore
                 }
@@ -1742,15 +1649,40 @@ public class PDPInstance {
             } else {
                 double timeUsed = cplex.getCplexTime() - start;
                 //System.out.println("problem not solved");
-                cplex.end();
                 return timeUsed; // Retornar tiempo usado aunque no resuelva
             }
 
         } catch (IloException exc) {
             exc.printStackTrace();
             return 0.0; // En caso de error, retornar 0
+        } finally {
+            if (cplex != null) {
+                cplex.end();
+            }
         }
 
+    }
+
+    //ENTREGA A CPLEX LA SOLUCION ACTUAL COMO PUNTO DE PARTIDA, SOLO SI ES COMPLETA.
+    //UNA SOLUCION PARCIAL NO CUMPLE LAS RESTRICCIONES DE VISITA Y CPLEX LA DESCARTA.
+    private void addCurrentSolutionAsMIPStart(IloCplex cplex, IloIntVar[][] x, int n) throws IloException {
+        if (!this.notVisited.isEmpty()) {
+            return;
+        }
+        double[][] startValues = transformSolutionToCplexFormat();
+        IloNumVar[] startVar = new IloNumVar[n * (n - 1)];
+        double[] startVal = new double[n * (n - 1)];
+        int idx = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (i != j) {
+                    startVar[idx] = x[i][j];
+                    startVal[idx] = startValues[i][j];
+                    idx++;
+                }
+            }
+        }
+        cplex.addMIPStart(startVar, startVal, IloCplex.MIPStartEffort.SolveMIP);
     }
 
     //TRANSFORMAR SOLUCION DESDE FORMATO pdp A FORMATO CPLEX
@@ -1775,7 +1707,7 @@ public class PDPInstance {
         int n = this.costMatrix.size();
         List<ArrayList<Integer>> routes = new ArrayList<>();
         for (int i = 0; i < n; i++) {
-            if (solution[0][i] == 1) {
+            if (Math.round(solution[0][i]) == 1) {
                 ArrayList<Integer> route = new ArrayList<>();
                 route.add(0);
                 route.add(i);
@@ -1792,6 +1724,9 @@ public class PDPInstance {
                             j = k;
                             end = true;
                         }
+                    }
+                    if (!end) {
+                        throw new IllegalStateException("La solucion de CPLEX no cierra la ruta en el nodo " + j);
                     }
                 }
                 routes.add(route);

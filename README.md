@@ -180,6 +180,16 @@ python scripts/analisis/verificar_presupuesto.py --pct 0.10 <detailed.csv>   # c
   Capítulo 5 del trabajo de graduación. Corregido el 2026-12-13: el estado es por hilo de
   evaluación, los registros llevan la columna `EvalId` y `scripts/analisis/verificar_presupuesto.py`
   lo comprueba fila a fila (los registros antiguos no pasan esa comprobación; los nuevos sí).
+- Los resultados de `out/results/` (abril de 2026) se obtuvieron además con cinco defectos
+  corregidos el 2026-12-13 en `PDPInstance.java`: (1) la verificación de capacidad al insertar un
+  cliente omitía un arco, y las heurísticas podían dejar rutas sobrecargadas; (2) el modelo exacto
+  tenía los flujos de carga orientados al revés (verificaba la ruta recorrida en sentido inverso;
+  con costos simétricos el costo es el mismo); (3) al leer la solución de CPLEX se descartaba una
+  ruta si el arco de salida del depósito venía como 0,9999999999; (4) `best_move` y `worst_move` no
+  evaluaban todas las reubicaciones; (5) la solución inicial entregada a CPLEX se rechazaba siempre
+  que era parcial, y ahora solo se entrega si es completa. Los ocho óptimos de referencia no
+  cambian. `scripts/linux/run_pruebas.sh` comprueba estos puntos con un verificador independiente
+  y no escribe en `out/`.
 - Semillas: los resultados de abril de 2026 usaron `seed = time` y la semilla numérica no quedó
   registrada (`Semillas.csv` solo dice `time`). Desde el 2026-12-13, `run_experiment` pasa semillas
   numéricas: la repetición `j` del grupo `G` usa `EXPERIMENT_SEED + 100*G + 6*j + k` en el hilo
