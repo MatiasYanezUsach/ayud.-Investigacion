@@ -239,7 +239,9 @@ public class PDPProblemEvo extends GPProblem implements SimpleProblemForm {
                 currentProfit = auxData.get(i).getPDPInstance().getTotalCost() + pdp.getNotVisited().size()*pdp.getMaxCost();//solución obtenida
 
                 //double
-                bestProfit = Best_Profit(auxData.get(i).getInstance());//Optimo o Mejor solución conocida
+                // Variable local: el campo estático bestProfit lo compartían los hilos de
+                // evaluación y otro hilo podía cambiarlo antes de calcular el acierto.
+                double bestProfit = Best_Profit(auxData.get(i).getInstance());//Optimo o Mejor solución conocida
                 instanceRelativeError = Relative_Error(auxData.get(i).getInstance());//Error Relativo
 
 
@@ -258,11 +260,13 @@ public class PDPProblemEvo extends GPProblem implements SimpleProblemForm {
                 //if((duracion/1000)>3) {	instanceRelativeError=1;	}//penalizacion por tiempo excesivo, en casos de prueba
 
                 //[Generation] [Individual ID] [Exec Time] [Profit] [Optimal] [Rel Error Optimus] [Depth] [Tree Size] [Max Nodes] [Rel Error Nodes] [Fitness] [Hits]
-                state.output.print(state.generation + " " + gpind + " ", RESULTS_FILE);
-                state.output.print(duracion + " ", RESULTS_FILE);
-                state.output.print(currentProfit + " " + bestProfit + " " + instanceRelativeError + " ", RESULTS_FILE);
-                state.output.print(alturaArbol + " " + tamanoArbol + " " + IND_IDEAL_NODES + " " + ERL + " ", RESULTS_FILE);
-                state.output.println(( POND_ERP*instanceRelativeError + POND_ERL*ERL+ " " + hits), RESULTS_FILE);
+                // Una sola escritura por línea: con varios hilos de evaluación, las
+                // escrituras parciales de distintos individuos se intercalaban.
+                state.output.println(state.generation + " " + gpind + " "
+                        + duracion + " "
+                        + currentProfit + " " + bestProfit + " " + instanceRelativeError + " "
+                        + alturaArbol + " " + tamanoArbol + " " + IND_IDEAL_NODES + " " + ERL + " "
+                        + (POND_ERP*instanceRelativeError + POND_ERL*ERL) + " " + hits, RESULTS_FILE);
                 // aqui voy a guardar solo los hits
 
                 relErrAcum += instanceRelativeError;//acumulador del error relativo
@@ -436,7 +440,10 @@ public class PDPProblemEvo extends GPProblem implements SimpleProblemForm {
     private void AgregarIndv(int gen, String id,float adjs,float stand, double erp, double erl, int hits,long time,long nodos,int altura){
         // Verificar que el índice esté dentro de los límites
         if (gen >= 0 && gen < Corrida.size()) {
-            Corrida.get(gen).AgregarIndv(gen,id,adjs,stand,erp,erl, hits,time,nodos,altura);
+            // Corrida es compartida por los hilos de evaluación
+            synchronized (Corrida) {
+                Corrida.get(gen).AgregarIndv(gen,id,adjs,stand,erp,erl, hits,time,nodos,altura);
+            }
         } else {
             System.err.println("Warning: Generation index " + gen + " is out of bounds (Corrida size: " + Corrida.size() + ")");
         }

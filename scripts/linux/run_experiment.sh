@@ -112,14 +112,17 @@ run_group() {
     echo "================================================================"
     echo ""
     
-    # Ejecutar ECJ con el archivo de parámetros correspondiente
+    # Ejecutar ECJ con el archivo de parámetros correspondiente.
+    # Si EXPERIMENT_OUTPUT_ROOT está definida, los resultados van a
+    # $EXPERIMENT_OUTPUT_ROOT/grupoN/evolutionM y no se sobrescribe out/results.
     java -cp "$CLASSPATH" -Djava.library.path="$CPLEX_LIB_PATH" ec.Evolve \
         -file src/model/params/$PARAMS_FILE \
         -p experiment.group=$G \
         -p jobs=$R \
         -p generations=100 \
         -p pop.subpop.0.size=50 \
-        -p experiment.max.instances=8
+        -p experiment.max.instances=8 \
+        ${EXPERIMENT_OUTPUT_ROOT:+-p experiment.output.dir=$EXPERIMENT_OUTPUT_ROOT/grupo$G}
 
     if [ $? -ne 0 ]; then
         echo "ERROR: Fallo la ejecucion del grupo $G"

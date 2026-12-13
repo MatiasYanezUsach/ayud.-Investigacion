@@ -17,11 +17,26 @@ public class CplexTerminal extends GPNode {
     // ========== SISTEMA DE CONTROL DE PRESUPUESTO ==========
     // Variables estáticas para control de presupuesto de CPLEX por instancia
     private static double budgetPercentage = 0.0;   // Porcentaje del baseline de cada instancia (ej: 0.10 para 10%)
-    private static double totalBudget = 0.0;        // Presupuesto total de CPLEX en segundos para la instancia actual
-    private static double usedBudget = 0.0;         // Acumulador del presupuesto usado en la instancia actual
-    private static int callCount = 0;               // Contador de llamadas a CPLEX en la instancia actual
-    private static String currentInstanceName = ""; // Nombre de la instancia actual para detectar cambios
-    
+
+    /**
+     * Estado del presupuesto de UNA evaluacion (un individuo sobre una instancia).
+     * Cada hilo de evaluacion tiene el suyo: ECJ evalua un individuo completo en
+     * un mismo hilo, de modo que el presupuesto, el tiempo consumido y el contador
+     * de llamadas de una evaluacion no se mezclan con los de las que corren en
+     * paralelo (evalthreads > 1).
+     */
+    private static final class BudgetState {
+        double totalBudget = 0.0;        // Presupuesto total de CPLEX en segundos para la instancia actual
+        double usedBudget = 0.0;         // Acumulador del presupuesto usado en la instancia actual
+        int callCount = 0;               // Contador de llamadas a CPLEX en la instancia actual
+        String currentInstanceName = ""; // Nombre de la instancia actual
+    }
+
+    private static final ThreadLocal<BudgetState> STATE = ThreadLocal.withInitial(BudgetState::new);
+
+    // Candado de las estadisticas globales, compartidas por todos los hilos
+    private static final Object STATS_LOCK = new Object();
+
     // Variables para estadísticas y logging
     private static double totalCplexTimeUsed = 0.0;     // Tiempo total de CPLEX usado en todas las instancias
     private static int totalCplexCalls = 0;              // Total de llamadas a CPLEX en todas las instancias
@@ -68,14 +83,15 @@ public class CplexTerminal extends GPNode {
      * Debe llamarse al inicio de cada evaluación de instancia
      */
     public static void resetInstanceBudget(String instanceName) {
-        usedBudget = 0.0;
-        callCount = 0;
-        currentInstanceName = instanceName;
+        BudgetState st = STATE.get();
+        st.usedBudget = 0.0;
+        st.callCount = 0;
+        st.currentInstanceName = instanceName;
         
         // Calcular presupuesto para esta instancia: baseline_instancia × porcentaje
         Double baselineTime = model.CplexBaselineRunner.getBaselineForInstance(instanceName);
         if (baselineTime != null) {
-            totalBudget = baselineTime * budgetPercentage;
+            st.totalBudget = baselineTime * budgetPercentage;
             //System.out.println("CplexTerminal: Instancia " + instanceName + 
             //                 " - Baseline: " + String.format("%.3f", baselineTime) + "s, " +
             //                 "Presupuesto (" + String.format("%.1f", budgetPercentage * 100) + "%): " + 
@@ -83,7 +99,7 @@ public class CplexTerminal extends GPNode {
         } else {
             System.err.println("ADVERTENCIA: No se encontró baseline para instancia: " + instanceName);
             System.err.println("No se puede calcular presupuesto específico. Usando 0.0.");
-            totalBudget = 0.0;
+            st.totalBudget = 0.0;
         }
     }
 
@@ -91,17 +107,20 @@ public class CplexTerminal extends GPNode {
      * Resetea las estadísticas globales
      */
     public static void resetGlobalStats() {
-        totalCplexTimeUsed = 0.0;
-        totalCplexCalls = 0;
-        maxTimePerCall = 0.0;
-        minTimePerCall = Double.MAX_VALUE;
+        synchronized (STATS_LOCK) {
+            totalCplexTimeUsed = 0.0;
+            totalCplexCalls = 0;
+            maxTimePerCall = 0.0;
+            minTimePerCall = Double.MAX_VALUE;
+        }
     }
 
     /**
      * Obtiene el presupuesto restante para la instancia actual
      */
     public static double getRemainingBudget() {
-        return Math.max(0.0, totalBudget - usedBudget);
+        BudgetState st = STATE.get();
+        return Math.max(0.0, st.totalBudget - st.usedBudget);
     }
 
     /**
@@ -127,17 +146,19 @@ public class CplexTerminal extends GPNode {
      * Registra el tiempo usado en una llamada a CPLEX
      */
     public static void registerTimeUsed(double timeUsedInSeconds) {
-        usedBudget += timeUsedInSeconds;
-        callCount++;
-        totalCplexCalls++;
-        totalCplexTimeUsed += timeUsedInSeconds;
-        
-        // Actualizar estadísticas
-        if (timeUsedInSeconds > maxTimePerCall) {
-            maxTimePerCall = timeUsedInSeconds;
-        }
-        if (timeUsedInSeconds < minTimePerCall) {
-            minTimePerCall = timeUsedInSeconds;
+        BudgetState st = STATE.get();
+        st.usedBudget += timeUsedInSeconds;
+        st.callCount++;
+
+        synchronized (STATS_LOCK) {
+            totalCplexCalls++;
+            totalCplexTimeUsed += timeUsedInSeconds;
+            if (timeUsedInSeconds > maxTimePerCall) {
+                maxTimePerCall = timeUsedInSeconds;
+            }
+            if (timeUsedInSeconds < minTimePerCall) {
+                minTimePerCall = timeUsedInSeconds;
+            }
         }
     }
 
@@ -145,32 +166,37 @@ public class CplexTerminal extends GPNode {
      * Obtiene estadísticas de uso de CPLEX para logging
      */
     public static String getUsageStats() {
-        return String.format(
-            "CPLEX Stats - Total Budget: %.2fs, Used: %.2fs (%.1f%%), Calls: %d, Avg/call: %.2fs, Max/call: %.2fs, Min/call: %.2fs",
-            totalBudget, usedBudget, (totalBudget > 0 ? (usedBudget / totalBudget) * 100 : 0),
-            callCount, (callCount > 0 ? usedBudget / callCount : 0),
-            maxTimePerCall, (minTimePerCall == Double.MAX_VALUE ? 0 : minTimePerCall)
-        );
+        BudgetState st = STATE.get();
+        synchronized (STATS_LOCK) {
+            return String.format(
+                "CPLEX Stats - Total Budget: %.2fs, Used: %.2fs (%.1f%%), Calls: %d, Avg/call: %.2fs, Max/call: %.2fs, Min/call: %.2fs",
+                st.totalBudget, st.usedBudget, (st.totalBudget > 0 ? (st.usedBudget / st.totalBudget) * 100 : 0),
+                st.callCount, (st.callCount > 0 ? st.usedBudget / st.callCount : 0),
+                maxTimePerCall, (minTimePerCall == Double.MAX_VALUE ? 0 : minTimePerCall)
+            );
+        }
     }
 
     /**
      * Obtiene estadísticas globales de uso de CPLEX
      */
     public static String getGlobalUsageStats() {
-        return String.format(
-            "CPLEX Global Stats - Total Time Used: %.2fs, Total Calls: %d, Avg/call: %.2fs",
-            totalCplexTimeUsed, totalCplexCalls, 
-            (totalCplexCalls > 0 ? totalCplexTimeUsed / totalCplexCalls : 0)
-        );
+        synchronized (STATS_LOCK) {
+            return String.format(
+                "CPLEX Global Stats - Total Time Used: %.2fs, Total Calls: %d, Avg/call: %.2fs",
+                totalCplexTimeUsed, totalCplexCalls,
+                (totalCplexCalls > 0 ? totalCplexTimeUsed / totalCplexCalls : 0)
+            );
+        }
     }
 
     // Getters para estadísticas (útiles para análisis posterior)
     public static double getBudgetPercentage() { return budgetPercentage; }
-    public static double getTotalBudget() { return totalBudget; }
-    public static double getUsedBudget() { return usedBudget; }
-    public static int getCallCount() { return callCount; }
-    public static double getTotalCplexTimeUsed() { return totalCplexTimeUsed; }
-    public static int getTotalCplexCalls() { return totalCplexCalls; }
+    public static double getTotalBudget() { return STATE.get().totalBudget; }
+    public static double getUsedBudget() { return STATE.get().usedBudget; }
+    public static int getCallCount() { return STATE.get().callCount; }
+    public static double getTotalCplexTimeUsed() { synchronized (STATS_LOCK) { return totalCplexTimeUsed; } }
+    public static int getTotalCplexCalls() { synchronized (STATS_LOCK) { return totalCplexCalls; } }
 
     // ========== FIN SISTEMA DE CONTROL DE PRESUPUESTO ==========
 
@@ -214,7 +240,7 @@ public class CplexTerminal extends GPNode {
             model.CplexUsageLogger.getInstance().logCplexCall(
                 timeLimit, 
                 timeUsed, 
-                usedBudget, 
+                getUsedBudget(), 
                 getRemainingBudget()
             );
         }

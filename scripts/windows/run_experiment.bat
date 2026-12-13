@@ -158,7 +158,12 @@ echo.
 
 REM Ejecutar ECJ con el archivo de parámetros correspondiente
 REM Agregar -p experiment.group=%G% para separar resultados por grupo
-java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=100 -p pop.subpop.0.size=50 -p experiment.max.instances=8
+REM Si la variable EXPERIMENT_OUTPUT_ROOT esta definida, los resultados van a
+REM %EXPERIMENT_OUTPUT_ROOT%/grupoN/evolutionM y NO se sobrescribe out/results.
+REM Ejemplo:  set EXPERIMENT_OUTPUT_ROOT=out/results_v2
+set OUTPUT_DIR_ARG=
+if defined EXPERIMENT_OUTPUT_ROOT set OUTPUT_DIR_ARG=-p experiment.output.dir=%EXPERIMENT_OUTPUT_ROOT%/grupo%G%
+java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=100 -p pop.subpop.0.size=50 -p experiment.max.instances=8 %OUTPUT_DIR_ARG%
 
 if errorlevel 1 (
     echo ERROR: Fallo la ejecucion del grupo %G%

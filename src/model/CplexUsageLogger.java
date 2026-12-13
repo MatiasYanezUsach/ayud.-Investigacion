@@ -38,8 +38,14 @@ public class CplexUsageLogger {
     // Estadísticas por generación
     private Map<Integer, GenerationStats> generationStats = new HashMap<>();
     
-    // Estadísticas de la evaluación actual
-    private EvaluationStats currentEvaluation = null;
+    // Estadísticas de la evaluación actual. Cada hilo de evaluación lleva la suya:
+    // con evalthreads > 1 se evalúan varios individuos a la vez y un único contexto
+    // compartido atribuía llamadas al individuo o a la instancia de otro hilo.
+    private final ThreadLocal<EvaluationStats> currentEvaluationByThread = new ThreadLocal<>();
+
+    // Número correlativo de evaluación dentro del job; identifica las filas de una
+    // misma evaluación aunque dos individuos tengan la misma estructura.
+    private long evaluationCounter = 0;
 
     private CplexUsageLogger() {}
 
@@ -63,11 +69,17 @@ public class CplexUsageLogger {
     /**
      * Inicializa el logger para un experimento
      */
-    public void initialize(String outputPath, int jobNumber, double budget) {
+    public synchronized void initialize(String outputPath, int jobNumber, double budget) {
         try {
             this.outputPath = outputPath;
             this.jobNumber = jobNumber;
             this.totalBudgetAssigned = budget;
+            // Un job nuevo parte con sus estadísticas en cero
+            this.totalIndividualsEvaluated = 0;
+            this.totalCplexCalls = 0;
+            this.totalCplexTimeUsed = 0.0;
+            this.generationStats = new HashMap<>();
+            this.evaluationCounter = 0;
             
             // Crear directorio si no existe
             File dir = new File(outputPath);
@@ -83,7 +95,7 @@ public class CplexUsageLogger {
             
             // Escribir encabezado CSV del log detallado
             detailedLog.println("Timestamp,Generation,Individual,Instance,CallNumber,TimeLimit," +
-                              "TimeUsed,BudgetUsed,BudgetRemaining,BudgetUtilization");
+                              "TimeUsed,BudgetUsed,BudgetRemaining,BudgetUtilization,EvalId");
             detailedLog.flush();
             
             // Abrir archivo de log de resumen
@@ -97,7 +109,7 @@ public class CplexUsageLogger {
             // Escribir encabezado CSV del log de resumen
             summaryLog.println("Generation,Individual,Instance,BaselineTime,BudgetPercentage," +
                               "BudgetCalculated,TotalCalls,TotalTimeUsed,BudgetUtilization," +
-                              "AvgTimePerCall,MaxTimePerCall,MinTimePerCall");
+                              "AvgTimePerCall,MaxTimePerCall,MinTimePerCall,EvalId");
             summaryLog.flush();
             
             System.out.println("CplexUsageLogger inicializado: " + outputPath);
@@ -112,7 +124,9 @@ public class CplexUsageLogger {
      * Inicia el registro de una nueva evaluación de individuo
      */
     public synchronized void startEvaluation(int generation, String individualId, double budgetAssigned) {
-        currentEvaluation = new EvaluationStats();
+        EvaluationStats currentEvaluation = new EvaluationStats();
+        currentEvaluation.evalId = ++evaluationCounter;
+        currentEvaluationByThread.set(currentEvaluation);
         currentEvaluation.generation = generation;
         currentEvaluation.individualId = individualId;
         currentEvaluation.budgetAssigned = budgetAssigned;
@@ -123,6 +137,7 @@ public class CplexUsageLogger {
      * Inicia el registro de una nueva instancia dentro de la evaluación actual
      */
     public synchronized void startInstance(String instanceName) {
+        EvaluationStats currentEvaluation = currentEvaluationByThread.get();
         if (currentEvaluation != null) {
             currentEvaluation.currentInstance = instanceName;
             currentEvaluation.instanceCallCount = 0;
@@ -143,6 +158,7 @@ public class CplexUsageLogger {
      */
     public synchronized void logCplexCall(double timeLimit, double timeUsed, 
                             double budgetUsed, double budgetRemaining) {
+        EvaluationStats currentEvaluation = currentEvaluationByThread.get();
         if (currentEvaluation == null || detailedLog == null) {
             return;
         }
@@ -165,7 +181,7 @@ public class CplexUsageLogger {
         
         // Escribir en log detallado
         String timestamp = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
-        detailedLog.println(String.format(Locale.US, "%s,%d,%s,%s,%d,%.3f,%.3f,%.3f,%.3f,%.2f",
+        detailedLog.println(String.format(Locale.US, "%s,%d,%s,%s,%d,%.3f,%.3f,%.3f,%.3f,%.2f,%d",
             timestamp,
             currentEvaluation.generation,
             currentEvaluation.individualId,
@@ -175,7 +191,8 @@ public class CplexUsageLogger {
             timeUsed,
             budgetUsed,
             budgetRemaining,
-            utilization
+            utilization,
+            currentEvaluation.evalId
         ));
         detailedLog.flush();
     }
@@ -184,6 +201,7 @@ public class CplexUsageLogger {
      * Finaliza el registro de la instancia actual
      */
     public synchronized void endInstance() {
+        EvaluationStats currentEvaluation = currentEvaluationByThread.get();
         if (currentEvaluation != null && summaryLog != null) {
             // Calcular estadísticas de la instancia
             double avgTime = (currentEvaluation.instanceCallCount > 0) ? 
@@ -195,7 +213,7 @@ public class CplexUsageLogger {
                 (budgetUsed / budgetCalculated) * 100.0 : 0.0;
             
             // Escribir en log de resumen (incluye baseline por instancia)
-            summaryLog.println(String.format(Locale.US, "%d,%s,%s,%.3f,%.3f,%.3f,%d,%.3f,%.2f,%.3f,%.3f,%.3f",
+            summaryLog.println(String.format(Locale.US, "%d,%s,%s,%.3f,%.3f,%.3f,%d,%.3f,%.2f,%.3f,%.3f,%.3f,%d",
                 currentEvaluation.generation,
                 currentEvaluation.individualId,
                 currentEvaluation.currentInstance,
@@ -207,7 +225,8 @@ public class CplexUsageLogger {
                 utilization,
                 avgTime,
                 currentEvaluation.maxTimePerCall,
-                (currentEvaluation.minTimePerCall == Double.MAX_VALUE ? 0.0 : currentEvaluation.minTimePerCall)
+                (currentEvaluation.minTimePerCall == Double.MAX_VALUE ? 0.0 : currentEvaluation.minTimePerCall),
+                currentEvaluation.evalId
             ));
             summaryLog.flush();
         }
@@ -217,6 +236,7 @@ public class CplexUsageLogger {
      * Finaliza el registro de la evaluación actual
      */
     public synchronized void endEvaluation() {
+        EvaluationStats currentEvaluation = currentEvaluationByThread.get();
         if (currentEvaluation == null) {
             return;
         }
@@ -236,13 +256,13 @@ public class CplexUsageLogger {
         genStats.totalCalls += currentEvaluation.totalCalls;
         genStats.totalTimeUsed += currentEvaluation.totalTimeUsed;
         
-        currentEvaluation = null;
+        currentEvaluationByThread.remove();
     }
 
     /**
      * Cierra los archivos de log y escribe estadísticas finales
      */
-    public void close() {
+    public synchronized void close() {
         try {
             if (detailedLog != null) {
                 detailedLog.close();
@@ -332,6 +352,7 @@ public class CplexUsageLogger {
      * Clase para almacenar estadísticas de una evaluación
      */
     private static class EvaluationStats {
+        long evalId;
         int generation;
         String individualId;
         String currentInstance;

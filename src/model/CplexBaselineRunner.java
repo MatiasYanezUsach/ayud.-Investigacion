@@ -565,7 +565,7 @@ public class CplexBaselineRunner {
      * Obtiene el baseline para una instancia específica
      * Retorna null si no se encuentra
      */
-    public static Double getBaselineForInstance(String instanceName) {
+    public static synchronized Double getBaselineForInstance(String instanceName) {
         if (baselinePerInstance.isEmpty()) {
             baselinePerInstance = loadBaselinePerInstance();
         }

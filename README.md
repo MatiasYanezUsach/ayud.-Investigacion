@@ -162,6 +162,7 @@ python scripts/analisis/generate_charts.py 1                # 8 gráficos del gr
 python scripts/analisis/generate_comparative_charts.py      # 8 gráficos comparativos
 python scripts/analisis/generate_best_algorithm_time_report.py   # tiempos del mejor algoritmo por grupo
 python scripts/analisis/curva_convergencia_poblacion.py     # prueba de población
+python scripts/analisis/verificar_presupuesto.py --pct 0.10 <detailed.csv>   # comprueba que cada llamada respetó el presupuesto de su instancia
 ```
 
 ## Advertencias
@@ -173,7 +174,15 @@ python scripts/analisis/curva_convergencia_poblacion.py     # prueba de poblaci�
   suma de `TimeUsed` = tiempo). `job.M.CplexUsage.statistics.txt` acumula entre jobs de la misma JVM.
   Los Excel de `reportes/` usan `detailed.csv` desde 2026-09-08; versiones anteriores traían valores inflados.
 - Numeración de generaciones: los Excel y la tesis van de 1 a 100; los archivos crudos de 0 a 99.
-- El experimento evaluó con `evalthreads = 6`; `CplexTerminal` y `CplexUsageLogger` usan estado
-  estático compartido. Limitación documentada en el Capítulo 5 del trabajo de graduación.
+- Los resultados de `out/results/` (abril de 2026) se obtuvieron con `evalthreads = 6` y con el
+  presupuesto de `CplexTerminal` y el contexto de `CplexUsageLogger` en estado estático compartido
+  entre hilos: el presupuesto no se aplicó exacto en cada evaluación. Limitación documentada en el
+  Capítulo 5 del trabajo de graduación. Corregido el 2026-12-13: el estado es por hilo de
+  evaluación, los registros llevan la columna `EvalId` y `scripts/analisis/verificar_presupuesto.py`
+  lo comprueba fila a fila (los registros antiguos no pasan esa comprobación; los nuevos sí).
+- Para repetir el experimento sin sobrescribir `out/results/`, definir antes
+  `EXPERIMENT_OUTPUT_ROOT` (por ejemplo `set EXPERIMENT_OUTPUT_ROOT=out/results_v2` en Windows):
+  `run_experiment` escribe entonces en `<raíz>/grupoN/evolutionM`. Los reportes automáticos del
+  final siguen leyendo `out/results/`.
 
 Detalle de archivos de salida, fases y parámetros: `docs/GUIA_EXPERIMENTO_COMPLETA.md`.
