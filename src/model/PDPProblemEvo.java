@@ -67,7 +67,7 @@ public class PDPProblemEvo extends GPProblem implements SimpleProblemForm {
         //Cantidad de individuos elites que pasan a la siguiente generación
         elites=  state.parameters.getInt(new ec.util.Parameter("breed.elite.0"),null);
         //Se guardan las  semillas...¿como?
-        semillas=  state.parameters.getString(new ec.util.Parameter("seed.0"),null);
+        semillas = describirSemillas(state);
 
         // IMPORTANTE: Leer el número de grupo ANTES de crear directorios
         // Leer el número de grupo del experimento (usa default -1 para backward compatibility)
@@ -430,6 +430,27 @@ public class PDPProblemEvo extends GPProblem implements SimpleProblemForm {
             //dataOutput.println(data.get(i).getIndependenSet().getSol().subList(0, data.get(i).getIndependenSet().gettam_sol())+" / "+data.get(i).getIndependenSet().getSol().subList(data.get(i).getIndependenSet().gettam_sol(),(data.get(i).getIndependenSet().gettam_sol()+data.get(i).getIndependenSet().gettam_free()))+" - "+data.get(i).getIndependenSet().getSol().subList(data.get(i).getIndependenSet().gettam_sol()+data.get(i).getIndependenSet().gettam_free(), data.get(i).getIndependenSet().getnVert()));
         }
         dataOutput.close();
+    }
+    /**
+     * Semillas efectivas de este job, una por hilo y separadas por espacio.
+     * ECJ usa max(evalthreads, breedthreads) generadores; con semillas numéricas,
+     * la del hilo k en el job j es seed.k + (número de hilos) × j. Con
+     * seed.k = time la semilla sale del reloj y solo queda en la consola
+     * (línea "Seed: ..."), de modo que aquí se anota "time".
+     */
+    private static String describirSemillas(EvolutionState state) {
+        int hilos = Math.max(state.evalthreads, state.breedthreads);
+        StringBuilder sb = new StringBuilder();
+        for (int k = 0; k < hilos; k++) {
+            String valor = state.parameters.getString(new Parameter("seed." + k), null);
+            if (k > 0) sb.append(' ');
+            try {
+                sb.append(Integer.parseInt(valor.trim()) + hilos * JOB_NUMBER);
+            } catch (Exception e) {
+                sb.append(valor == null ? "?" : valor.trim());
+            }
+        }
+        return sb.toString();
     }
     private void Inicializa_Corrida(int numgen){
         Corrida = new ArrayList<Generacion>();

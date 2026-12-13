@@ -50,6 +50,9 @@ set REPETITIONS=%2
 
 if "%REPETITIONS%"=="" set REPETITIONS=30
 
+REM Semilla base de todo el experimento (ver la funcion run_group)
+if not defined EXPERIMENT_SEED set /a EXPERIMENT_SEED=%RANDOM%*32768+%RANDOM%+1
+
 REM Cargar configuración desde .env
 call "%~dp0load_env.bat"
 if errorlevel 1 (
@@ -161,9 +164,21 @@ REM Agregar -p experiment.group=%G% para separar resultados por grupo
 REM Si la variable EXPERIMENT_OUTPUT_ROOT esta definida, los resultados van a
 REM %EXPERIMENT_OUTPUT_ROOT%/grupoN/evolutionM y NO se sobrescribe out/results.
 REM Ejemplo:  set EXPERIMENT_OUTPUT_ROOT=out/results_v2
+REM Semillas: una por hilo (6), distintas en cada grupo. ECJ suma 6 por cada
+REM repeticion, asi que la repeticion j del grupo G usa
+REM EXPERIMENT_SEED + 100*G + 6*j + k (k = 0..5). Quedan en job.M.Semillas.csv.
+REM Si EXPERIMENT_SEED no esta definida, se sortea una al inicio del script.
+echo Semilla base del experimento, EXPERIMENT_SEED = %EXPERIMENT_SEED%
+set /a S0=%EXPERIMENT_SEED%+100*%G%
+set /a S1=%S0%+1
+set /a S2=%S0%+2
+set /a S3=%S0%+3
+set /a S4=%S0%+4
+set /a S5=%S0%+5
+set SEED_ARGS=-p seed.0=%S0% -p seed.1=%S1% -p seed.2=%S2% -p seed.3=%S3% -p seed.4=%S4% -p seed.5=%S5%
 set OUTPUT_DIR_ARG=
 if defined EXPERIMENT_OUTPUT_ROOT set OUTPUT_DIR_ARG=-p experiment.output.dir=%EXPERIMENT_OUTPUT_ROOT%/grupo%G%
-java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=100 -p pop.subpop.0.size=50 -p experiment.max.instances=8 %OUTPUT_DIR_ARG%
+java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=100 -p pop.subpop.0.size=50 -p experiment.max.instances=8 %SEED_ARGS% %OUTPUT_DIR_ARG%
 
 if errorlevel 1 (
     echo ERROR: Fallo la ejecucion del grupo %G%

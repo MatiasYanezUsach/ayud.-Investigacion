@@ -112,6 +112,19 @@ run_group() {
     echo "================================================================"
     echo ""
     
+    # Semillas: una por hilo (6), distintas en cada grupo. ECJ suma 6 por cada
+    # repetición, así que la repetición j del grupo G usa
+    # EXPERIMENT_SEED + 100*G + 6*j + k (k = 0..5). Quedan en job.M.Semillas.csv.
+    # Si EXPERIMENT_SEED no está definida, se sortea una y se informa.
+    if [ -z "$EXPERIMENT_SEED" ]; then
+        EXPERIMENT_SEED=$(( (RANDOM * 32768 + RANDOM) % 1000000000 + 1 ))
+    fi
+    echo "Semilla base del experimento (EXPERIMENT_SEED): $EXPERIMENT_SEED"
+    SEED_ARGS=""
+    for k in 0 1 2 3 4 5; do
+        SEED_ARGS="$SEED_ARGS -p seed.$k=$(( EXPERIMENT_SEED + 100 * G + k ))"
+    done
+
     # Ejecutar ECJ con el archivo de parámetros correspondiente.
     # Si EXPERIMENT_OUTPUT_ROOT está definida, los resultados van a
     # $EXPERIMENT_OUTPUT_ROOT/grupoN/evolutionM y no se sobrescribe out/results.
@@ -122,6 +135,7 @@ run_group() {
         -p generations=100 \
         -p pop.subpop.0.size=50 \
         -p experiment.max.instances=8 \
+        $SEED_ARGS \
         ${EXPERIMENT_OUTPUT_ROOT:+-p experiment.output.dir=$EXPERIMENT_OUTPUT_ROOT/grupo$G}
 
     if [ $? -ne 0 ]; then

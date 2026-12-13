@@ -180,6 +180,12 @@ python scripts/analisis/verificar_presupuesto.py --pct 0.10 <detailed.csv>   # c
   Capítulo 5 del trabajo de graduación. Corregido el 2026-12-13: el estado es por hilo de
   evaluación, los registros llevan la columna `EvalId` y `scripts/analisis/verificar_presupuesto.py`
   lo comprueba fila a fila (los registros antiguos no pasan esa comprobación; los nuevos sí).
+- Semillas: los resultados de abril de 2026 usaron `seed = time` y la semilla numérica no quedó
+  registrada (`Semillas.csv` solo dice `time`). Desde el 2026-12-13, `run_experiment` pasa semillas
+  numéricas: la repetición `j` del grupo `G` usa `EXPERIMENT_SEED + 100*G + 6*j + k` en el hilo
+  `k` (0 a 5), y `job.M.Semillas.csv` guarda las seis. Si `EXPERIMENT_SEED` no se define, el script
+  sortea una y la muestra. La misma semilla reproduce la parte evolutiva; las llamadas a CPLEX
+  cortadas por límite de tiempo pueden variar entre ejecuciones.
 - Para repetir el experimento sin sobrescribir `out/results/`, definir antes
   `EXPERIMENT_OUTPUT_ROOT` (por ejemplo `set EXPERIMENT_OUTPUT_ROOT=out/results_v2` en Windows):
   `run_experiment` escribe entonces en `<raíz>/grupoN/evolutionM`. Los reportes automáticos del
