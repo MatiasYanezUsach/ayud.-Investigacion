@@ -176,8 +176,10 @@ public class CplexUsageLogger {
         }
         
         // Calcular utilización del presupuesto
-        double utilization = (currentEvaluation.budgetAssigned > 0) ? 
-            (budgetUsed / currentEvaluation.budgetAssigned) * 100.0 : 0.0;
+        // Porcentaje usado del presupuesto de la instancia (tiempo base x porcentaje configurado)
+        double instanceBudget = currentEvaluation.instanceBaseline * currentEvaluation.budgetAssigned;
+        double utilization = (instanceBudget > 0) ?
+            (budgetUsed / instanceBudget) * 100.0 : 0.0;
         
         // Escribir en log detallado
         String timestamp = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());

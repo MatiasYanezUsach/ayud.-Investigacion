@@ -192,13 +192,22 @@ python scripts/analisis/verificar_presupuesto.py --pct 0.10 <detailed.csv>   # c
   y no escribe en `out/`.
 - Semillas: los resultados de abril de 2026 usaron `seed = time` y la semilla numérica no quedó
   registrada (`Semillas.csv` solo dice `time`). Desde el 2026-12-13, `run_experiment` pasa semillas
-  numéricas: la repetición `j` del grupo `G` usa `EXPERIMENT_SEED + 100*G + 6*j + k` en el hilo
+  numéricas: la repetición `j` del grupo `G` usa `EXPERIMENT_SEED + 1000*G + 6*j + k` en el hilo
   `k` (0 a 5), y `job.M.Semillas.csv` guarda las seis. Si `EXPERIMENT_SEED` no se define, el script
   sortea una y la muestra. La misma semilla reproduce la parte evolutiva; las llamadas a CPLEX
   cortadas por límite de tiempo pueden variar entre ejecuciones.
 - Para repetir el experimento sin sobrescribir `out/results/`, definir antes
   `EXPERIMENT_OUTPUT_ROOT` (por ejemplo `set EXPERIMENT_OUTPUT_ROOT=out/results_v2` en Windows):
-  `run_experiment` escribe entonces en `<raíz>/grupoN/evolutionM`. Los reportes automáticos del
-  final siguen leyendo `out/results/`.
+  `run_experiment` escribe entonces en `<raíz>/grupoN/evolutionM`. Con esa variable definida no
+  se generan los reportes automáticos (leen `out/results/` y regenerarían los de abril).
+- `run_experiment` (desde el 2026-12-13): se niega a escribir en una carpeta de grupo que ya
+  existe; guarda la consola de cada grupo en `<raíz>/consola_grupoN.log`; tras cada grupo con
+  CPLEX corre `verificar_presupuesto.py` y deja el resultado en
+  `<raíz>/verificacion_presupuesto_grupoN.txt`; si un grupo o su verificación fallan, se detiene
+  y no ejecuta los grupos siguientes.
+- `verificar_presupuesto.py` comprueba siete reglas por llamada (suma de usado y restante, límite
+  de 0,4 × restante, presupuesto disponible, numeración, tiempo usado frente al límite, acumulado
+  y tope del presupuesto), acepta comodines en la ruta y falla si no revisó ninguna fila.
+- `test_evolution` no sirve como prueba previa del experimento: usa presupuesto 2.0 (200 %).
 
 Detalle de archivos de salida, fases y parámetros: `docs/GUIA_EXPERIMENTO_COMPLETA.md`.

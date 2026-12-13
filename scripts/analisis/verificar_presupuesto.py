@@ -8,15 +8,24 @@ thesis), with T_budget = percentage x baseline(instance):
   R2  TimeLimit == 0.4 x (T_budget - used before the call)
   R3  the call started with budget left (used before the call < T_budget)
   R4  CallNumber counts the calls of one evaluation on one instance, in order
-      (only checked when the log has the EvalId column)
+  R5  TimeUsed <= TimeLimit + overshoot  (CPLEX stops slightly after its limit)
+  R6  BudgetUsed is the sum of TimeUsed of the calls of that evaluation and instance
+  R7  BudgetUsed never exceeds T_budget + overshoot
 
-Exit code 0 when no row breaks a rule, 1 otherwise.
+R4 and R6 need the EvalId column and are skipped without it.
+
+Exit code 0 when no row breaks a rule, 1 otherwise. A file with no checked row
+is also a failure: an empty or mismatched log proves nothing.
 
 Usage:
-  python verificar_presupuesto.py --pct 0.10 [--baseline FILE] [--tol 0.002] CSV [CSV ...]
+  python verificar_presupuesto.py --pct 0.10 [--baseline FILE] [--tol 0.002]
+                                  [--overshoot 0.25] CSV [CSV ...]
+
+CSV may contain wildcards, e.g. "out/results_v2/grupo1/evolution*/job.*.CplexUsage.detailed.csv".
 """
 import argparse
 import csv
+import glob
 import sys
 from collections import defaultdict
 
@@ -32,12 +41,14 @@ def load_baseline(path):
     return base
 
 
-def check_file(path, pct, base, tol):
+def check_file(path, pct, base, tol, overshoot):
     counts = defaultdict(int)
     examples = defaultdict(list)
     rows = 0
     unknown = 0
     last_call = {}
+    summed = defaultdict(float)
+    max_overshoot = 0.0
 
     def fail(rule, line_no, detail):
         counts[rule] += 1
@@ -74,8 +85,17 @@ def check_file(path, pct, base, tol):
                 if call != last_call.get(key, 0) + 1:
                     fail("R4", line_no, f"{inst} EvalId={row['EvalId']} CallNumber={call} after {last_call.get(key, 0)}")
                 last_call[key] = call
+                summed[key] += used_call
+                # Every logged TimeUsed is rounded to 3 decimals.
+                if abs(used - summed[key]) > eps + 0.0005 * call:
+                    fail("R6", line_no, f"{inst} EvalId={row['EvalId']} BudgetUsed={used:.3f} sum of TimeUsed={summed[key]:.3f}")
+            max_overshoot = max(max_overshoot, used_call - limit)
+            if used_call > limit + overshoot:
+                fail("R5", line_no, f"{inst} TimeUsed={used_call:.3f} TimeLimit={limit:.3f}")
+            if used > t_budget + overshoot:
+                fail("R7", line_no, f"{inst} BudgetUsed={used:.3f} T_budget={t_budget:.3f}")
 
-    return rows, unknown, has_eval_id, counts, examples
+    return rows, unknown, has_eval_id, counts, examples, max_overshoot
 
 
 def main():
@@ -83,28 +103,45 @@ def main():
     parser.add_argument("--pct", type=float, required=True, help="budget as a fraction of the baseline, e.g. 0.10")
     parser.add_argument("--baseline", default="out/baseline/cplex_baseline_per_instance.csv")
     parser.add_argument("--tol", type=float, default=0.002, help="absolute tolerance in seconds")
+    parser.add_argument("--overshoot", type=float, default=0.25,
+                        help="seconds a call may run past its time limit (default 0.25)")
     parser.add_argument("files", nargs="+")
     args = parser.parse_args()
 
     base = load_baseline(args.baseline)
+    files = []
+    for pattern in args.files:
+        # cmd.exe does not expand wildcards, so do it here.
+        files.extend(sorted(glob.glob(pattern)) or [pattern])
     total_bad = 0
-    for path in args.files:
-        rows, unknown, has_eval_id, counts, examples = check_file(path, args.pct, base, args.tol)
+    empty_files = 0
+    for path in files:
+        rows, unknown, has_eval_id, counts, examples, max_overshoot = check_file(
+            path, args.pct, base, args.tol, args.overshoot)
         bad = sum(counts.values())
         total_bad += bad
+        if rows == 0:
+            empty_files += 1
         print(f"{path}: {rows} calls, EvalId column: {'yes' if has_eval_id else 'no'}")
         if unknown:
             print(f"  skipped {unknown} rows whose instance has no baseline")
-        for rule in ("R1", "R2", "R3", "R4"):
-            if rule == "R4" and not has_eval_id:
-                print("  R4: not checked (no EvalId column)")
+        if rows == 0:
+            print("  NO ROWS CHECKED: empty log, or its instances are not in the baseline file")
+        else:
+            print(f"  largest TimeUsed - TimeLimit: {max_overshoot:.3f} s")
+        for rule in ("R1", "R2", "R3", "R4", "R5", "R6", "R7"):
+            if rule in ("R4", "R6") and not has_eval_id:
+                print(f"  {rule}: not checked (no EvalId column)")
                 continue
             share = 100.0 * counts[rule] / rows if rows else 0.0
             print(f"  {rule}: {counts[rule]} rows ({share:.2f} %)")
             for example in examples[rule]:
                 print(f"      {example}")
-    print("RESULT:", "OK" if total_bad == 0 else f"FAIL ({total_bad} rule breaks)")
-    return 0 if total_bad == 0 else 1
+    if total_bad == 0 and empty_files == 0:
+        print("RESULT: OK")
+        return 0
+    print(f"RESULT: FAIL ({total_bad} rule breaks, {empty_files} files without checked rows)")
+    return 1
 
 
 if __name__ == "__main__":

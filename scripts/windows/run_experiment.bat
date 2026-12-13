@@ -53,6 +53,23 @@ if "%REPETITIONS%"=="" set REPETITIONS=30
 REM Semilla base de todo el experimento (ver la funcion run_group)
 if not defined EXPERIMENT_SEED set /a EXPERIMENT_SEED=%RANDOM%*32768+%RANDOM%+1
 
+REM Un "set EXPERIMENT_OUTPUT_ROOT=valor " deja un espacio al final: se quita aqui.
+:trim_output_root
+if not defined EXPERIMENT_OUTPUT_ROOT goto output_root_ready
+if not "%EXPERIMENT_OUTPUT_ROOT:~-1%"==" " goto output_root_ready
+set "EXPERIMENT_OUTPUT_ROOT=%EXPERIMENT_OUTPUT_ROOT:~0,-1%"
+goto trim_output_root
+:output_root_ready
+
+REM El verificador de presupuesto corre despues de cada grupo: se comprueba ahora
+REM que Python responde, y no despues de horas de corrida.
+python --version >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: no se encontro Python, necesario para verificar el presupuesto de cada grupo
+    pause
+    exit /b 1
+)
+
 REM Cargar configuración desde .env
 call "%~dp0load_env.bat"
 if errorlevel 1 (
@@ -81,15 +98,15 @@ if errorlevel 1 (
     exit /b 1
 )
 
+REM Si un grupo falla, el experimento se detiene: no se sigue con los demas.
 if "%GROUP%"=="all" (
-    call :run_group 0 %REPETITIONS%
-    call :run_group 1 %REPETITIONS%
-    call :run_group 2 %REPETITIONS%
-    call :run_group 3 %REPETITIONS%
-    call :run_group 4 %REPETITIONS%
-    call :run_group 5 %REPETITIONS%
+    for %%g in (0 1 2 3 4 5) do (
+        call :run_group %%g %REPETITIONS%
+        if errorlevel 1 goto experiment_failed
+    )
 ) else (
     call :run_group %GROUP% %REPETITIONS%
+    if errorlevel 1 goto experiment_failed
 )
 
 echo.
@@ -97,6 +114,15 @@ echo ================================================================
 echo TODOS LOS EXPERIMENTOS COMPLETADOS
 echo ================================================================
 echo.
+
+REM Los reportes automaticos leen out/results y escriben en reportes/: con otra
+REM carpeta de salida regenerarian los archivos de la corrida anterior.
+if defined EXPERIMENT_OUTPUT_ROOT (
+    echo Reportes automaticos omitidos: leen out/results, no %EXPERIMENT_OUTPUT_ROOT%
+    echo.
+    pause
+    exit /b 0
+)
 
 REM Generar reporte Excel consolidado de todos los grupos
 echo.
@@ -120,6 +146,15 @@ echo.
 pause
 exit /b 0
 
+:experiment_failed
+echo.
+echo ================================================================
+echo EXPERIMENTO DETENIDO: un grupo fallo. Los grupos siguientes NO se ejecutaron.
+echo ================================================================
+echo.
+pause
+exit /b 1
+
 REM ================================================================
 REM Función para ejecutar un grupo experimental
 REM ================================================================
@@ -128,24 +163,30 @@ setlocal
 set G=%1
 set R=%2
 
+set BUDGET_PCT=
 if "%G%"=="0" (
     set PARAMS_FILE=pdp_group0_nocplex.params
     set GROUP_NAME=Grupo 0 - Sin CPLEX
 ) else if "%G%"=="1" (
     set PARAMS_FILE=pdp_group1_10pct.params
     set GROUP_NAME=Grupo 1 - 10%% T_base
+    set BUDGET_PCT=0.10
 ) else if "%G%"=="2" (
     set PARAMS_FILE=pdp_group2_25pct.params
     set GROUP_NAME=Grupo 2 - 25%% T_base
+    set BUDGET_PCT=0.25
 ) else if "%G%"=="3" (
     set PARAMS_FILE=pdp_group3_50pct.params
     set GROUP_NAME=Grupo 3 - 50%% T_base
+    set BUDGET_PCT=0.50
 ) else if "%G%"=="4" (
     set PARAMS_FILE=pdp_group4_75pct.params
     set GROUP_NAME=Grupo 4 - 75%% T_base
+    set BUDGET_PCT=0.75
 ) else if "%G%"=="5" (
     set PARAMS_FILE=pdp_group5_100pct.params
     set GROUP_NAME=Grupo 5 - 100%% T_base
+    set BUDGET_PCT=1.00
 ) else (
     echo ERROR: Grupo invalido: %G%
     exit /b 1
@@ -166,23 +207,58 @@ REM %EXPERIMENT_OUTPUT_ROOT%/grupoN/evolutionM y NO se sobrescribe out/results.
 REM Ejemplo:  set EXPERIMENT_OUTPUT_ROOT=out/results_v2
 REM Semillas: una por hilo (6), distintas en cada grupo. ECJ suma 6 por cada
 REM repeticion, asi que la repeticion j del grupo G usa
-REM EXPERIMENT_SEED + 100*G + 6*j + k (k = 0..5). Quedan en job.M.Semillas.csv.
+REM EXPERIMENT_SEED + 1000*G + 6*j + k (k = 0..5). Quedan en job.M.Semillas.csv.
+REM Con 1000 por grupo no hay semillas repetidas entre grupos hasta 166 repeticiones.
 REM Si EXPERIMENT_SEED no esta definida, se sortea una al inicio del script.
 echo Semilla base del experimento, EXPERIMENT_SEED = %EXPERIMENT_SEED%
-set /a S0=%EXPERIMENT_SEED%+100*%G%
+set /a S0=%EXPERIMENT_SEED%+1000*%G%
 set /a S1=%S0%+1
 set /a S2=%S0%+2
 set /a S3=%S0%+3
 set /a S4=%S0%+4
 set /a S5=%S0%+5
 set SEED_ARGS=-p seed.0=%S0% -p seed.1=%S1% -p seed.2=%S2% -p seed.3=%S3% -p seed.4=%S4% -p seed.5=%S5%
+set "RESULTS_ROOT=out/results"
+if defined EXPERIMENT_OUTPUT_ROOT set "RESULTS_ROOT=%EXPERIMENT_OUTPUT_ROOT%"
+set "GROUP_DIR=%RESULTS_ROOT%/grupo%G%"
+set "RESULTS_ROOT_WIN=%RESULTS_ROOT:/=\%"
+set "GROUP_DIR_WIN=%GROUP_DIR:/=\%"
+
+REM Nunca se escribe sobre resultados existentes: cada corrida empieza en job 0
+REM y reemplazaria los archivos de la anterior.
+if exist "%GROUP_DIR_WIN%\" (
+    echo ERROR: ya existe la carpeta %GROUP_DIR%. No se sobrescriben resultados.
+    echo Defina otra carpeta con EXPERIMENT_OUTPUT_ROOT, o mueva la existente.
+    exit /b 1
+)
+if not exist "%RESULTS_ROOT_WIN%\" mkdir "%RESULTS_ROOT_WIN%"
+
+REM La salida de la consola se guarda en un archivo: trae las semillas, los avisos
+REM de CPLEX y cualquier error. Para seguirla desde otra ventana de PowerShell:
+REM   Get-Content <archivo> -Wait -Tail 20
+set "CONSOLE_LOG=%RESULTS_ROOT_WIN%\consola_grupo%G%.log"
+echo Inicio: %DATE% %TIME%
+echo Salida de la corrida en: %CONSOLE_LOG%
 set OUTPUT_DIR_ARG=
-if defined EXPERIMENT_OUTPUT_ROOT set OUTPUT_DIR_ARG=-p experiment.output.dir=%EXPERIMENT_OUTPUT_ROOT%/grupo%G%
-java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=100 -p pop.subpop.0.size=50 -p experiment.max.instances=8 %SEED_ARGS% %OUTPUT_DIR_ARG%
+if defined EXPERIMENT_OUTPUT_ROOT set OUTPUT_DIR_ARG=-p "experiment.output.dir=%GROUP_DIR%"
+java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=100 -p pop.subpop.0.size=50 -p experiment.max.instances=8 %SEED_ARGS% %OUTPUT_DIR_ARG% > "%CONSOLE_LOG%" 2>&1
 
 if errorlevel 1 (
-    echo ERROR: Fallo la ejecucion del grupo %G%
+    echo ERROR: Fallo la ejecucion del grupo %G%. Revise %CONSOLE_LOG%
     exit /b 1
+)
+echo Termino: %DATE% %TIME%
+
+REM Comprobar que cada llamada a CPLEX respeto el presupuesto de su instancia.
+if defined BUDGET_PCT (
+    echo Verificando el presupuesto del grupo %G%...
+    python scripts\analisis\verificar_presupuesto.py --pct %BUDGET_PCT% "%GROUP_DIR%/evolution*/job.*.CplexUsage.detailed.csv" > "%RESULTS_ROOT_WIN%\verificacion_presupuesto_grupo%G%.txt" 2>&1
+    if errorlevel 1 (
+        echo ERROR: el grupo %G% no paso la verificacion del presupuesto.
+        echo Revise %RESULTS_ROOT_WIN%\verificacion_presupuesto_grupo%G%.txt
+        exit /b 1
+    )
+    echo Presupuesto verificado: OK
 )
 
 echo.
@@ -190,6 +266,11 @@ echo ================================================================
 echo COMPLETADO: %GROUP_NAME%
 echo ================================================================
 echo.
+
+if defined EXPERIMENT_OUTPUT_ROOT (
+    endlocal
+    exit /b 0
+)
 
 REM Generar reporte Excel automáticamente
 echo.
