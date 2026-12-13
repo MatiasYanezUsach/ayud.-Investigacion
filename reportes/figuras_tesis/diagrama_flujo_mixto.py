@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse, FancyBboxPatch, Polygon
 
 OUT = sys.argv[1]
-W, H = 1200, 1470
+W, H = 1236, 1390
 WIDTH_MM = 166.0
 
 plt.rcParams.update({
@@ -87,12 +87,12 @@ def label(x, y, text, ha="center"):
     ax.text(x, y, text, ha=ha, va="center", fontsize=FS_SUB, style="italic", color="#444444", zorder=5)
 
 
-SPINE, CTL_X, RX, RET_X, BUS_X = 345, 110, 775, 1092, 1197
+SPINE, CTL_X, RX, RET_X, LANE_X, BUS_X = 345, 110, 792, 1097, 1206, 1228
 
 # ---- spine -----------------------------------------------------------------
-ini = node("ctl", SPINE, 47, 520, 80,
+ini = node("ctl", SPINE, 49, 476, 90,
            [("Inicio", "b"), (r"instancia $i$, porcentaje $p$ y árbol del individuo", "s")], "ellipse")
-init = node("exa", SPINE, 167, 470, 124,
+init = node("exa", SPINE, 167, 440, 124,
             [(r"InicializarPresupuesto($i$, $p$)", "b"),
              (r"$T_{\mathrm{budget},i} \leftarrow \frac{p}{100} \cdot T_{\mathrm{baseline},i}$", "n"),
              (r"$\mathit{usedBudget} \leftarrow 0$", "n"),
@@ -107,42 +107,49 @@ heu = node("heu", SPINE, 665, 230, 112,
            [("Terminal heurístico:", "b"), ("aplica su operador", "s"), (r"y actualiza $\mathit{sol}$", "s")])
 
 # ---- exact terminal: Algorithm 1, EjecutarTerminalCPLEX ---------------------
-GX0, GX1, GY0, GY1 = 570, 1190, 392, 1302
+GX0, GX1, GY0, GY1 = 598, 1216, 6, 1222
 ax.add_patch(FancyBboxPatch((GX0, GY0), GX1 - GX0, GY1 - GY0,
                             boxstyle="round,pad=0,rounding_size=12", fc="#f7f9fc",
                             ec=STY["exa"][1], lw=0.9, ls=(0, (4, 3)), zorder=1))
-ax.text((GX0 + GX1) / 2, GY0 + 19, r"Terminal exacto: EjecutarTerminalCPLEX($i$, $\mathit{sol}$)",
+ax.text((GX0 + GX1) / 2, GY0 + 21, r"Terminal exacto: EjecutarTerminalCPLEX($i$, $\mathit{sol}$)",
         ha="center", va="center", fontsize=FS, fontweight="bold", color="#2f4a75", zorder=4)
 
-r1 = node("exa", RX, 507, 380, 170,
+BW = 372
+r2 = node("exa", RX, 80, BW, 48,
+          [(r"$\mathit{remaining} \leftarrow T_{\mathrm{budget},i} - \mathit{usedBudget}$", "n")])
+r3 = node("exa", RX, 174, 290, 92, [(r"¿$\mathit{remaining} \leq 0$?", "n")], "diamond")
+r4 = node("exa", RX, 268, BW, 48,
+          [(r"$\mathit{timeLimit} \leftarrow 0{,}4 \times \mathit{remaining}$", "n")])
+r1 = node("exa", RX, 402, BW, 170,
           [("¿Instancia resuelta a", "n"), (r"optimalidad o $\mathit{sol}$ sin cambios", "n"),
            ("desde la última llamada?", "n")], "diamond")
-r2 = node("exa", RX, 640, 380, 48,
-          [(r"$\mathit{remaining} \leftarrow T_{\mathrm{budget},i} - \mathit{usedBudget}$", "n")])
-r3 = node("exa", RX, 735, 290, 92, [(r"¿$\mathit{remaining} \leq 0$?", "n")], "diamond")
-r4 = node("exa", RX, 830, 380, 48,
-          [(r"$\mathit{timeLimit} \leftarrow 0{,}4 \times \mathit{remaining}$", "n")])
-r5 = node("exa", RX, 908, 380, 66,
+r5 = node("exa", RX, 547, BW, 66,
           [(r"Inicializar CPLEX con warm start $\mathit{sol}$", "n"), ("(MIPStart, esfuerzo SolveMIP)", "s")])
-r6 = node("exa", RX, 992, 380, 66,
+r6 = node("exa", RX, 639, BW, 66,
           [(r"$t_{\mathrm{used}} \leftarrow \mathrm{CPLEX}(i,\ \mathit{timeLimit},$", "n"),
            (r"máx. soluciones $= 2)$", "n")])
-r7 = node("exa", RX, 1076, 380, 66,
+rn = node("exa", RX, 777, BW, 176,
+          [("¿Solución de CPLEX", "n"), (r"de menor costo que $\mathit{sol}$, o $\mathit{sol}$", "n"),
+           ("deja clientes sin visitar?", "n")], "diamond")
+JOIN_Y = 886
+r7 = node("exa", RX, 938, BW, 66,
           [(r"$\mathit{usedBudget} \leftarrow \mathit{usedBudget} + t_{\mathrm{used}}$", "n"),
            (r"$\mathit{callCount} \leftarrow \mathit{callCount} + 1$", "n")])
-r8 = node("exa", RX, 1166, 260, 88, [(r"¿$t_{\mathrm{used}} > 0$?", "n")], "diamond")
-top = node("exa", RX, 1262, 300, 56, [(r"Retornar $\top$", "b"), ("CPLEX se ejecutó", "s")])
-b1 = node("omi", RET_X, 507, 188, 62, [(r"Retornar $\bot$", "b"), ("CPLEX no se invoca", "s")])
-b3 = node("omi", RET_X, 735, 188, 62, [(r"Retornar $\bot$", "b"), ("presupuesto agotado", "s")])
-b8 = node("omi", RET_X, 1166, 188, 62, [(r"Retornar $\bot$", "b")])
+r8 = node("exa", RX, 1046, 260, 88, [(r"¿$t_{\mathrm{used}} > 0$?", "n")], "diamond")
+top = node("exa", RX, 1160, 300, 56, [(r"Retornar $\top$", "b"), ("CPLEX se ejecutó", "s")])
+RW = 196
+b3 = node("omi", RET_X, 174, RW, 62, [(r"Retornar $\bot$", "b"), ("presupuesto agotado", "s")])
+z1 = node("exa", RET_X, 402, RW, 62, [(r"$t_{\mathrm{used}} \leftarrow 0$", "n"), ("CPLEX no se ejecuta", "s")])
+sn = node("exa", RET_X, 777, RW, 62, [(r"$\mathit{sol} \leftarrow$ solución", "n"), ("hallada por CPLEX", "n")])
+b8 = node("omi", RET_X, 1046, RW, 46, [(r"Retornar $\bot$", "b")])
 
 # ---- closing ----------------------------------------------------------------
-MERGE_Y = 1330
-ter = node("dec", SPINE, 1405, 270, 104, [("¿Terminó el", "b"), ("recorrido?", "b")], "diamond")
-reg = node("wht", 735, 1405, 390, 76,
+MERGE_Y = 1250
+ter = node("dec", SPINE, 1325, 270, 104, [("¿Terminó el", "b"), ("recorrido?", "b")], "diamond")
+reg = node("wht", 745, 1325, 390, 76,
            [("Registrar métricas de la instancia:", "b"),
             (r"error relativo $e_i$, $\mathit{usedBudget}$ y $\mathit{callCount}$", "s")])
-fin = node("ctl", 1085, 1405, 200, 72, [("Fin", "b"), ("de la instancia", "s")], "ellipse")
+fin = node("ctl", 1100, 1325, 200, 72, [("Fin", "b"), ("de la instancia", "s")], "ellipse")
 
 # ---- arrows -----------------------------------------------------------------
 path([(SPINE, ini["b"]), (SPINE, init["t"])])
@@ -151,39 +158,42 @@ path([(SPINE, vac["b"]), (SPINE, tom["t"])])
 path([(SPINE, tom["b"]), (SPINE, tip["t"])])
 path([(tip["l"], tip["cy"]), (CTL_X, tip["cy"]), (CTL_X, fun["t"])]); label(170, tip["cy"] - 14, "control")
 path([(SPINE, tip["b"]), (SPINE, heu["t"])]); label(SPINE + 12, tip["b"] + 24, "heurístico", "left")
-path([(tip["r"], tip["cy"]), (r1["l"], r1["cy"])]); label(515, tip["cy"] - 14, "exacto")
+path([(tip["r"], tip["cy"]), (584, tip["cy"]), (584, r2["cy"]), (r2["l"], r2["cy"])]); label(520, tip["cy"] - 14, "exacto")
 
-path([(r1["r"], r1["cy"]), (b1["l"], b1["cy"])]); label(982, r1["cy"] - 14, "sí")
-path([(RX, r1["b"]), (RX, r2["t"])]); label(RX + 12, r1["b"] + 13, "no", "left")
 path([(RX, r2["b"]), (RX, r3["t"])])
-path([(r3["r"], r3["cy"]), (b3["l"], b3["cy"])]); label(960, r3["cy"] - 14, "sí")
-path([(RX, r3["b"]), (RX, r4["t"])]); label(RX + 12, r3["b"] + 13, "no", "left")
-path([(RX, r4["b"]), (RX, r5["t"])])
+path([(r3["r"], r3["cy"]), (b3["l"], b3["cy"])]); label(968, r3["cy"] - 14, "sí")
+path([(RX, r3["b"]), (RX, r4["t"])]); label(RX + 12, r3["b"] + 12, "no", "left")
+path([(RX, r4["b"]), (RX, r1["t"])])
+path([(r1["r"], r1["cy"]), (z1["l"], z1["cy"])]); label(975, r1["cy"] - 22, "sí")
+path([(RX, r1["b"]), (RX, r5["t"])]); label(RX + 12, r1["b"] + 13, "no", "left")
 path([(RX, r5["b"]), (RX, r6["t"])])
-path([(RX, r6["b"]), (RX, r7["t"])])
+path([(RX, r6["b"]), (RX, rn["t"])])
+path([(rn["r"], rn["cy"]), (sn["l"], sn["cy"])]); label(975, rn["cy"] - 22, "sí")
+path([(RX, rn["b"]), (RX, r7["t"])]); label(RX + 12, rn["b"] + 13, "no", "left")
+path([(z1["r"], z1["cy"]), (LANE_X, z1["cy"]), (LANE_X, JOIN_Y), (RX, JOIN_Y)], arrow=False)
+path([(RET_X, sn["b"]), (RET_X, JOIN_Y)], arrow=False)
 path([(RX, r7["b"]), (RX, r8["t"])])
-path([(r8["r"], r8["cy"]), (b8["l"], b8["cy"])]); label(952, r8["cy"] - 14, "no")
+path([(r8["r"], r8["cy"]), (b8["l"], b8["cy"])]); label(960, r8["cy"] - 14, "no")
 path([(RX, r8["b"]), (RX, top["t"])]); label(RX + 12, r8["b"] + 13, "sí", "left")
 
-for b in (b1, b3, b8):
-    path([(b["r"], b["cy"]), (BUS_X, b["cy"])], arrow=False)
-path([(BUS_X, b1["cy"]), (BUS_X, MERGE_Y), (SPINE, MERGE_Y)], arrow=False)
-path([(CTL_X, fun["b"]), (CTL_X, 775), (SPINE, 775)], arrow=False)
+path([(b3["r"], b3["cy"]), (BUS_X, b3["cy"]), (BUS_X, MERGE_Y), (SPINE, MERGE_Y)], arrow=False)
+path([(RET_X, b8["b"]), (RET_X, MERGE_Y)], arrow=False)
 path([(RX, top["b"]), (RX, MERGE_Y)], arrow=False)
+path([(CTL_X, fun["b"]), (CTL_X, 775), (SPINE, 775)], arrow=False)
 path([(SPINE, heu["b"]), (SPINE, ter["t"])])
-for x, y in ((RX, MERGE_Y), (SPINE, MERGE_Y), (SPINE, 775)):
+for x, y in ((RX, MERGE_Y), (RET_X, MERGE_Y), (SPINE, MERGE_Y), (SPINE, 775), (RX, JOIN_Y), (RET_X, JOIN_Y)):
     ax.plot([x], [y], marker="o", ms=3.2, color=EDGE, zorder=5)
 
-path([(ter["r"], ter["cy"]), (reg["l"], reg["cy"])]); label((ter["r"] + reg["l"]) / 2, ter["cy"] - 13, "sí")
+path([(ter["r"], ter["cy"]), (reg["l"], reg["cy"])]); label((ter["r"] + reg["l"]) / 2, ter["cy"] - 14, "sí")
 path([(reg["r"], reg["cy"]), (fin["l"], fin["cy"])])
 path([(ter["l"], ter["cy"]), (2, ter["cy"]), (2, tom["cy"]), (tom["l"], tom["cy"])]); label(150, ter["cy"] - 14, "no")
 
 # ---- legend -----------------------------------------------------------------
-LX, LY = 22, 900
+LX, LY = 22, 880
 entries = [("ctl", "Inicio, fin y control"), ("dec", "Decisión del recorrido"),
            ("heu", "Componente heurístico"), ("exa", "Componente exacto"),
-           ("omi", r"Retorno $\bot$")]
-ax.add_patch(FancyBboxPatch((LX, LY), 288, 40 + 30 * len(entries),
+           ("omi", r"Retorno $\bot$ sin ejecutar CPLEX")]
+ax.add_patch(FancyBboxPatch((LX, LY), 336, 40 + 30 * len(entries),
                             boxstyle="round,pad=0,rounding_size=8", fc="white", ec="#bdbdbd", lw=0.7, zorder=3))
 ax.text(LX + 14, LY + 21, "Leyenda", fontsize=FS_SUB, fontweight="bold", color=TXT, va="center", zorder=4)
 for k, (kind, text) in enumerate(entries):
