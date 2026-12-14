@@ -61,6 +61,22 @@ set "EXPERIMENT_OUTPUT_ROOT=%EXPERIMENT_OUTPUT_ROOT:~0,-1%"
 goto trim_output_root
 :output_root_ready
 
+REM Carpeta del tiempo base. Con EXPERIMENT_BASELINE_DIR se usa una linea base
+REM medida aparte, sin tocar out/baseline.
+set "BASELINE_DIR=out/baseline"
+if defined EXPERIMENT_BASELINE_DIR set "BASELINE_DIR=%EXPERIMENT_BASELINE_DIR%"
+:trim_baseline_dir
+if not "%BASELINE_DIR:~-1%"==" " goto baseline_dir_ready
+set "BASELINE_DIR=%BASELINE_DIR:~0,-1%"
+goto trim_baseline_dir
+:baseline_dir_ready
+set "BASELINE_FILE=%BASELINE_DIR%/cplex_baseline_per_instance.csv"
+if not exist "%BASELINE_FILE%" (
+    echo ERROR: no existe el tiempo base %BASELINE_FILE%
+    exit /b 1
+)
+echo Tiempo base: %BASELINE_FILE%
+
 REM El verificador de presupuesto corre despues de cada grupo: se comprueba ahora
 REM que Python responde, y no despues de horas de corrida.
 python --version >nul 2>&1
@@ -241,7 +257,7 @@ echo Inicio: %DATE% %TIME%
 echo Salida de la corrida en: %CONSOLE_LOG%
 set OUTPUT_DIR_ARG=
 if defined EXPERIMENT_OUTPUT_ROOT set OUTPUT_DIR_ARG=-p "experiment.output.dir=%GROUP_DIR%"
-java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=100 -p pop.subpop.0.size=50 -p experiment.max.instances=8 %SEED_ARGS% %OUTPUT_DIR_ARG% > "%CONSOLE_LOG%" 2>&1
+java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" "-Dbaseline.dir=%BASELINE_DIR%" ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=100 -p pop.subpop.0.size=50 -p experiment.max.instances=8 %SEED_ARGS% %OUTPUT_DIR_ARG% > "%CONSOLE_LOG%" 2>&1
 
 if errorlevel 1 (
     echo ERROR: Fallo la ejecucion del grupo %G%. Revise %CONSOLE_LOG%
@@ -252,7 +268,7 @@ echo Termino: %DATE% %TIME%
 REM Comprobar que cada llamada a CPLEX respeto el presupuesto de su instancia.
 if defined BUDGET_PCT (
     echo Verificando el presupuesto del grupo %G%...
-    python scripts\analisis\verificar_presupuesto.py --pct %BUDGET_PCT% "%GROUP_DIR%/evolution*/job.*.CplexUsage.detailed.csv" > "%RESULTS_ROOT_WIN%\verificacion_presupuesto_grupo%G%.txt" 2>&1
+    python scripts\analisis\verificar_presupuesto.py --pct %BUDGET_PCT% --baseline "%BASELINE_FILE%" "%GROUP_DIR%/evolution*/job.*.CplexUsage.detailed.csv" > "%RESULTS_ROOT_WIN%\verificacion_presupuesto_grupo%G%.txt" 2>&1
     if errorlevel 1 (
         echo ERROR: el grupo %G% no paso la verificacion del presupuesto.
         echo Revise %RESULTS_ROOT_WIN%\verificacion_presupuesto_grupo%G%.txt

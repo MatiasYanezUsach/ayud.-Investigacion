@@ -29,7 +29,10 @@ public class CplexBaselineRunner {
     // Configuración
     private static final String EVOLUTION_INSTANCES_PATH = "data/evolution";
     private static final String EVALUATION_INSTANCES_PATH = "data/evaluation";
-    private static final String OUTPUT_PATH = "out/baseline/";
+    private static final String DEFAULT_OUTPUT_PATH = "out/baseline/";
+    // Carpeta de la linea base. Se cambia con -Dbaseline.dir=<carpeta> para medir o leer
+    // un tiempo base nuevo sin tocar el de out/baseline/.
+    private static final String OUTPUT_PATH = resolveOutputPath();
     private static final String RESULTS_FILE = "cplex_baseline_results.csv";
     private static final String SUMMARY_FILE = "cplex_baseline_summary.txt";
     private static final String BASELINE_MAP_FILE = "cplex_baseline_per_instance.csv";
@@ -40,6 +43,15 @@ public class CplexBaselineRunner {
     // Límite de tiempo máximo para CPLEX (en segundos)
     // 1e75 es el valor máximo que acepta el parámetro TiLim de CPLEX (sin tope práctico)
     private static final double MAX_TIME_LIMIT = 1e75;
+
+    private static String resolveOutputPath() {
+        String dir = System.getProperty("baseline.dir");
+        if (dir == null || dir.trim().isEmpty()) {
+            return DEFAULT_OUTPUT_PATH;
+        }
+        dir = dir.trim().replace('\\', '/');
+        return dir.endsWith("/") ? dir : dir + "/";
+    }
 
     public static void main(String[] args) {
         try {
@@ -74,6 +86,12 @@ public class CplexBaselineRunner {
             if (singleInstance) {
                 runSingleInstanceTest(instancesPath, outputPath, timeLimit);
             } else {
+                File existing = new File(OUTPUT_PATH + BASELINE_MAP_FILE);
+                if (existing.exists()) {
+                    System.err.println("ERROR: ya existe una linea base en " + existing.getPath());
+                    System.err.println("No se sobrescribe. Use -Dbaseline.dir=<carpeta nueva>.");
+                    System.exit(1);
+                }
                 runBaselineExperiment();
             }
             
@@ -86,6 +104,7 @@ public class CplexBaselineRunner {
         } catch (Exception e) {
             System.err.println("Error durante la ejecución del experimento:");
             e.printStackTrace();
+            System.exit(1);
         }
     }
     

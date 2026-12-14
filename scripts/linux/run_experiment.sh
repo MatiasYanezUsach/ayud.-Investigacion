@@ -54,6 +54,17 @@ CLASSPATH="bin:ecj:lib/cplex.jar:lib/commons-math3-3.6.1.jar"
 # AJUSTAR ESTA RUTA SEGÚN LA INSTALACIÓN DE CPLEX
 CPLEX_LIB_PATH="/opt/ibm/ILOG/CPLEX_Studio2212/cplex/bin/x86-64_linux"
 
+# Carpeta del tiempo base. Con EXPERIMENT_BASELINE_DIR se usa una linea base
+# medida aparte, sin tocar out/baseline.
+BASELINE_DIR="${EXPERIMENT_BASELINE_DIR:-out/baseline}"
+BASELINE_DIR="${BASELINE_DIR%/}"
+BASELINE_FILE="$BASELINE_DIR/cplex_baseline_per_instance.csv"
+if [ ! -f "$BASELINE_FILE" ]; then
+    echo "ERROR: no existe el tiempo base $BASELINE_FILE"
+    exit 1
+fi
+echo "Tiempo base: $BASELINE_FILE"
+
 echo "================================================================"
 echo "FASE 2: EXPERIMENTOS CON DIFERENTES PRESUPUESTOS DE CPLEX"
 echo "================================================================"
@@ -152,7 +163,7 @@ run_group() {
     if [ -n "$EXPERIMENT_OUTPUT_ROOT" ]; then
         OUTPUT_DIR_ARGS=(-p "experiment.output.dir=$GROUP_DIR")
     fi
-    java -cp "$CLASSPATH" -Djava.library.path="$CPLEX_LIB_PATH" ec.Evolve \
+    java -cp "$CLASSPATH" -Djava.library.path="$CPLEX_LIB_PATH" -Dbaseline.dir="$BASELINE_DIR" ec.Evolve \
         -file src/model/params/$PARAMS_FILE \
         -p experiment.group=$G \
         -p jobs=$R \
@@ -172,6 +183,7 @@ run_group() {
     if [ -n "$BUDGET_PCT" ]; then
         echo "Verificando el presupuesto del grupo $G..."
         if ! python3 scripts/analisis/verificar_presupuesto.py --pct "$BUDGET_PCT" \
+                --baseline "$BASELINE_FILE" \
                 "$GROUP_DIR/evolution*/job.*.CplexUsage.detailed.csv" \
                 > "$RESULTS_ROOT/verificacion_presupuesto_grupo$G.txt" 2>&1; then
             echo "ERROR: el grupo $G no paso la verificacion del presupuesto."

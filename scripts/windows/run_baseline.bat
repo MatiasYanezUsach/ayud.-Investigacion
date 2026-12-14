@@ -42,17 +42,26 @@ if errorlevel 1 (
 
 echo.
 echo Ejecutando experimento de linea base...
-java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" model.CplexBaselineRunner
+REM Con EXPERIMENT_BASELINE_DIR la linea base se guarda en otra carpeta.
+REM El programa se niega a sobrescribir una linea base existente.
+set "BASELINE_DIR=out/baseline"
+if defined EXPERIMENT_BASELINE_DIR set "BASELINE_DIR=%EXPERIMENT_BASELINE_DIR%"
+java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" "-Dbaseline.dir=%BASELINE_DIR%" model.CplexBaselineRunner
+if errorlevel 1 (
+    echo ERROR: la linea base no se completo
+    pause
+    exit /b 1
+)
 
 echo.
 echo ================================================================
 echo EXPERIMENTO COMPLETADO
 echo ================================================================
 echo.
-echo Resultados guardados en: out/baseline/
+echo Resultados guardados en: %BASELINE_DIR%/
 echo.
 echo SIGUIENTE PASO:
-echo 1. Revisar el archivo out/baseline/cplex_baseline_summary.txt
+echo 1. Revisar el archivo %BASELINE_DIR%/cplex_baseline_summary.txt
 echo 2. Tomar nota del valor T_base calculado
 echo 3. Actualizar los archivos de parametros en src/model/params/
 echo    reemplazando TBASE_VALUE con el valor calculado

@@ -208,6 +208,11 @@ python scripts/analisis/verificar_presupuesto.py --pct 0.10 <detailed.csv>   # c
 - `verificar_presupuesto.py` comprueba siete reglas por llamada (suma de usado y restante, límite
   de 0,4 × restante, presupuesto disponible, numeración, tiempo usado frente al límite, acumulado
   y tope del presupuesto), acepta comodines en la ruta y falla si no revisó ninguna fila.
+- Tiempo base en otra carpeta (desde el 2026-12-13): con `EXPERIMENT_BASELINE_DIR` definida
+  (por ejemplo `set EXPERIMENT_BASELINE_DIR=out/baseline_v2`), `run_baseline` guarda ahí la línea
+  base y `run_experiment` y el verificador la leen de ahí. `run_baseline` se niega a sobrescribir
+  una línea base existente, así que `out/baseline/` (abril) no se pierde. `run_experiment` no
+  parte si el archivo `cplex_baseline_per_instance.csv` no existe en esa carpeta.
 - `test_evolution` no sirve como prueba previa del experimento: usa presupuesto 2.0 (200 %).
 
 Detalle de archivos de salida, fases y parámetros: `docs/GUIA_EXPERIMENTO_COMPLETA.md`.
