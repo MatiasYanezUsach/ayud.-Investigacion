@@ -10,8 +10,10 @@ import matplotlib
 matplotlib.rcParams['font.family'] = 'DejaVu Sans'
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # raiz del repo
-RESULTS_DIR = os.path.join(BASE_DIR, "out", "results")
-OUT_DIR = os.path.join(BASE_DIR, "reportes", "graficos", "convergencia")
+os.chdir(BASE_DIR)
+import rutas
+RESULTS_DIR = rutas.RESULTS_DIR
+OUT_DIR = os.path.join(rutas.REPORTS_DIR, "graficos", "convergencia")
 
 
 def leer_best_fitness(grupo: str) -> pd.DataFrame:

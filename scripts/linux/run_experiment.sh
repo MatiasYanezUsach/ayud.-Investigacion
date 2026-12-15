@@ -46,6 +46,9 @@ fi
 
 GROUP=$1
 REPETITIONS=${2:-30}
+# Generaciones por corrida: 100 en el experimento. EXPERIMENT_GENERATIONS las cambia
+# solo para un ensayo corto de los scripts.
+GENERATIONS=${EXPERIMENT_GENERATIONS:-100}
 
 # Configurar classpath
 CLASSPATH="bin:ecj:lib/cplex.jar:lib/commons-math3-3.6.1.jar"
@@ -167,7 +170,7 @@ run_group() {
         -file src/model/params/$PARAMS_FILE \
         -p experiment.group=$G \
         -p jobs=$R \
-        -p generations=100 \
+        -p generations=$GENERATIONS \
         -p pop.subpop.0.size=50 \
         -p experiment.max.instances=8 \
         $SEED_ARGS \
@@ -198,11 +201,6 @@ run_group() {
     echo "COMPLETADO: $GROUP_NAME"
     echo "================================================================"
     echo ""
-
-    # Los reportes automáticos leen out/results y escriben en reportes/.
-    if [ -n "$EXPERIMENT_OUTPUT_ROOT" ]; then
-        return 0
-    fi
 
     echo "Generando reporte Excel..."
     python3 scripts/analisis/generate_excel_report.py $G
@@ -244,11 +242,6 @@ echo "================================================================"
 echo "TODOS LOS EXPERIMENTOS COMPLETADOS"
 echo "================================================================"
 echo ""
-
-if [ -n "$EXPERIMENT_OUTPUT_ROOT" ]; then
-    echo "Reportes automaticos omitidos: leen out/results, no $EXPERIMENT_OUTPUT_ROOT"
-    exit 0
-fi
 
 echo "Generando reporte Excel consolidado..."
 python3 scripts/analisis/generate_excel_report.py

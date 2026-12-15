@@ -213,6 +213,38 @@ python scripts/analisis/verificar_presupuesto.py --pct 0.10 <detailed.csv>   # c
   base y `run_experiment` y el verificador la leen de ahí. `run_baseline` se niega a sobrescribir
   una línea base existente, así que `out/baseline/` (abril) no se pierde. `run_experiment` no
   parte si el archivo `cplex_baseline_per_instance.csv` no existe en esa carpeta.
+- Reloj del presupuesto (desde el 2026-12-15): el tiempo base de cada instancia, el límite de cada
+  llamada y el consumo del presupuesto se miden en ticks del tiempo determinista de CPLEX
+  (`DetTimeLimit`, `getDetTime()`, búsqueda paralela determinista con 2 hilos), solo durante la
+  resolución. Los ticks miden trabajo de CPLEX y no dependen de la carga de la máquina, así que una
+  corrida con las mismas semillas da el mismo resultado. Hasta abril de 2026 el límite usaba el
+  reloj de CPU del proceso y el tiempo base el reloj de pared. Consecuencias: el archivo
+  `cplex_baseline_per_instance.csv` nuevo tiene el encabezado `Instance,BaselineDetTicks` y el
+  programa se detiene si recibe uno en segundos (el de `out/baseline/`); hay que medir el tiempo base
+  en otra carpeta con `EXPERIMENT_BASELINE_DIR`, y con `EXPERIMENT_BASELINE_MAX=8` se miden solo las
+  8 instancias del experimento (unos 8 minutos). En `CplexUsage.detailed.csv` las columnas
+  `TimeLimit`, `TimeUsed`, `BudgetUsed` y `BudgetRemaining` están en ticks y la columna nueva
+  `WallSeconds` da el tiempo de pared de cada resolución (informativo). `verificar_presupuesto.py`
+  admite por defecto un exceso de 200 ticks por llamada (unos 0,1 s): lo habitual es menos de 6, pero una llamada con un límite muy pequeño no alcanza a detenerse antes (visto: límite 13,3 ticks, usó 109,3); para registros de abril usar `--overshoot 0.25`.
+- Reportes de una corrida nueva (desde el 2026-12-15): `generate_excel_report.py`,
+  `generate_charts.py`, `generate_consolidated_report.py`, `generate_comparative_charts.py` y
+  `curva_convergencia.py` toman las carpetas de `scripts/analisis/rutas.py`: resultados en
+  `EXPERIMENT_OUTPUT_ROOT`, tiempo base en `EXPERIMENT_BASELINE_DIR` y salida en
+  `EXPERIMENT_REPORTS_DIR`. Si solo se define la carpeta de resultados, los reportes van a
+  `<resultados>/reportes`, de modo que los de `reportes/` (abril) no se sobrescriben. La unidad de
+  las columnas de CPLEX (`s` o `ticks`) sale del encabezado del tiempo base, y el reporte se detiene
+  si los registros y el tiempo base están en unidades distintas. `run_experiment` ya no omite los
+  reportes cuando se usa otra carpeta de salida. `generate_best_algorithm_time_report.py` y
+  `generate_reeval_mejores_report.py` describen los relojes de abril y se niegan a correr con un
+  tiempo base en ticks: para una corrida nueva hay que rehacerlos.
+- `data/results.txt` usa coma decimal; desde el 2026-12-15 se lee sin depender de la configuración
+  regional (antes fallaba con `InputMismatchException` en un equipo en inglés).
+- CPLEX en Windows: `load_env.bat` comprueba que existan la carpeta de `CPLEX_LIB_PATH` y el JAR, y
+  las variables `CPLEX_LIB_PATH` y `CPLEX_JAR_PATH` definidas en el entorno mandan sobre `.env`. El
+  `.env` versionado apunta a CPLEX Studio 22.1.1; en un equipo con otra versión basta definir las
+  dos variables antes de lanzar.
+- Ensayo corto de los lanzadores: `EXPERIMENT_GENERATIONS` cambia las generaciones por corrida
+  (100 en el experimento).
 - `test_evolution` no sirve como prueba previa del experimento: usa presupuesto 2.0 (200 %).
 
 Detalle de archivos de salida, fases y parámetros: `docs/GUIA_EXPERIMENTO_COMPLETA.md`.

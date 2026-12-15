@@ -14,6 +14,8 @@ Usage: python scripts/analisis/generate_reeval_mejores_report.py [--base DIR] [-
 import os
 # Todas las rutas del script son relativas a la raiz del repositorio (dos niveles arriba de scripts/analisis).
 os.chdir(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import rutas
+rutas.solo_segundos(os.path.basename(__file__))
 
 import argparse
 import csv

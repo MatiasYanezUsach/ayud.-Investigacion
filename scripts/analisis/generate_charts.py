@@ -3,6 +3,7 @@
 import os
 # Todas las rutas del script son relativas a la raiz del repositorio (dos niveles arriba de scripts/analisis).
 os.chdir(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import rutas
 """
 Script para generar gráficos en formato imagen (PNG) a partir de los datos del Excel
 """
@@ -20,11 +21,11 @@ def generate_charts(group_num=None):
     
     # Determinar nombre del archivo Excel
     if group_num is not None:
-        excel_file = f"reportes/RESULTADOS_EXPERIMENTO_GRUPO{group_num}.xlsx"
-        output_dir = f"reportes/graficos/grupo{group_num}"
+        excel_file = f"{rutas.REPORTS_DIR}/RESULTADOS_EXPERIMENTO_GRUPO{group_num}.xlsx"
+        output_dir = f"{rutas.REPORTS_DIR}/graficos/grupo{group_num}"
     else:
-        excel_file = "reportes/RESULTADOS_EXPERIMENTO.xlsx"
-        output_dir = "reportes/graficos/general"
+        excel_file = f"{rutas.REPORTS_DIR}/RESULTADOS_EXPERIMENTO.xlsx"
+        output_dir = f"{rutas.REPORTS_DIR}/graficos/general"
     
     if not os.path.exists(excel_file):
         print(f"ERROR: No se encuentra el archivo {excel_file}")
@@ -44,12 +45,12 @@ def generate_charts(group_num=None):
         df_baseline = pd.read_excel(excel_file, sheet_name="Baseline por Instancia", skiprows=1)
         
         # Ordenar por tiempo y tomar top 20
-        df_baseline_sorted = df_baseline.sort_values('Tiempo Baseline (s)').head(20)
+        df_baseline_sorted = df_baseline.sort_values('Tiempo Baseline (' + rutas.UNIDAD + ')').head(20)
         
         plt.figure(figsize=(14, 8))
-        plt.barh(range(len(df_baseline_sorted)), df_baseline_sorted['Tiempo Baseline (s)'].values)
+        plt.barh(range(len(df_baseline_sorted)), df_baseline_sorted['Tiempo Baseline (' + rutas.UNIDAD + ')'].values)
         plt.yticks(range(len(df_baseline_sorted)), df_baseline_sorted['Instancia'].values)
-        plt.xlabel('Tiempo (segundos)', fontsize=12)
+        plt.xlabel('Tiempo (' + rutas.UNIDAD_LARGA + ')', fontsize=12)
         plt.ylabel('Instancia', fontsize=12)
         plt.title('Tiempo Baseline CPLEX por Instancia (Top 20)', fontsize=14, fontweight='bold')
         plt.grid(axis='x', alpha=0.3)
@@ -83,10 +84,10 @@ def generate_charts(group_num=None):
     print("\n3. Creando gráfico: Tiempo Total CPLEX por Ejecución...")
     try:
         plt.figure(figsize=(12, 6))
-        plt.plot(df_stats['Ejecución'], df_stats['Tiempo Total CPLEX (s)'], 
+        plt.plot(df_stats['Ejecución'], df_stats['Tiempo Total CPLEX (' + rutas.UNIDAD + ')'], 
                 marker='s', linewidth=2, markersize=6, color='orange')
         plt.xlabel('Ejecución', fontsize=12)
-        plt.ylabel('Tiempo (segundos)', fontsize=12)
+        plt.ylabel('Tiempo (' + rutas.UNIDAD_LARGA + ')', fontsize=12)
         plt.title('Tiempo Total CPLEX por Ejecución', fontsize=14, fontweight='bold')
         plt.grid(alpha=0.3)
         plt.tight_layout()

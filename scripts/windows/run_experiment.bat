@@ -50,6 +50,11 @@ set REPETITIONS=%2
 
 if "%REPETITIONS%"=="" set REPETITIONS=30
 
+REM Generaciones por corrida: 100 en el experimento. EXPERIMENT_GENERATIONS las cambia
+REM solo para un ensayo corto de los scripts.
+set GENERATIONS=100
+if defined EXPERIMENT_GENERATIONS set GENERATIONS=%EXPERIMENT_GENERATIONS%
+
 REM Semilla base de todo el experimento (ver la funcion run_group)
 if not defined EXPERIMENT_SEED set /a EXPERIMENT_SEED=%RANDOM%*32768+%RANDOM%+1
 
@@ -131,14 +136,9 @@ echo TODOS LOS EXPERIMENTOS COMPLETADOS
 echo ================================================================
 echo.
 
-REM Los reportes automaticos leen out/results y escriben en reportes/: con otra
-REM carpeta de salida regenerarian los archivos de la corrida anterior.
-if defined EXPERIMENT_OUTPUT_ROOT (
-    echo Reportes automaticos omitidos: leen out/results, no %EXPERIMENT_OUTPUT_ROOT%
-    echo.
-    pause
-    exit /b 0
-)
+REM Los reportes leen las carpetas de EXPERIMENT_OUTPUT_ROOT y EXPERIMENT_BASELINE_DIR
+REM y, con otra carpeta de salida, escriben en ^<carpeta de salida^>/reportes
+REM (o en EXPERIMENT_REPORTS_DIR): los de reportes/ no se tocan.
 
 REM Generar reporte Excel consolidado de todos los grupos
 echo.
@@ -257,7 +257,7 @@ echo Inicio: %DATE% %TIME%
 echo Salida de la corrida en: %CONSOLE_LOG%
 set OUTPUT_DIR_ARG=
 if defined EXPERIMENT_OUTPUT_ROOT set OUTPUT_DIR_ARG=-p "experiment.output.dir=%GROUP_DIR%"
-java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" "-Dbaseline.dir=%BASELINE_DIR%" ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=100 -p pop.subpop.0.size=50 -p experiment.max.instances=8 %SEED_ARGS% %OUTPUT_DIR_ARG% > "%CONSOLE_LOG%" 2>&1
+java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" "-Dbaseline.dir=%BASELINE_DIR%" ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=%GENERATIONS% -p pop.subpop.0.size=50 -p experiment.max.instances=8 %SEED_ARGS% %OUTPUT_DIR_ARG% > "%CONSOLE_LOG%" 2>&1
 
 if errorlevel 1 (
     echo ERROR: Fallo la ejecucion del grupo %G%. Revise %CONSOLE_LOG%
@@ -282,11 +282,6 @@ echo ================================================================
 echo COMPLETADO: %GROUP_NAME%
 echo ================================================================
 echo.
-
-if defined EXPERIMENT_OUTPUT_ROOT (
-    endlocal
-    exit /b 0
-)
 
 REM Generar reporte Excel automáticamente
 echo.

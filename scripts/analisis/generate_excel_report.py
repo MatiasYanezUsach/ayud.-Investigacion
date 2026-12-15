@@ -3,6 +3,7 @@
 import os
 # Todas las rutas del script son relativas a la raiz del repositorio (dos niveles arriba de scripts/analisis).
 os.chdir(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import rutas
 """
 Script para generar reporte Excel de resultados del experimento
 Se ejecuta automáticamente después de cada grupo experimental
@@ -205,7 +206,7 @@ def protocol_instances(baseline, results_base_dir=None, executions=()):
 
 def read_baseline():
     """Lee el archivo de baseline por instancia"""
-    baseline_file = "out/baseline/cplex_baseline_per_instance.csv"
+    baseline_file = rutas.BASELINE_FILE
     if not os.path.exists(baseline_file):
         print(f"ADVERTENCIA: No se encuentra {baseline_file}")
         return {}
@@ -217,7 +218,7 @@ def read_baseline():
             instance = row.get('Instance', '').strip()
             # El CSV tiene comas como separador decimal, pero csv.DictReader las interpreta como separadores de campo
             # Ejemplo: "0,166966" se divide en '0' y '166966'
-            time_str = row.get('BaselineTimeSeconds', '0').strip()
+            time_str = (row.get('BaselineDetTicks') or row.get('BaselineTimeSeconds') or '0').strip()
             
             # Si hay una clave None, significa que el valor se dividió
             if None in row:
@@ -254,6 +255,7 @@ def compute_run_stats(results_base_dir, exec_num):
     det = f"{d}/job.{exec_num}.CplexUsage.detailed.csv"
     if not os.path.exists(det):
         return None
+    rutas.comprobar_unidad(det)
     llamadas = 0
     tiempo = 0.0
     inds = set()
@@ -359,9 +361,9 @@ def find_all_executions(group_num=None):
     
     # Si se especifica un grupo, buscar en out/results/grupo{N}/
     if group_num is not None:
-        results_dir = f"out/results/grupo{group_num}"
+        results_dir = f"{rutas.RESULTS_DIR}/grupo{group_num}"
     else:
-        results_dir = "out/results"
+        results_dir = f"{rutas.RESULTS_DIR}"
     
     if not os.path.exists(results_dir):
         return []
@@ -384,9 +386,9 @@ def generate_excel(group_num=None):
     
     # Determinar nombre del archivo
     if group_num is not None:
-        excel_file = f"reportes/RESULTADOS_EXPERIMENTO_GRUPO{group_num}.xlsx"
+        excel_file = f"{rutas.REPORTS_DIR}/RESULTADOS_EXPERIMENTO_GRUPO{group_num}.xlsx"
     else:
-        excel_file = "reportes/RESULTADOS_EXPERIMENTO.xlsx"
+        excel_file = f"{rutas.REPORTS_DIR}/RESULTADOS_EXPERIMENTO.xlsx"
     
     print(f"\nGenerando reporte Excel: {excel_file}")
     print("=" * 80)
@@ -413,9 +415,9 @@ def generate_excel(group_num=None):
     
     # Determinar el directorio base de resultados
     if group_num is not None:
-        results_base_dir = f"out/results/grupo{group_num}"
+        results_base_dir = f"{rutas.RESULTS_DIR}/grupo{group_num}"
     else:
-        results_base_dir = "out/results"
+        results_base_dir = f"{rutas.RESULTS_DIR}"
     
     # Crear workbook
     wb = Workbook()
@@ -554,23 +556,23 @@ def generate_excel(group_num=None):
         ws_summary.cell(row, 1).font = Font(italic=True, color="666666")
         row += 1
         ws_summary.cell(row, 1).value = "Total:"
-        ws_summary.cell(row, 2).value = f"{sum(times):.3f} segundos"
+        ws_summary.cell(row, 2).value = f"{sum(times):.3f} {rutas.UNIDAD_LARGA}"
         row += 1
         ws_summary.cell(row, 1).value = "Promedio:"
-        ws_summary.cell(row, 2).value = f"{sum(times)/len(times):.3f} segundos"
+        ws_summary.cell(row, 2).value = f"{sum(times)/len(times):.3f} {rutas.UNIDAD_LARGA}"
         row += 1
         ws_summary.cell(row, 1).value = "Mínimo:"
-        ws_summary.cell(row, 2).value = f"{min(times):.3f} segundos"
+        ws_summary.cell(row, 2).value = f"{min(times):.3f} {rutas.UNIDAD_LARGA}"
         row += 1
         ws_summary.cell(row, 1).value = "Máximo:"
-        ws_summary.cell(row, 2).value = f"{max(times):.3f} segundos"
+        ws_summary.cell(row, 2).value = f"{max(times):.3f} {rutas.UNIDAD_LARGA}"
         row += 1
         ws_summary.cell(row, 1).value = "Desviación Estándar:"
         if len(times) > 1:
             mean = sum(times) / len(times)
             variance = sum((t - mean) ** 2 for t in times) / (len(times) - 1)
             std_dev = variance ** 0.5
-            ws_summary.cell(row, 2).value = f"{std_dev:.3f} segundos"
+            ws_summary.cell(row, 2).value = f"{std_dev:.3f} {rutas.UNIDAD_LARGA}"
         row += 2
     
     # Estadísticas consolidadas
@@ -643,7 +645,7 @@ def generate_excel(group_num=None):
         ws_summary.cell(row, 3).value = "(suma de las ejecuciones; fuente: CplexUsage.detailed.csv)"
         row += 1
         ws_summary.cell(row, 1).value = "Tiempo Total CPLEX:"
-        ws_summary.cell(row, 2).value = f"{total_time:.2f} segundos"
+        ws_summary.cell(row, 2).value = f"{total_time:.2f} {rutas.UNIDAD_LARGA}"
         ws_summary.cell(row, 3).value = "(CPU del solver, suma de las ejecuciones)"
         row += 1
         ws_summary.cell(row, 1).value = "Presupuesto CPLEX:"
@@ -702,7 +704,7 @@ def generate_excel(group_num=None):
         row += 1
         
         ws_summary.cell(row, 1).value = "Tiempo Total CPLEX:"
-        ws_summary.cell(row, 2).value = "0.00 segundos"
+        ws_summary.cell(row, 2).value = f"0.00 {rutas.UNIDAD_LARGA}"
         ws_summary.cell(row, 3).value = "(Grupo de control - No usa CPLEX)"
         row += 1
         
@@ -752,7 +754,7 @@ def generate_excel(group_num=None):
     ws_baseline.cell(1, 1).font = Font(italic=True, color="0000FF")
     ws_baseline.cell(1, 1).alignment = Alignment(wrap_text=True)
     
-    headers = ["Instancia", "Tiempo Baseline (s)", "Tipo", "Clientes/Nodos", "Capacidad/Variante", "Usada en el protocolo"]
+    headers = ["Instancia", "Tiempo Baseline (" + rutas.UNIDAD + ")", "Tipo", "Clientes/Nodos", "Capacidad/Variante", "Usada en el protocolo"]
     protocol_set = set(protocol_instances(baseline, results_base_dir, executions))
     for col, header in enumerate(headers, 1):
         cell = ws_baseline.cell(2, col)
@@ -804,15 +806,15 @@ def generate_excel(group_num=None):
     # Nota explicativa
     ws_stats.cell(1, 1).value = ("NOTA: valores POR EJECUCION calculados desde job.M.CplexUsage.detailed.csv (una fila por llamada). "
                                  "'Individuos Evaluados' = generaciones x poblacion (100 x 50 = 5000). 'Individuos con llamadas CPLEX' = individuos que invocaron el terminal exacto al menos una vez. "
-                                 "'Llamadas CPLEX (Total)' = filas del registro. 'Tiempo Total CPLEX (s)' = suma de TimeUsed (CPU del solver, ClockType=1, Threads=2). "
+                                 "'Llamadas CPLEX (Total)' = filas del registro. 'Tiempo Total CPLEX' = suma de TimeUsed (" + ("ticks deterministas de CPLEX, Threads=2" if rutas.UNIDAD == "ticks" else "CPU del solver, ClockType=1, Threads=2") + "). "
                                  "Los promedios por individuo dividen por los individuos evaluados. "
                                  "NO se usa job.M.CplexUsage.statistics.txt: acumula entre los jobs de la misma JVM (valores inflados en versiones anteriores de este Excel).")
     ws_stats.merge_cells(f'A1:G1')
     ws_stats.cell(1, 1).font = Font(italic=True, color="0000FF")
     ws_stats.cell(1, 1).alignment = Alignment(wrap_text=True)
     
-    headers = ["Ejecución", "Individuos Evaluados", "Llamadas CPLEX (Total)", "Tiempo Total CPLEX (s)",
-               "Prom. Llamadas/Indiv", "Prom. Tiempo/Indiv (s)", "Individuos con llamadas CPLEX"]
+    headers = ["Ejecución", "Individuos Evaluados", "Llamadas CPLEX (Total)", "Tiempo Total CPLEX (" + rutas.UNIDAD + ")",
+               "Prom. Llamadas/Indiv", "Prom. Tiempo/Indiv (" + rutas.UNIDAD + ")", "Individuos con llamadas CPLEX"]
     for col, header in enumerate(headers, 1):
         cell = ws_stats.cell(2, col)
         cell.value = header

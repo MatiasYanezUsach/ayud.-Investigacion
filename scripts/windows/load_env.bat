@@ -6,7 +6,16 @@ REM Uso: call load_env.bat
 
 setlocal enabledelayedexpansion
 
+REM Las variables CPLEX_LIB_PATH y CPLEX_JAR_PATH ya definidas en el entorno mandan
+REM sobre las de .env: asi un equipo con otra version de CPLEX no necesita cambiar .env.
+set "PRE_CPLEX_LIB_PATH=%CPLEX_LIB_PATH%"
+set "PRE_CPLEX_JAR_PATH=%CPLEX_JAR_PATH%"
+
 if not exist ".env" (
+    if defined CPLEX_LIB_PATH (
+        echo Archivo .env no encontrado: se usan CPLEX_LIB_PATH y CPLEX_JAR_PATH del entorno.
+        goto env_loaded
+    )
     echo ADVERTENCIA: Archivo .env no encontrado. Usando valores por defecto.
     echo.
     echo Creando archivo .env de ejemplo...
@@ -55,6 +64,9 @@ for /f "usebackq delims=" %%a in (".env") do (
     )
 )
 
+:env_loaded
+if defined PRE_CPLEX_LIB_PATH set "CPLEX_LIB_PATH=!PRE_CPLEX_LIB_PATH!"
+if defined PRE_CPLEX_JAR_PATH set "CPLEX_JAR_PATH=!PRE_CPLEX_JAR_PATH!"
 REM Verificar y configurar valores por defecto si no están definidos
 if not defined CPLEX_JAR_NAME set "CPLEX_JAR_NAME=cplex.jar"
 if not defined PROJECT_DIR set "PROJECT_DIR=%~dp0..\..\"
@@ -65,6 +77,19 @@ if defined CPLEX_JAR_PATH (
     set "CPLEX_JAR=!CPLEX_JAR_PATH!"
 ) else (
     set "CPLEX_JAR=!PROJECT_DIR!lib\!CPLEX_JAR_NAME!"
+)
+
+REM Comprobar ahora que las rutas existen, y no despues con un error de Java.
+if not exist "!CPLEX_LIB_PATH!\" (
+    echo ERROR: no existe la carpeta de CPLEX_LIB_PATH: !CPLEX_LIB_PATH!
+    echo Revise la ruta en .env, o defina CPLEX_LIB_PATH y CPLEX_JAR_PATH antes de ejecutar:
+    echo debe ser la version de CPLEX instalada en este equipo.
+    exit /b 1
+)
+if not exist "!CPLEX_JAR!" (
+    echo ERROR: no existe el JAR de CPLEX: !CPLEX_JAR!
+    echo Revise CPLEX_JAR_PATH en .env o en el entorno.
+    exit /b 1
 )
 
 REM Configurar classpath base

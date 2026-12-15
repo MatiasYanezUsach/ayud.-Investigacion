@@ -5,6 +5,7 @@ desde sus archivos Excel individuales.
 import os
 # Todas las rutas del script son relativas a la raiz del repositorio (dos niveles arriba de scripts/analisis).
 os.chdir(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import rutas
 
 import openpyxl
 from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
@@ -52,7 +53,7 @@ def get_ram_info():
 
 def read_group_data(group_num):
     """Lee los datos de un grupo desde su Excel"""
-    excel_file = f"reportes/RESULTADOS_EXPERIMENTO_GRUPO{group_num}.xlsx"
+    excel_file = f"{rutas.REPORTS_DIR}/RESULTADOS_EXPERIMENTO_GRUPO{group_num}.xlsx"
     if not os.path.exists(excel_file):
         return None
     
@@ -153,7 +154,7 @@ def read_group_data(group_num):
 def generate_consolidated_excel():
     """Genera el reporte Excel consolidado"""
     
-    excel_file = "reportes/RESULTADOS_EXPERIMENTO_CONSOLIDADO.xlsx"
+    excel_file = f"{rutas.REPORTS_DIR}/RESULTADOS_EXPERIMENTO_CONSOLIDADO.xlsx"
     print(f"\nGenerando reporte Excel consolidado: {excel_file}")
     print("=" * 80)
     
@@ -298,7 +299,7 @@ def generate_consolidated_excel():
             # Calcular promedios
             total_indiv = sum(float(s.get('Individuos Evaluados', 0) or 0) for s in stats)
             total_calls = sum(float(s.get('Llamadas CPLEX (Total)', 0) or 0) for s in stats)
-            total_time = sum(float(s.get('Tiempo Total CPLEX (s)', 0) or 0) for s in stats)
+            total_time = sum(float(s.get('Tiempo Total CPLEX (' + rutas.UNIDAD + ')', 0) or 0) for s in stats)
             
             avg_indiv = total_indiv / len(stats) if stats else 0
             avg_calls = total_calls / len(stats) if stats else 0
@@ -365,7 +366,7 @@ def generate_consolidated_excel():
     
     row += 2
     headers = ["Grupo", "Ejecución", "Individuos Evaluados", "Llamadas CPLEX (Total)",
-               "Tiempo Total CPLEX (s)", "Promedio Llamadas/Indiv", "Promedio Tiempo/Indiv (s)",
+               "Tiempo Total CPLEX (" + rutas.UNIDAD + ")", "Promedio Llamadas/Indiv", "Promedio Tiempo/Indiv (" + rutas.UNIDAD + ")",
                "Fitness ERP Final", "Mejor Fitness ERP"]
     
     for col, header in enumerate(headers, 1):
@@ -401,9 +402,9 @@ def generate_consolidated_excel():
             ws_detailed.cell(row, 2).value = exec_num + 1
             ws_detailed.cell(row, 3).value = float(stat.get('Individuos Evaluados', 0) or 0)
             ws_detailed.cell(row, 4).value = float(stat.get('Llamadas CPLEX (Total)', 0) or 0)
-            ws_detailed.cell(row, 5).value = float(stat.get('Tiempo Total CPLEX (s)', 0) or 0)
+            ws_detailed.cell(row, 5).value = float(stat.get('Tiempo Total CPLEX (' + rutas.UNIDAD + ')', 0) or 0)
             ws_detailed.cell(row, 6).value = float(stat.get('Prom. Llamadas/Indiv', 0) or 0)
-            ws_detailed.cell(row, 7).value = float(stat.get('Prom. Tiempo/Indiv (s)', 0) or 0)
+            ws_detailed.cell(row, 7).value = float(stat.get('Prom. Tiempo/Indiv (' + rutas.UNIDAD + ')', 0) or 0)
             ws_detailed.cell(row, 8).value = final_fitness
             ws_detailed.cell(row, 9).value = best_fitness
             

@@ -5,6 +5,7 @@ Cada gráfico muestra las 6 curvas (una por grupo) con diferentes colores y leye
 import os
 # Todas las rutas del script son relativas a la raiz del repositorio (dos niveles arriba de scripts/analisis).
 os.chdir(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import rutas
 
 import openpyxl
 import matplotlib.pyplot as plt
@@ -26,7 +27,7 @@ PRESUPUESTOS = {
 COLORES = ['#e41a1c', '#377eb8', '#4daf4a', '#984ea3', '#ff7f00', '#f781bf']
 
 # Directorio de salida
-OUTPUT_DIR = "reportes/graficos/comparativos"
+OUTPUT_DIR = f"{rutas.REPORTS_DIR}/graficos/comparativos"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # Configuración de matplotlib
@@ -37,7 +38,7 @@ plt.rcParams['grid.alpha'] = 0.3
 
 def cargar_datos_grupo(grupo_num):
     """Carga los datos de un grupo desde su Excel."""
-    archivo_excel = f"reportes/RESULTADOS_EXPERIMENTO_GRUPO{grupo_num}.xlsx"
+    archivo_excel = f"{rutas.REPORTS_DIR}/RESULTADOS_EXPERIMENTO_GRUPO{grupo_num}.xlsx"
     
     if not os.path.exists(archivo_excel):
         print(f"ADVERTENCIA: No se encontró {archivo_excel}")
@@ -223,7 +224,7 @@ def grafico_1_baseline_tiempos(todos_datos):
                 color=COLORES[idx], alpha=0.8)
     
     plt.xlabel('Instancia', fontsize=12, fontweight='bold')
-    plt.ylabel('Tiempo (segundos)', fontsize=12, fontweight='bold')
+    plt.ylabel('Tiempo (' + rutas.UNIDAD_LARGA + ')', fontsize=12, fontweight='bold')
     plt.title('Comparación de Tiempos Baseline CPLEX por Instancia\n(Todos los Grupos)', 
               fontsize=14, fontweight='bold')
     plt.xticks(x_pos, instancias_ordenadas, rotation=45, ha='right')
@@ -275,7 +276,7 @@ def grafico_3_tiempo_cplex(todos_datos):
                 color=COLORES[idx], alpha=0.8)
     
     plt.xlabel('Número de Ejecución', fontsize=12, fontweight='bold')
-    plt.ylabel('Tiempo Total CPLEX (segundos)', fontsize=12, fontweight='bold')
+    plt.ylabel('Tiempo Total CPLEX (' + rutas.UNIDAD_LARGA + ')', fontsize=12, fontweight='bold')
     plt.title('Tiempo Total de CPLEX por Ejecución\n(Comparación entre Grupos)', 
               fontsize=14, fontweight='bold')
     plt.legend(loc='best', framealpha=0.9)
