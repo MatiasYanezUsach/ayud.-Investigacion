@@ -1,0 +1,46 @@
+================================================================
+RESUMEN ESTADISTICO - LINEA BASE CPLEX PURO
+================================================================
+
+INSTANCIAS PROCESADAS:
+  Total: 8
+  Evolución: 8 resueltas
+  Evaluación: 0 resueltas
+
+ESTADISTICAS - INSTANCIAS DE EVOLUCION:
+  Promedio: 60,525 segundos
+  Mínimo:   5,217 segundos
+  Máximo:   177,949 segundos
+  Desv.Est: 59,164 segundos
+  Total:    484,198 segundos
+
+ESTADISTICAS GLOBALES:
+  Promedio: 60,525 segundos
+  Mínimo:   5,217 segundos
+  Máximo:   177,949 segundos
+  Desv.Est: 59,164 segundos
+  Total:    484,198 segundos
+
+================================================================
+T_base (Tiempo Promedio por Instancia): 60,525 segundos
+================================================================
+
+PRESUPUESTOS PARA GRUPOS EXPERIMENTALES:
+NOTA: Los presupuestos se calculan POR INSTANCIA usando el baseline
+      de cada instancia individual, no el promedio.
+  Grupo 0 (0%):    0.000 segundos (sin CPLEX)
+  Grupo 1 (10%):   Cada instancia usa 10% de su propio baseline
+  Grupo 2 (25%):   Cada instancia usa 25% de su propio baseline
+  Grupo 3 (50%):   Cada instancia usa 50% de su propio baseline
+  Grupo 4 (75%):   Cada instancia usa 75% de su propio baseline
+  Grupo 5 (100%):  Cada instancia usa 100% de su propio baseline
+
+REFERENCIA - Promedio global T_base: 60,525 segundos
+(Este valor es solo para referencia; el presupuesto se calcula por instancia)
+
+================================================================
+SIGUIENTE PASO:
+El sistema ahora carga el baseline por instancia automáticamente.
+Los archivos de parámetros deben contener el porcentaje (ej: 0.10 para 10%),
+y el presupuesto se calculará por instancia usando: baseline_instancia × porcentaje
+================================================================
