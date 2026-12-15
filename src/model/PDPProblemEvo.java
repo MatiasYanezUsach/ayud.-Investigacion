@@ -382,7 +382,10 @@ public class PDPProblemEvo extends GPProblem implements SimpleProblemForm {
     public static double Relative_Error(Instance inst){//Retorna Error Relativo, de un individuo
         double error_rel = 0;
         boolean opt = inst.isOptimalKnown();
-        double currentProfit = inst.getPdpInstance().getTotalCost();
+        // Costo penalizado: cada cliente sin visitar suma getMaxCost(), igual que en el
+        // conteo de aciertos, para que una solución parcial no parezca mejor que una completa.
+        PDPInstance pdp = inst.getPdpInstance();
+        double currentProfit = pdp.getTotalCost() + pdp.getNotVisited().size()*pdp.getMaxCost();
         if(opt){
             double optimo = inst.getOptimal();
             if(optimo == 0.0) {

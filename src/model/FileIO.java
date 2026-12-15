@@ -60,7 +60,9 @@ public class FileIO {
 		while(s.hasNextLine() && !found) {
 			boolean isOptimal = false;
 			String instName = s.next();
-			double token = s.nextDouble();
+			// results.txt trae coma decimal: se lee como texto para no depender de la
+			// configuración regional del equipo (Scanner.nextDouble falla fuera de es_*).
+			double token = Double.parseDouble(s.next().replace(',', '.'));
 			double objective = Precision.round(token,2);
 			if(s.next().equals("Optimal")) {
 				isOptimal = true;
