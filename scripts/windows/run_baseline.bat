@@ -50,7 +50,10 @@ REM Con EXPERIMENT_BASELINE_MAX=N solo se miden las primeras N instancias de evo
 REM (8 = las del experimento). El tiempo base queda en ticks deterministas de CPLEX.
 set "BASELINE_ARGS="
 if defined EXPERIMENT_BASELINE_MAX set "BASELINE_ARGS=-maxInstances %EXPERIMENT_BASELINE_MAX%"
-java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" "-Dbaseline.dir=%BASELINE_DIR%" model.CplexBaselineRunner %BASELINE_ARGS%
+REM El tiempo base se mide con los mismos hilos de CPLEX que usara el experimento.
+set "CPLEX_THREADS=2"
+if defined EXPERIMENT_CPLEX_THREADS set "CPLEX_THREADS=%EXPERIMENT_CPLEX_THREADS%"
+java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" "-Dbaseline.dir=%BASELINE_DIR%" -Dcplex.threads=%CPLEX_THREADS% model.CplexBaselineRunner %BASELINE_ARGS%
 if errorlevel 1 (
     echo ERROR: la linea base no se completo
     pause

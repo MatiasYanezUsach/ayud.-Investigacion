@@ -221,19 +221,29 @@ REM Agregar -p experiment.group=%G% para separar resultados por grupo
 REM Si la variable EXPERIMENT_OUTPUT_ROOT esta definida, los resultados van a
 REM %EXPERIMENT_OUTPUT_ROOT%/grupoN/evolutionM y NO se sobrescribe out/results.
 REM Ejemplo:  set EXPERIMENT_OUTPUT_ROOT=out/results_v2
-REM Semillas: una por hilo (6), distintas en cada grupo. ECJ suma 6 por cada
-REM repeticion, asi que la repeticion j del grupo G usa
-REM EXPERIMENT_SEED + 1000*G + 6*j + k (k = 0..5). Quedan en job.M.Semillas.csv.
-REM Con 1000 por grupo no hay semillas repetidas entre grupos hasta 166 repeticiones.
+REM Hilos: EXPERIMENT_EVAL_THREADS hilos de evaluacion (6 por defecto) y
+REM EXPERIMENT_CPLEX_THREADS hilos de CPLEX por llamada (2 por defecto). El tiempo base
+REM debe haberse medido con el mismo numero de hilos de CPLEX.
+REM Semillas: una por hilo, distintas en cada grupo. ECJ suma el numero de hilos por
+REM cada repeticion, asi que la repeticion j del grupo G usa
+REM EXPERIMENT_SEED + 1000*G + HILOS*j + k (k = 0..HILOS-1). Quedan en job.M.Semillas.csv.
+REM Con 1000 por grupo y 6 hilos no hay semillas repetidas entre grupos hasta 166 repeticiones.
 REM Si EXPERIMENT_SEED no esta definida, se sortea una al inicio del script.
+set "EVAL_THREADS=6"
+if defined EXPERIMENT_EVAL_THREADS set "EVAL_THREADS=%EXPERIMENT_EVAL_THREADS%"
+set "CPLEX_THREADS=2"
+if defined EXPERIMENT_CPLEX_THREADS set "CPLEX_THREADS=%EXPERIMENT_CPLEX_THREADS%"
+echo Hilos de evaluacion = %EVAL_THREADS%, hilos de CPLEX por llamada = %CPLEX_THREADS%
 echo Semilla base del experimento, EXPERIMENT_SEED = %EXPERIMENT_SEED%
 set /a S0=%EXPERIMENT_SEED%+1000*%G%
-set /a S1=%S0%+1
-set /a S2=%S0%+2
-set /a S3=%S0%+3
-set /a S4=%S0%+4
-set /a S5=%S0%+5
-set SEED_ARGS=-p seed.0=%S0% -p seed.1=%S1% -p seed.2=%S2% -p seed.3=%S3% -p seed.4=%S4% -p seed.5=%S5%
+set /a LAST_THREAD=%EVAL_THREADS%-1
+set "SEED_ARGS=-p evalthreads=%EVAL_THREADS% -p breedthreads=%EVAL_THREADS%"
+setlocal EnableDelayedExpansion
+for /L %%k in (0,1,%LAST_THREAD%) do (
+    set /a SK=%S0%+%%k
+    set "SEED_ARGS=!SEED_ARGS! -p seed.%%k=!SK!"
+)
+for /f "delims=" %%s in ("!SEED_ARGS!") do endlocal & set "SEED_ARGS=%%s"
 set "RESULTS_ROOT=out/results"
 if defined EXPERIMENT_OUTPUT_ROOT set "RESULTS_ROOT=%EXPERIMENT_OUTPUT_ROOT%"
 set "GROUP_DIR=%RESULTS_ROOT%/grupo%G%"
@@ -257,7 +267,7 @@ echo Inicio: %DATE% %TIME%
 echo Salida de la corrida en: %CONSOLE_LOG%
 set OUTPUT_DIR_ARG=
 if defined EXPERIMENT_OUTPUT_ROOT set OUTPUT_DIR_ARG=-p "experiment.output.dir=%GROUP_DIR%"
-java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" "-Dbaseline.dir=%BASELINE_DIR%" ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=%GENERATIONS% -p pop.subpop.0.size=50 -p experiment.max.instances=8 %SEED_ARGS% %OUTPUT_DIR_ARG% > "%CONSOLE_LOG%" 2>&1
+java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" "-Dbaseline.dir=%BASELINE_DIR%" -Dcplex.threads=%CPLEX_THREADS% ec.Evolve -file src/model/params/%PARAMS_FILE% -p experiment.group=%G% -p jobs=%R% -p generations=%GENERATIONS% -p pop.subpop.0.size=50 -p experiment.max.instances=8 %SEED_ARGS% %OUTPUT_DIR_ARG% > "%CONSOLE_LOG%" 2>&1
 
 if errorlevel 1 (
     echo ERROR: Fallo la ejecucion del grupo %G%. Revise %CONSOLE_LOG%

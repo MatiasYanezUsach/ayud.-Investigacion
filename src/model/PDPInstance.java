@@ -1589,7 +1589,8 @@ public class PDPInstance {
             }
 
             addCurrentSolutionAsMIPStart(cplex, x, n);
-            // LIMITE EN TIEMPO DETERMINISTA (TICKS), CON BUSQUEDA PARALELA DETERMINISTA
+            // LIMITE EN TIEMPO DETERMINISTA (TICKS). Si CPLEX usa mas de un hilo, la
+            // busqueda paralela es determinista.
             cplex.setParam(IloCplex.Param.Parallel, 1);
             cplex.setParam(IloCplex.Param.DetTimeLimit, detTimeLimitTicks);
             cplex.setParam(IloCplex.Param.Simplex.Display, 0);
@@ -1603,7 +1604,7 @@ public class PDPInstance {
                 cplex.setParam(IloCplex.Param.MIP.Limits.Solutions, 2);
                 cplex.setParam(IloCplex.Param.Emphasis.MIP, 1);
             }
-            cplex.setParam(IloCplex.Param.Threads, 2);
+            cplex.setParam(IloCplex.Param.Threads, CplexBaselineRunner.cplexThreads());
 
 
             double start = cplex.getDetTime();

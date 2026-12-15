@@ -806,7 +806,7 @@ def generate_excel(group_num=None):
     # Nota explicativa
     ws_stats.cell(1, 1).value = ("NOTA: valores POR EJECUCION calculados desde job.M.CplexUsage.detailed.csv (una fila por llamada). "
                                  "'Individuos Evaluados' = generaciones x poblacion (100 x 50 = 5000). 'Individuos con llamadas CPLEX' = individuos que invocaron el terminal exacto al menos una vez. "
-                                 "'Llamadas CPLEX (Total)' = filas del registro. 'Tiempo Total CPLEX' = suma de TimeUsed (" + ("ticks deterministas de CPLEX, Threads=2" if rutas.UNIDAD == "ticks" else "CPU del solver, ClockType=1, Threads=2") + "). "
+                                 "'Llamadas CPLEX (Total)' = filas del registro. 'Tiempo Total CPLEX' = suma de TimeUsed (" + ("ticks deterministas de CPLEX" if rutas.UNIDAD == "ticks" else "CPU del solver, ClockType=1, Threads=2") + "). "
                                  "Los promedios por individuo dividen por los individuos evaluados. "
                                  "NO se usa job.M.CplexUsage.statistics.txt: acumula entre los jobs de la misma JVM (valores inflados en versiones anteriores de este Excel).")
     ws_stats.merge_cells(f'A1:G1')

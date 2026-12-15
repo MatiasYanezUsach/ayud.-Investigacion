@@ -213,6 +213,15 @@ python scripts/analisis/verificar_presupuesto.py --pct 0.10 <detailed.csv>   # c
   base y `run_experiment` y el verificador la leen de ahí. `run_baseline` se niega a sobrescribir
   una línea base existente, así que `out/baseline/` (abril) no se pierde. `run_experiment` no
   parte si el archivo `cplex_baseline_per_instance.csv` no existe en esa carpeta.
+- Hilos: 6 hilos de evaluación y 2 hilos de CPLEX por llamada, como en abril de 2026. Desde el
+  2026-12-15 se pueden cambiar con `EXPERIMENT_EVAL_THREADS` y `EXPERIMENT_CPLEX_THREADS`. En el PC
+  del experimento (8 núcleos, 16 hilos lógicos) se probó 16 de evaluación con 1 de CPLEX: produce
+  cerca del doble de ticks por segundo, pero el tiempo base con 1 hilo también es casi el doble
+  (1 692 962 ticks frente a 898 343 en las ocho instancias), así que la duración no mejora. El
+  tiempo base depende de los hilos de CPLEX: `run_baseline` los anota en
+  `cplex_baseline_threads.txt` y `run_experiment` no parte si no coinciden con los suyos. Los
+  resultados solo se repiten con el mismo número de hilos de evaluación, porque cada hilo tiene su
+  semilla.
 - Reloj del presupuesto (desde el 2026-12-15): el tiempo base de cada instancia, el límite de cada
   llamada y el consumo del presupuesto se miden en ticks del tiempo determinista de CPLEX
   (`DetTimeLimit`, `getDetTime()`, búsqueda paralela determinista con 2 hilos), solo durante la

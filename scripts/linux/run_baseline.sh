@@ -43,7 +43,7 @@ BASELINE_DIR="${BASELINE_DIR%/}"
 # (8 = las del experimento). El tiempo base queda en ticks deterministas de CPLEX.
 BASELINE_ARGS=()
 [ -n "$EXPERIMENT_BASELINE_MAX" ] && BASELINE_ARGS=(-maxInstances "$EXPERIMENT_BASELINE_MAX")
-java -cp "$CLASSPATH" -Djava.library.path="$CPLEX_LIB_PATH" -Dbaseline.dir="$BASELINE_DIR" model.CplexBaselineRunner "${BASELINE_ARGS[@]}"
+java -cp "$CLASSPATH" -Djava.library.path="$CPLEX_LIB_PATH" -Dbaseline.dir="$BASELINE_DIR" -Dcplex.threads="${EXPERIMENT_CPLEX_THREADS:-2}" model.CplexBaselineRunner "${BASELINE_ARGS[@]}"
 if [ $? -ne 0 ]; then
     echo "ERROR: la linea base no se completo"
     exit 1

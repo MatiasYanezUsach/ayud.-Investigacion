@@ -157,6 +157,13 @@ public class PDPProblemEvo extends GPProblem implements SimpleProblemForm {
         // El tiempo base se comprueba aquí, en el hilo principal: un error dentro de un
         // hilo de evaluación no detiene a ECJ, que queda esperando para siempre.
         if (cplexBudgetPercentage > 0) {
+            try {
+                CplexBaselineRunner.checkBaselineThreads();
+            } catch (IllegalStateException e) {
+                state.output.fatal(e.getMessage());
+            }
+            System.out.println("Hilos: evaluacion=" + state.evalthreads + ", CPLEX por llamada="
+                + CplexBaselineRunner.cplexThreads());
             for (PDPData seleccionada : data) {
                 String nombre = seleccionada.getInstance().getName();
                 Double base0 = null;

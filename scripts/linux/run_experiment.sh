@@ -132,17 +132,23 @@ run_group() {
     echo "================================================================"
     echo ""
     
-    # Semillas: una por hilo (6), distintas en cada grupo. ECJ suma 6 por cada
-    # repetición, así que la repetición j del grupo G usa
-    # EXPERIMENT_SEED + 1000*G + 6*j + k (k = 0..5). Quedan en job.M.Semillas.csv.
-    # Con 1000 por grupo no hay semillas repetidas entre grupos hasta 166 repeticiones.
+    # Hilos: EXPERIMENT_EVAL_THREADS hilos de evaluación (6 por defecto) y
+    # EXPERIMENT_CPLEX_THREADS hilos de CPLEX por llamada (2 por defecto). El tiempo base
+    # debe haberse medido con el mismo número de hilos de CPLEX.
+    # Semillas: una por hilo, distintas en cada grupo. ECJ suma el número de hilos por
+    # cada repetición, así que la repetición j del grupo G usa
+    # EXPERIMENT_SEED + 1000*G + HILOS*j + k (k = 0..HILOS-1). Quedan en job.M.Semillas.csv.
+    # Con 1000 por grupo y 6 hilos no hay semillas repetidas entre grupos hasta 166 repeticiones.
+    local EVAL_THREADS="${EXPERIMENT_EVAL_THREADS:-6}"
+    local CPLEX_THREADS="${EXPERIMENT_CPLEX_THREADS:-2}"
+    echo "Hilos de evaluación = $EVAL_THREADS, hilos de CPLEX por llamada = $CPLEX_THREADS"
     # Si EXPERIMENT_SEED no está definida, se sortea una y se informa.
     if [ -z "$EXPERIMENT_SEED" ]; then
         EXPERIMENT_SEED=$(( (RANDOM * 32768 + RANDOM) % 1000000000 + 1 ))
     fi
     echo "Semilla base del experimento (EXPERIMENT_SEED): $EXPERIMENT_SEED"
-    SEED_ARGS=""
-    for k in 0 1 2 3 4 5; do
+    SEED_ARGS="-p evalthreads=$EVAL_THREADS -p breedthreads=$EVAL_THREADS"
+    for k in $(seq 0 $(( EVAL_THREADS - 1 ))); do
         SEED_ARGS="$SEED_ARGS -p seed.$k=$(( EXPERIMENT_SEED + 1000 * G + k ))"
     done
 
@@ -166,7 +172,7 @@ run_group() {
     if [ -n "$EXPERIMENT_OUTPUT_ROOT" ]; then
         OUTPUT_DIR_ARGS=(-p "experiment.output.dir=$GROUP_DIR")
     fi
-    java -cp "$CLASSPATH" -Djava.library.path="$CPLEX_LIB_PATH" -Dbaseline.dir="$BASELINE_DIR" ec.Evolve \
+    java -cp "$CLASSPATH" -Djava.library.path="$CPLEX_LIB_PATH" -Dbaseline.dir="$BASELINE_DIR" -Dcplex.threads="$CPLEX_THREADS" ec.Evolve \
         -file src/model/params/$PARAMS_FILE \
         -p experiment.group=$G \
         -p jobs=$R \

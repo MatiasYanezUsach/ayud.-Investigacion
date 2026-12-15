@@ -38,6 +38,49 @@ public class CplexBaselineRunner {
     private static final String BASELINE_MAP_FILE = "cplex_baseline_per_instance.csv";
     // El tiempo base por instancia se guarda en ticks del tiempo determinista de CPLEX
     private static final String BASELINE_MAP_HEADER = "Instance,BaselineDetTicks";
+    // Hilos de CPLEX con que se midio el tiempo base. Los ticks hasta el optimo dependen
+    // de ese numero, asi que el experimento debe usar el mismo.
+    private static final String BASELINE_THREADS_FILE = "cplex_baseline_threads.txt";
+    private static final int DEFAULT_CPLEX_THREADS = 2;
+
+    /**
+     * Hilos que usa CPLEX en cada llamada (tiempo base y terminal). Por defecto 2;
+     * se cambia con -Dcplex.threads=N.
+     */
+    public static int cplexThreads() {
+        int n = Integer.getInteger("cplex.threads", DEFAULT_CPLEX_THREADS);
+        if (n < 1) {
+            throw new IllegalStateException("cplex.threads debe ser 1 o mas (valor: " + n + ")");
+        }
+        return n;
+    }
+
+    /**
+     * Comprueba que el tiempo base se midio con los mismos hilos de CPLEX que usa
+     * esta ejecucion. Lanza IllegalStateException si falta el registro o no coincide.
+     */
+    public static void checkBaselineThreads() {
+        File f = new File(OUTPUT_PATH + BASELINE_THREADS_FILE);
+        String contenido;
+        try {
+            contenido = new String(java.nio.file.Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).trim();
+        } catch (IOException e) {
+            throw new IllegalStateException("Falta " + f.getAbsolutePath()
+                + ": no se sabe con cuantos hilos de CPLEX se midio el tiempo base."
+                + " Mida de nuevo el tiempo base en otra carpeta con EXPERIMENT_BASELINE_DIR.");
+        }
+        int medidos;
+        try {
+            medidos = Integer.parseInt(contenido);
+        } catch (NumberFormatException e) {
+            throw new IllegalStateException("Contenido no valido en " + f.getAbsolutePath() + ": " + contenido);
+        }
+        if (medidos != cplexThreads()) {
+            throw new IllegalStateException("El tiempo base se midio con " + medidos
+                + " hilo(s) de CPLEX y esta ejecucion usa " + cplexThreads()
+                + ". Use el mismo numero (EXPERIMENT_CPLEX_THREADS) o mida de nuevo el tiempo base.");
+        }
+    }
     
     // Map para almacenar baseline por instancia: nombre instancia -> tiempo baseline
     private static Map<String, Double> baselinePerInstance = new HashMap<>();
@@ -533,7 +576,12 @@ public class CplexBaselineRunner {
         }
         
         writer.close();
+        try (PrintWriter hilos = new PrintWriter(new OutputStreamWriter(
+                new FileOutputStream(OUTPUT_PATH + BASELINE_THREADS_FILE), StandardCharsets.UTF_8))) {
+            hilos.println(cplexThreads());
+        }
         System.out.println("Baseline por instancia guardado en: " + OUTPUT_PATH + BASELINE_MAP_FILE);
+        System.out.println("Hilos de CPLEX del tiempo base: " + cplexThreads());
         System.out.println("Total instancias con baseline: " + baselinePerInstance.size());
     }
     
