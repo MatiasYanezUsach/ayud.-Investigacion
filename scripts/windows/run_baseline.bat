@@ -46,7 +46,11 @@ REM Con EXPERIMENT_BASELINE_DIR la linea base se guarda en otra carpeta.
 REM El programa se niega a sobrescribir una linea base existente.
 set "BASELINE_DIR=out/baseline"
 if defined EXPERIMENT_BASELINE_DIR set "BASELINE_DIR=%EXPERIMENT_BASELINE_DIR%"
-java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" "-Dbaseline.dir=%BASELINE_DIR%" model.CplexBaselineRunner
+REM Con EXPERIMENT_BASELINE_MAX=N solo se miden las primeras N instancias de evolucion
+REM (8 = las del experimento). El tiempo base queda en ticks deterministas de CPLEX.
+set "BASELINE_ARGS="
+if defined EXPERIMENT_BASELINE_MAX set "BASELINE_ARGS=-maxInstances %EXPERIMENT_BASELINE_MAX%"
+java -cp "%CLASSPATH%" -Djava.library.path="%CPLEX_LIB_PATH%" "-Dbaseline.dir=%BASELINE_DIR%" model.CplexBaselineRunner %BASELINE_ARGS%
 if errorlevel 1 (
     echo ERROR: la linea base no se completo
     pause

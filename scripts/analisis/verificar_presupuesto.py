@@ -14,12 +14,17 @@ thesis), with T_budget = percentage x baseline(instance):
 
 R4 and R6 need the EvalId column and are skipped without it.
 
+Units: the baseline, TimeLimit, TimeUsed and the budget columns are CPLEX
+deterministic ticks (baseline header "Instance,BaselineDetTicks"). Logs and
+baselines from April 2026 are in seconds; they can still be checked, and the
+unit found in the baseline header is printed.
+
 Exit code 0 when no row breaks a rule, 1 otherwise. A file with no checked row
 is also a failure: an empty or mismatched log proves nothing.
 
 Usage:
   python verificar_presupuesto.py --pct 0.10 [--baseline FILE] [--tol 0.002]
-                                  [--overshoot 0.25] CSV [CSV ...]
+                                  [--overshoot 200] CSV [CSV ...]
 
 CSV may contain wildcards, e.g. "out/results_v2/grupo1/evolution*/job.*.CplexUsage.detailed.csv".
 """
@@ -34,7 +39,9 @@ def load_baseline(path):
     base = {}
     with open(path, newline="", encoding="utf-8") as fh:
         reader = csv.reader(fh)
-        next(reader)
+        header = next(reader)
+        unit = "ticks" if len(header) >= 2 and header[1].strip() == "BaselineDetTicks" else "seconds"
+        print(f"baseline {path}: unit = {unit}")
         for row in reader:
             if len(row) >= 2:
                 base[row[0].strip()] = float(row[1].replace(",", "."))
@@ -102,9 +109,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pct", type=float, required=True, help="budget as a fraction of the baseline, e.g. 0.10")
     parser.add_argument("--baseline", default="out/baseline/cplex_baseline_per_instance.csv")
-    parser.add_argument("--tol", type=float, default=0.002, help="absolute tolerance in seconds")
-    parser.add_argument("--overshoot", type=float, default=0.25,
-                        help="seconds a call may run past its time limit (default 0.25)")
+    parser.add_argument("--tol", type=float, default=0.002, help="absolute tolerance, in the unit of the log")
+    # CPLEX checks its deterministic limit at intervals, so a call ends late: usually under
+    # 6 ticks, but a call with a very small limit cannot stop before its first check
+    # (seen: limit 13.3 ticks, used 109.3, 14 ms of wall time; 5 of 3960 calls). 200 ticks
+    # is about 0.1 s. For April logs, in seconds, pass --overshoot 0.25.
+    parser.add_argument("--overshoot", type=float, default=200.0,
+                        help="amount a call may run past its limit, in the unit of the log (default 200 ticks)")
     parser.add_argument("files", nargs="+")
     args = parser.parse_args()
 
@@ -128,7 +139,7 @@ def main():
         if rows == 0:
             print("  NO ROWS CHECKED: empty log, or its instances are not in the baseline file")
         else:
-            print(f"  largest TimeUsed - TimeLimit: {max_overshoot:.3f} s")
+            print(f"  largest TimeUsed - TimeLimit: {max_overshoot:.3f}")
         for rule in ("R1", "R2", "R3", "R4", "R5", "R6", "R7"):
             if rule in ("R4", "R6") and not has_eval_id:
                 print(f"  {rule}: not checked (no EvalId column)")

@@ -15,6 +15,8 @@ public class CplexTerminal extends GPNode {
     private static final long serialVersionUID = -2534468795456857335L;
 
     // ========== SISTEMA DE CONTROL DE PRESUPUESTO ==========
+    // Unidad: ticks del tiempo determinista de CPLEX, tanto para el tiempo base de cada
+    // instancia como para el limite y el consumo de cada llamada. No son segundos.
     // Variables estáticas para control de presupuesto de CPLEX por instancia
     private static double budgetPercentage = 0.0;   // Porcentaje del baseline de cada instancia (ej: 0.10 para 10%)
 
@@ -26,7 +28,7 @@ public class CplexTerminal extends GPNode {
      * paralelo (evalthreads > 1).
      */
     private static final class BudgetState {
-        double totalBudget = 0.0;        // Presupuesto total de CPLEX en segundos para la instancia actual
+        double totalBudget = 0.0;        // Presupuesto total de CPLEX en ticks para la instancia actual
         double usedBudget = 0.0;         // Acumulador del presupuesto usado en la instancia actual
         int callCount = 0;               // Contador de llamadas a CPLEX en la instancia actual
         String currentInstanceName = ""; // Nombre de la instancia actual
@@ -145,7 +147,8 @@ public class CplexTerminal extends GPNode {
     /**
      * Registra el tiempo usado en una llamada a CPLEX
      */
-    public static void registerTimeUsed(double timeUsedInSeconds) {
+    public static void registerTimeUsed(double timeUsedInTicks) {
+        double timeUsedInSeconds = timeUsedInTicks; // nombre historico: el valor esta en ticks
         BudgetState st = STATE.get();
         st.usedBudget += timeUsedInSeconds;
         st.callCount++;
@@ -169,7 +172,7 @@ public class CplexTerminal extends GPNode {
         BudgetState st = STATE.get();
         synchronized (STATS_LOCK) {
             return String.format(
-                "CPLEX Stats - Total Budget: %.2fs, Used: %.2fs (%.1f%%), Calls: %d, Avg/call: %.2fs, Max/call: %.2fs, Min/call: %.2fs",
+                "CPLEX Stats - Total Budget: %.2f ticks, Used: %.2f ticks (%.1f%%), Calls: %d, Avg/call: %.2f, Max/call: %.2f, Min/call: %.2f",
                 st.totalBudget, st.usedBudget, (st.totalBudget > 0 ? (st.usedBudget / st.totalBudget) * 100 : 0),
                 st.callCount, (st.callCount > 0 ? st.usedBudget / st.callCount : 0),
                 maxTimePerCall, (minTimePerCall == Double.MAX_VALUE ? 0 : minTimePerCall)
@@ -183,7 +186,7 @@ public class CplexTerminal extends GPNode {
     public static String getGlobalUsageStats() {
         synchronized (STATS_LOCK) {
             return String.format(
-                "CPLEX Global Stats - Total Time Used: %.2fs, Total Calls: %d, Avg/call: %.2fs",
+                "CPLEX Global Stats - Total Time Used: %.2f ticks, Total Calls: %d, Avg/call: %.2f ticks",
                 totalCplexTimeUsed, totalCplexCalls,
                 (totalCplexCalls > 0 ? totalCplexTimeUsed / totalCplexCalls : 0)
             );
@@ -241,7 +244,8 @@ public class CplexTerminal extends GPNode {
                 timeLimit, 
                 timeUsed, 
                 getUsedBudget(), 
-                getRemainingBudget()
+                getRemainingBudget(),
+                pdpd.getInstance().getPdpInstance().getLastCplexWallSeconds()
             );
         }
         

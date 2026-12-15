@@ -36,6 +36,8 @@ public class CplexBaselineRunner {
     private static final String RESULTS_FILE = "cplex_baseline_results.csv";
     private static final String SUMMARY_FILE = "cplex_baseline_summary.txt";
     private static final String BASELINE_MAP_FILE = "cplex_baseline_per_instance.csv";
+    // El tiempo base por instancia se guarda en ticks del tiempo determinista de CPLEX
+    private static final String BASELINE_MAP_HEADER = "Instance,BaselineDetTicks";
     
     // Map para almacenar baseline por instancia: nombre instancia -> tiempo baseline
     private static Map<String, Double> baselinePerInstance = new HashMap<>();
@@ -43,6 +45,10 @@ public class CplexBaselineRunner {
     // Límite de tiempo máximo para CPLEX (en segundos)
     // 1e75 es el valor máximo que acepta el parámetro TiLim de CPLEX (sin tope práctico)
     private static final double MAX_TIME_LIMIT = 1e75;
+
+    // Con -maxInstances N solo se miden las primeras N instancias de evolucion (orden
+    // alfabetico, el mismo de experiment.max.instances) y ninguna de evaluacion.
+    private static int maxInstances = -1;
 
     private static String resolveOutputPath() {
         String dir = System.getProperty("baseline.dir");
@@ -70,6 +76,8 @@ public class CplexBaselineRunner {
                     timeLimit = Double.parseDouble(args[i + 1]);
                 } else if (args[i].equals("-singleInstance")) {
                     singleInstance = true;
+                } else if (args[i].equals("-maxInstances") && i + 1 < args.length) {
+                    maxInstances = Integer.parseInt(args[i + 1]);
                 }
             }
             
@@ -148,7 +156,7 @@ public class CplexBaselineRunner {
             System.out.println("RESULTADOS DE LA PRUEBA");
             System.out.println("================================================================");
             System.out.println("Instancia: " + instancePath);
-            System.out.println("Tiempo CPLEX: " + String.format("%.3f", timeUsed) + " segundos");
+            System.out.println("Tiempo CPLEX: " + String.format("%.3f", timeUsed) + " ticks");
             System.out.println("Tiempo total: " + String.format("%.3f", actualTime) + " segundos");
             System.out.println("Costo: " + String.format("%.2f", pdpi.getTotalCost()));
             System.out.println("Óptimo: " + (pdpi.getOptimal() ? "Sí" : "No"));
@@ -208,6 +216,15 @@ public class CplexBaselineRunner {
         ArrayList<PDPData> evaluationData = new ArrayList<>();
         FileIO.readInstances(evaluationData, EVALUATION_INSTANCES_PATH);
         System.out.println("  Instancias de evaluación leídas: " + evaluationData.size());
+
+        if (maxInstances > 0) {
+            while (evolutionData.size() > maxInstances) {
+                evolutionData.remove(evolutionData.size() - 1);
+            }
+            evaluationData.clear();
+            System.out.println("  -maxInstances " + maxInstances + ": se miden solo las primeras "
+                + evolutionData.size() + " instancias de evolución");
+        }
         
         int totalInstances = evolutionData.size() + evaluationData.size();
         System.out.println("Total de instancias a resolver: " + totalInstances);
@@ -222,7 +239,7 @@ public class CplexBaselineRunner {
         );
         
         // Encabezado CSV
-        csvWriter.println("Type,Instance,Optimal,Cost,TimeSeconds,Status,Gap");
+        csvWriter.println("Type,Instance,Optimal,Cost,TimeSeconds,DetTicks,Status,Gap");
         
         // Listas para estadísticas
         List<Double> evolutionTimes = new ArrayList<>();
@@ -242,11 +259,12 @@ public class CplexBaselineRunner {
             BaselineResult result = solvePDPWithCplex(data, MAX_TIME_LIMIT);
             
             // Escribir resultado en CSV
-            csvWriter.println(String.format("Evolution,%s,%.2f,%.2f,%.3f,%s,%.4f",
+            csvWriter.println(String.format(Locale.US, "Evolution,%s,%.2f,%.2f,%.3f,%.6f,%s,%.4f",
                 instanceName,
                 result.optimalValue,
                 result.solutionCost,
                 result.timeSeconds,
+                result.detTicks,
                 result.status,
                 result.gap
             ));
@@ -256,10 +274,11 @@ public class CplexBaselineRunner {
             if (result.status.equals("Optimal") || result.status.equals("Feasible")) {
                 evolutionTimes.add(result.timeSeconds);
                 allTimes.add(result.timeSeconds);
-                baselinePerInstance.put(instanceName, result.timeSeconds);
+                baselinePerInstance.put(instanceName, result.detTicks);
             }
             
             System.out.println("    Tiempo: " + String.format("%.3f", result.timeSeconds) + "s, " +
+                             "Ticks: " + String.format("%.3f", result.detTicks) + ", " +
                              "Costo: " + String.format("%.2f", result.solutionCost) + ", " +
                              "Estado: " + result.status);
         }
@@ -278,11 +297,12 @@ public class CplexBaselineRunner {
             BaselineResult result = solvePDPWithCplex(data, MAX_TIME_LIMIT);
             
             // Escribir resultado en CSV
-            csvWriter.println(String.format("Evaluation,%s,%.2f,%.2f,%.3f,%s,%.4f",
+            csvWriter.println(String.format(Locale.US, "Evaluation,%s,%.2f,%.2f,%.3f,%.6f,%s,%.4f",
                 instanceName,
                 result.optimalValue,
                 result.solutionCost,
                 result.timeSeconds,
+                result.detTicks,
                 result.status,
                 result.gap
             ));
@@ -292,7 +312,7 @@ public class CplexBaselineRunner {
             if (result.status.equals("Optimal") || result.status.equals("Feasible")) {
                 evaluationTimes.add(result.timeSeconds);
                 allTimes.add(result.timeSeconds);
-                baselinePerInstance.put(instanceName, result.timeSeconds);
+                baselinePerInstance.put(instanceName, result.detTicks);
             }
             
             System.out.println("    Tiempo: " + String.format("%.3f", result.timeSeconds) + "s, " +
@@ -338,13 +358,15 @@ public class CplexBaselineRunner {
             double totalTime = (System.nanoTime() - startTime) / 1_000_000_000.0; // nanosegundos a segundos
             
             result.timeSeconds = totalTime;
+            // Tiempo base del presupuesto: ticks deterministas de la resolucion
+            result.detTicks = timeUsed;
             result.solutionCost = pdpi.getTotalCost();
             
             // Determinar estado
             if (pdpi.getOptimal()) {
                 result.status = "Optimal";
                 result.gap = 0.0;
-            } else if (totalTime >= timeLimit * 0.95) { // Si usó el 95% o más del tiempo límite
+            } else if (timeUsed >= timeLimit * 0.95) { // Si usó el 95% o más del límite (en ticks)
                 result.status = "Timeout";
                 result.gap = Math.abs(result.optimalValue - result.solutionCost) / result.optimalValue;
             } else if (result.solutionCost > 0) {
@@ -359,6 +381,7 @@ public class CplexBaselineRunner {
             System.err.println("    ERROR al resolver instancia: " + e.getMessage());
             result.status = "Error";
             result.timeSeconds = 0.0;
+            result.detTicks = 0.0;
             result.solutionCost = 0.0;
             result.gap = 1.0;
         }
@@ -503,7 +526,7 @@ public class CplexBaselineRunner {
             )
         );
         
-        writer.println("Instance,BaselineTimeSeconds");
+        writer.println(BASELINE_MAP_HEADER);
         for (Map.Entry<String, Double> entry : baselinePerInstance.entrySet()) {
             // Usar Locale.US para asegurar punto decimal (no coma)
             writer.println(String.format(Locale.US, "%s,%.6f", entry.getKey(), entry.getValue()));
@@ -539,10 +562,13 @@ public class CplexBaselineRunner {
             
             // Saltar encabezado
             String line = reader.readLine();
-            if (line == null || !line.startsWith("Instance")) {
-                System.err.println("ADVERTENCIA: Formato de archivo baseline incorrecto");
+            if (line == null || !line.trim().equals(BASELINE_MAP_HEADER)) {
                 reader.close();
-                return baselineMap;
+                // Un tiempo base en segundos no sirve como presupuesto en ticks: se aborta
+                // en vez de seguir con unidades mezcladas.
+                throw new IllegalStateException("El tiempo base de " + baselineFile.getAbsolutePath()
+                    + " no esta en ticks deterministas (encabezado esperado: " + BASELINE_MAP_HEADER
+                    + "). Mida de nuevo el tiempo base en otra carpeta con EXPERIMENT_BASELINE_DIR.");
             }
             
             // Leer líneas de datos
@@ -597,7 +623,8 @@ public class CplexBaselineRunner {
     private static class BaselineResult {
         double optimalValue;
         double solutionCost;
-        double timeSeconds;
+        double timeSeconds; // reloj de pared de toda la llamada (informativo)
+        double detTicks;    // ticks deterministas de la resolucion: tiempo base del presupuesto
         String status; // "Optimal", "Feasible", "Timeout", "Failed", "Error"
         double gap;
     }

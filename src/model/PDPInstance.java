@@ -26,6 +26,7 @@ public class PDPInstance {
     private List<Integer> notVisited;
     private double totalCost;
     private double time;
+    private double lastCplexWallSeconds;
     private boolean closed = false;
     private boolean lastChange = false;
     private boolean optimal = false;
@@ -201,6 +202,11 @@ public class PDPInstance {
 
     public List<ArrayList<Integer>> getSol() {
         return getRoutes();
+    }
+
+    /** Segundos de reloj de pared de la última llamada a cplex_terminal_with_limit (solo la resolución). */
+    public double getLastCplexWallSeconds() {
+        return lastCplexWallSeconds;
     }
 
     public double getTime() {
@@ -1441,9 +1447,13 @@ public class PDPInstance {
 
     }
 
-    //TERMINAL QUE USA MODELO EXACTO Y CPLEX CON LIMITE DE TIEMPO CONFIGURABLE
-    //RETORNA EL TIEMPO REALMENTE USADO POR CPLEX EN SEGUNDOS
-    public double cplex_terminal_with_limit(double timeLimitSeconds) {
+    //TERMINAL QUE USA MODELO EXACTO Y CPLEX CON LIMITE DE TIEMPO CONFIGURABLE.
+    //EL LIMITE Y EL VALOR RETORNADO ESTAN EN TICKS DEL TIEMPO DETERMINISTA DE CPLEX:
+    //MIDEN EL TRABAJO DE CPLEX Y NO DEPENDEN DE LA CARGA DE LA MAQUINA NI DE CUANTAS
+    //EVALUACIONES CORREN A LA VEZ, POR LO QUE LA MISMA LLAMADA DA SIEMPRE EL MISMO RESULTADO.
+    //EL TIEMPO DE PARED DE LA ULTIMA LLAMADA QUEDA EN getLastCplexWallSeconds() (SOLO INFORMATIVO).
+    public double cplex_terminal_with_limit(double detTimeLimitTicks) {
+        lastCplexWallSeconds = 0.0;
         if (optimal) {
             return 0.0;
         }
@@ -1579,9 +1589,9 @@ public class PDPInstance {
             }
 
             addCurrentSolutionAsMIPStart(cplex, x, n);
-            cplex.setParam(IloCplex.Param.ClockType, 1);
-            // USAR EL LIMITE DE TIEMPO PARAMETRIZADO
-            cplex.setParam(IloCplex.Param.TimeLimit, timeLimitSeconds);
+            // LIMITE EN TIEMPO DETERMINISTA (TICKS), CON BUSQUEDA PARALELA DETERMINISTA
+            cplex.setParam(IloCplex.Param.Parallel, 1);
+            cplex.setParam(IloCplex.Param.DetTimeLimit, detTimeLimitTicks);
             cplex.setParam(IloCplex.Param.Simplex.Display, 0);
 
             cplex.setParam(IloCplex.Param.MIP.Display, 1);
@@ -1596,13 +1606,15 @@ public class PDPInstance {
             cplex.setParam(IloCplex.Param.Threads, 2);
 
 
-            double start = cplex.getCplexTime();
+            double start = cplex.getDetTime();
+            long wallStart = System.nanoTime();
+            boolean solved = cplex.solve();
+            lastCplexWallSeconds = (System.nanoTime() - wallStart) / 1_000_000_000.0;
 
-
-            if (cplex.solve()) {
+            if (solved) {
 
                 double obj = Precision.round(cplex.getObjValue(), 2);
-                double timeUsed = cplex.getCplexTime() - start;
+                double timeUsed = cplex.getDetTime() - start;
                 this.setTime(timeUsed);
 
                 if (obj < this.totalCost || (this.notVisited.size() > 0)) {
@@ -1647,7 +1659,7 @@ public class PDPInstance {
                 }
 
             } else {
-                double timeUsed = cplex.getCplexTime() - start;
+                double timeUsed = cplex.getDetTime() - start;
                 //System.out.println("problem not solved");
                 return timeUsed; // Retornar tiempo usado aunque no resuelva
             }

@@ -39,7 +39,11 @@ echo "Ejecutando experimento de linea base..."
 # El programa se niega a sobrescribir una linea base existente.
 BASELINE_DIR="${EXPERIMENT_BASELINE_DIR:-out/baseline}"
 BASELINE_DIR="${BASELINE_DIR%/}"
-java -cp "$CLASSPATH" -Djava.library.path="$CPLEX_LIB_PATH" -Dbaseline.dir="$BASELINE_DIR" model.CplexBaselineRunner
+# Con EXPERIMENT_BASELINE_MAX=N solo se miden las primeras N instancias de evolucion
+# (8 = las del experimento). El tiempo base queda en ticks deterministas de CPLEX.
+BASELINE_ARGS=()
+[ -n "$EXPERIMENT_BASELINE_MAX" ] && BASELINE_ARGS=(-maxInstances "$EXPERIMENT_BASELINE_MAX")
+java -cp "$CLASSPATH" -Djava.library.path="$CPLEX_LIB_PATH" -Dbaseline.dir="$BASELINE_DIR" model.CplexBaselineRunner "${BASELINE_ARGS[@]}"
 if [ $? -ne 0 ]; then
     echo "ERROR: la linea base no se completo"
     exit 1

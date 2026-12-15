@@ -95,7 +95,7 @@ public class CplexUsageLogger {
             
             // Escribir encabezado CSV del log detallado
             detailedLog.println("Timestamp,Generation,Individual,Instance,CallNumber,TimeLimit," +
-                              "TimeUsed,BudgetUsed,BudgetRemaining,BudgetUtilization,EvalId");
+                              "TimeUsed,BudgetUsed,BudgetRemaining,BudgetUtilization,EvalId,WallSeconds");
             detailedLog.flush();
             
             // Abrir archivo de log de resumen
@@ -154,10 +154,12 @@ public class CplexUsageLogger {
     }
 
     /**
-     * Registra una llamada a CPLEX
+     * Registra una llamada a CPLEX. Limite, tiempo usado y presupuesto van en ticks del
+     * tiempo determinista de CPLEX; wallSeconds es el tiempo de pared de la resolucion
+     * (informativo: depende de la carga de la maquina).
      */
     public synchronized void logCplexCall(double timeLimit, double timeUsed, 
-                            double budgetUsed, double budgetRemaining) {
+                            double budgetUsed, double budgetRemaining, double wallSeconds) {
         EvaluationStats currentEvaluation = currentEvaluationByThread.get();
         if (currentEvaluation == null || detailedLog == null) {
             return;
@@ -183,7 +185,7 @@ public class CplexUsageLogger {
         
         // Escribir en log detallado
         String timestamp = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
-        detailedLog.println(String.format(Locale.US, "%s,%d,%s,%s,%d,%.3f,%.3f,%.3f,%.3f,%.2f,%d",
+        detailedLog.println(String.format(Locale.US, "%s,%d,%s,%s,%d,%.3f,%.3f,%.3f,%.3f,%.2f,%d,%.3f",
             timestamp,
             currentEvaluation.generation,
             currentEvaluation.individualId,
@@ -194,7 +196,8 @@ public class CplexUsageLogger {
             budgetUsed,
             budgetRemaining,
             utilization,
-            currentEvaluation.evalId
+            currentEvaluation.evalId,
+            wallSeconds
         ));
         detailedLog.flush();
     }
@@ -302,7 +305,7 @@ public class CplexUsageLogger {
             statsWriter.println("ESTADISTICAS GLOBALES:");
             statsWriter.println("  Individuos evaluados:     " + totalIndividualsEvaluated);
             statsWriter.println("  Llamadas totales a CPLEX: " + totalCplexCalls);
-            statsWriter.println("  Tiempo total usado:       " + String.format("%.3f", totalCplexTimeUsed) + " segundos");
+            statsWriter.println("  Tiempo total usado:       " + String.format("%.3f", totalCplexTimeUsed) + " ticks");
             statsWriter.println("  Porcentaje configurado:   " + String.format("%.1f", totalBudgetAssigned * 100) + "% del baseline por instancia");
             statsWriter.println("  NOTA: El presupuesto se calcula por instancia como: baseline_instancia × " + 
                              String.format("%.1f", totalBudgetAssigned * 100) + "%");
@@ -311,12 +314,12 @@ public class CplexUsageLogger {
                 double avgCallsPerInd = (double) totalCplexCalls / totalIndividualsEvaluated;
                 double avgTimePerInd = totalCplexTimeUsed / totalIndividualsEvaluated;
                 statsWriter.println("  Promedio llamadas/indiv:  " + String.format("%.2f", avgCallsPerInd));
-                statsWriter.println("  Promedio tiempo/indiv:    " + String.format("%.3f", avgTimePerInd) + " segundos");
+                statsWriter.println("  Promedio tiempo/indiv:    " + String.format("%.3f", avgTimePerInd) + " ticks");
             }
             
             if (totalCplexCalls > 0) {
                 double avgTimePerCall = totalCplexTimeUsed / totalCplexCalls;
-                statsWriter.println("  Promedio tiempo/llamada:  " + String.format("%.3f", avgTimePerCall) + " segundos");
+                statsWriter.println("  Promedio tiempo/llamada:  " + String.format("%.3f", avgTimePerCall) + " ticks");
             }
             
             statsWriter.println();

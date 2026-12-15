@@ -66,8 +66,8 @@ public class Terminal {
 	/**
 	 * Versión del terminal CPLEX con límite de tiempo configurable
 	 * @param pdpi Instancia del problema
-	 * @param timeLimitSeconds Límite de tiempo en segundos
-	 * @return Tiempo realmente usado por CPLEX en segundos
+	 * @param timeLimitSeconds Límite en ticks del tiempo determinista de CPLEX (nombre histórico)
+	 * @return Ticks deterministas realmente usados por CPLEX
 	 */
 	public static double cplex_terminal_with_limit(PDPInstance pdpi, double timeLimitSeconds){
 		//System.out.println("cplex_terminal_with_limit: " + timeLimitSeconds + "s");

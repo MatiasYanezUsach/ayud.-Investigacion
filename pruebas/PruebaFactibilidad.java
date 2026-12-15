@@ -1,6 +1,7 @@
 import model.FileIO;
 import model.Instance;
 import model.PDPInstance;
+import model.PDPProblemEvo;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -20,6 +21,11 @@ import java.util.Set;
 public class PruebaFactibilidad {
 
     private static final double TOL_COSTO = 0.5;
+    // Límite de una llamada de prueba, en ticks deterministas de CPLEX (unos segundos de pared)
+    private static final double LIMITE_TICKS = 9000.0;
+    // Ticks que CPLEX puede pasarse de su límite antes de detenerse
+    private static final double TOL_TICKS = 5.0;
+    private static double mayorExceso = 0.0;
     private static int fallas = 0;
     private static int revisadas = 0;
 
@@ -43,11 +49,16 @@ public class PruebaFactibilidad {
             pruebaSecuenciasAleatorias(archivo, base);
             pruebaMovimiento(archivo, base, true);
             pruebaMovimiento(archivo, base, false);
+            pruebaErrorRelativo(archivo, inst, base);
             if (conCplex) {
                 pruebaCplex(archivo, base, inst.getOptimal());
+                pruebaTiempoDeterminista(archivo, base);
             }
         }
 
+        if (conCplex) {
+            System.out.printf(Locale.US, "Mayor exceso sobre el limite de una llamada: %.3f ticks.%n", mayorExceso);
+        }
         System.out.printf(Locale.US, "Soluciones revisadas: %d. Fallas: %d.%n", revisadas, fallas);
         System.exit(fallas == 0 ? 0 : 1);
     }
@@ -76,6 +87,37 @@ public class PruebaFactibilidad {
             }
         }
         informar("secuencias aleatorias", archivo, malas, ejemplo);
+    }
+
+    /**
+     * El error relativo debe castigar cada cliente sin visitar con cuatro veces el
+     * mayor costo de la matriz, y no cambiar cuando la solución es completa.
+     */
+    private static void pruebaErrorRelativo(String archivo, Instance inst, PDPInstance base) {
+        double mayor = 0;
+        for (List<Float> fila : base.getCostMatrix()) {
+            for (Float c : fila) mayor = Math.max(mayor, c);
+        }
+        int malas = 0;
+        String ejemplo = null;
+        PDPInstance p = base.clone();
+        for (int paso = 0; paso <= 40; paso++) {
+            int sinVisitar = p.getNotVisited().size();
+            double esperado = Math.abs(inst.getOptimal() - (p.getTotalCost() + sinVisitar * 4 * mayor))
+                    / inst.getOptimal();
+            inst.setPdpInstance(p);
+            double obtenido = PDPProblemEvo.Relative_Error(inst);
+            revisadas++;
+            if (Math.abs(obtenido - esperado) > 1e-6 * Math.max(1, esperado)) {
+                malas++;
+                if (ejemplo == null) {
+                    ejemplo = sinVisitar + " clientes sin visitar: esperado " + esperado + ", obtenido " + obtenido;
+                }
+            }
+            p.nearest_insertion();
+        }
+        inst.setPdpInstance(base);
+        informar("error relativo con penalizacion", archivo, malas, ejemplo);
     }
 
     /**
@@ -135,7 +177,7 @@ public class PruebaFactibilidad {
             for (int paso = 0; paso < pasos; paso++) aplicar(p, rnd.nextInt(6));
             p.setLastChange(true);
             p.setCplexLastChange(true);
-            p.cplex_terminal_with_limit(5.0);
+            p.cplex_terminal_with_limit(LIMITE_TICKS);
             revisadas++;
             String error = revisar(p);
             if (error == null && !p.getNotVisited().isEmpty() && pasos == 0) {
@@ -150,6 +192,48 @@ public class PruebaFactibilidad {
             }
         }
         informar("terminal CPLEX", archivo, malas, ejemplo);
+    }
+
+    /**
+     * Con límite en ticks deterministas, la misma llamada sobre la misma solución debe
+     * consumir los mismos ticks y dejar la misma solución, y no pasarse del límite.
+     */
+    private static void pruebaTiempoDeterminista(String archivo, PDPInstance base) {
+        Random rnd = new Random(11L);
+        double[] limites = {40.0, 400.0, 4000.0};
+        int malas = 0;
+        String ejemplo = null;
+        for (int t = 0; t < 6; t++) {
+            PDPInstance origen = base.clone();
+            int pasos = t == 0 ? 0 : 3 + rnd.nextInt(30);
+            for (int paso = 0; paso < pasos; paso++) aplicar(origen, rnd.nextInt(6));
+            double limite = limites[t % limites.length];
+            PDPInstance a = origen.clone();
+            PDPInstance b = origen.clone();
+            a.setLastChange(true);
+            a.setCplexLastChange(true);
+            b.setLastChange(true);
+            b.setCplexLastChange(true);
+            double ticksA = a.cplex_terminal_with_limit(limite);
+            double ticksB = b.cplex_terminal_with_limit(limite);
+            revisadas++;
+            mayorExceso = Math.max(mayorExceso, ticksA - limite);
+            String error = null;
+            if (ticksA != ticksB) {
+                error = "ticks distintos en dos llamadas iguales: " + ticksA + " y " + ticksB;
+            } else if (a.getTotalCost() != b.getTotalCost() || !a.getRoutes().equals(b.getRoutes())) {
+                error = "soluciones distintas en dos llamadas iguales";
+            } else if (ticksA <= 0) {
+                error = "la llamada no registró ticks";
+            } else if (ticksA > limite + TOL_TICKS) {
+                error = String.format(Locale.US, "usó %.3f ticks con límite %.3f", ticksA, limite);
+            }
+            if (error != null) {
+                malas++;
+                if (ejemplo == null) ejemplo = error;
+            }
+        }
+        informar("tiempo determinista", archivo, malas, ejemplo);
     }
 
     // ------------------------------------------------------------ utilidades
