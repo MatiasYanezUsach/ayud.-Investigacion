@@ -90,6 +90,12 @@ public class CplexTerminal extends GPNode {
         st.callCount = 0;
         st.currentInstanceName = instanceName;
         
+        // Sin presupuesto (B0) no hace falta el tiempo base
+        if (budgetPercentage <= 0) {
+            st.totalBudget = 0.0;
+            return;
+        }
+
         // Calcular presupuesto para esta instancia: baseline_instancia × porcentaje
         Double baselineTime = model.CplexBaselineRunner.getBaselineForInstance(instanceName);
         if (baselineTime != null) {

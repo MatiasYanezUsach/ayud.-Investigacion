@@ -153,6 +153,24 @@ public class PDPProblemEvo extends GPProblem implements SimpleProblemForm {
         double cplexBudgetPercentage = state.parameters.getDoubleWithDefault(
             new Parameter("gp.fs.0.func.6.cplex-budget"), null, 0.0);
         terminals.CplexTerminal.configureBudgetPercentage(cplexBudgetPercentage);
+
+        // El tiempo base se comprueba aquí, en el hilo principal: un error dentro de un
+        // hilo de evaluación no detiene a ECJ, que queda esperando para siempre.
+        if (cplexBudgetPercentage > 0) {
+            for (PDPData seleccionada : data) {
+                String nombre = seleccionada.getInstance().getName();
+                Double base0 = null;
+                try {
+                    base0 = CplexBaselineRunner.getBaselineForInstance(nombre);
+                } catch (IllegalStateException e) {
+                    state.output.fatal(e.getMessage());
+                }
+                if (base0 == null || base0 <= 0) {
+                    state.output.fatal("No hay tiempo base en ticks para la instancia " + nombre
+                        + ". Mida el tiempo base (run_baseline) y defina EXPERIMENT_BASELINE_DIR.");
+                }
+            }
+        }
         
         // Inicializar el logger de uso de CPLEX solo si hay presupuesto (porcentaje > 0)
         // Nota: El logger recibirá el porcentaje, pero el presupuesto real se calcula por instancia
@@ -170,6 +188,26 @@ public class PDPProblemEvo extends GPProblem implements SimpleProblemForm {
     //Evalúa a un individuo
     @Override
     public void evaluate(
+            final EvolutionState state,
+            final Individual individual,
+            final int subpopulation,
+            final int threadnum) {
+        try {
+            evaluarIndividuo(state, individual, subpopulation, threadnum);
+        } catch (RuntimeException | Error e) {
+            // ECJ no propaga los errores de sus hilos de evaluación: el hilo muere y la
+            // corrida queda detenida sin terminar. Se aborta para que el lanzador lo note.
+            synchronized (PDPProblemEvo.class) {
+                System.err.println("ERROR FATAL en la evaluación de un individuo (generación "
+                    + state.generation + "): la corrida se aborta.");
+                e.printStackTrace();
+                System.err.flush();
+                Runtime.getRuntime().halt(3);
+            }
+        }
+    }
+
+    private void evaluarIndividuo(
             final EvolutionState state,
             final Individual individual,
             final int subpopulation,

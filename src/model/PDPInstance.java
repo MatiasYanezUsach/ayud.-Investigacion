@@ -1665,8 +1665,9 @@ public class PDPInstance {
             }
 
         } catch (IloException exc) {
-            exc.printStackTrace();
-            return 0.0; // En caso de error, retornar 0
+            // Un error de CPLEX (licencia, memoria) no se disfraza de llamada sin consumo:
+            // dejaría una corrida híbrida ejecutándose sin componente exacto.
+            throw new IllegalStateException("CPLEX falló durante una llamada del terminal exacto", exc);
         } finally {
             if (cplex != null) {
                 cplex.end();

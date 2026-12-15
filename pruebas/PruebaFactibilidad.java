@@ -23,8 +23,9 @@ public class PruebaFactibilidad {
     private static final double TOL_COSTO = 0.5;
     // Límite de una llamada de prueba, en ticks deterministas de CPLEX (unos segundos de pared)
     private static final double LIMITE_TICKS = 9000.0;
-    // Ticks que CPLEX puede pasarse de su límite antes de detenerse
-    private static final double TOL_TICKS = 5.0;
+    // Ticks que CPLEX puede pasarse de su límite antes de detenerse: lo habitual es menos
+    // de 6, pero con un límite muy pequeño se ha visto un exceso de 96
+    private static final double TOL_TICKS = 200.0;
     private static double mayorExceso = 0.0;
     private static int fallas = 0;
     private static int revisadas = 0;
