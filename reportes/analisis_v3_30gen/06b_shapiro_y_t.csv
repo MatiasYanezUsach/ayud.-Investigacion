@@ -1,0 +1,10 @@
+Contraste;Estadistico;p
+B0;0,932;0,6091
+B10;0,767;0,0421
+B25;0,908;0,4567
+B50;0,761;0,0376
+B75;n/d;n/d
+B100;0,552;0,0001
+t de Welch (varianzas distintas);"t = 3,201; gl = 4,01";0,0327
+t de Student (varianzas iguales);"t = 3,201; gl = 8";0,0126
+Levene (igualdad de varianzas, mediana);W = 6,677;0,0324

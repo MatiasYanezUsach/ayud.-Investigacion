@@ -1,0 +1,6 @@
+Contraste;Estadistico;p
+Kruskal-Wallis, 6 condiciones;H = 25,241;0,000125
+Kruskal-Wallis, 5 condiciones híbridas;H = 18,546;0,000965
+Spearman presupuesto vs BestERP, 30 corridas;ρ = -0,893;0,000000
+Spearman presupuesto vs BestERP, 25 corridas híbridas;ρ = -0,813;0,000001
+Spearman ticks de CPLEX vs BestERP, 25 corridas híbridas;ρ = -0,866;0,000000

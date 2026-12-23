@@ -1,0 +1,6 @@
+Condicion;Evaluaciones;PctConLlamadas;UsoMedioPct;UsoMedianoPct;PctUso99;PctSobrepasa;UsoMaximoPct;PctLlamadasCeroTicks
+B10;41544;79,7;43,9;45,8;0,6;0,14;105,3;17,7
+B25;42456;78,8;47,9;53,6;0,1;0,02;100,7;12,3
+B50;42680;75,5;32,9;42,3;0,1;0,03;101,8;13,6
+B75;43256;77,4;37,9;43,7;0,0;0,00;95,9;12,2
+B100;41912;80,8;35,0;42,4;0,0;0,00;95,3;11,2

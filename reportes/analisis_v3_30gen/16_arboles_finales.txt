@@ -1,0 +1,90 @@
+B0 ejecucion 1 BestERP=0.0191311
+(Equal (Equal (If_Then_Else FarthestFirstNode FarthestNeighbor NearestFirstNode) (While FarthestFirstNode (Or FarthestInsertion NearestNeighbor))) (While (Or (If_Then NearestInsertion FarthestInsertion) (If_Then_Else NearestNeighbor FarthestNeighbor NearestFirstNode)) (Equal NearestNeighbor BestMove)))
+
+B0 ejecucion 2 BestERP=0.0210399
+(Equal (If_Then_Else FarthestFirstNode NearestFirstNode FarthestNeighbor) (While (If_Then_Else NearestFirstNode (If_Then_Else FarthestFirstNode NearestFirstNode FarthestNeighbor) (If_Then_Else BestMove NearestInsertion BestMove)) (Or FarthestNeighbor (If_Then_Else BestMove NearestInsertion BestMove))))
+
+B0 ejecucion 3 BestERP=0.0277936
+(Equal (Or BestMove (While (If_Then_Else NearestInsertion BestMove FarthestInsertion) (If_Then_Else BestMove BestMove FarthestInsertion))) (If_Then (If_Then (If_Then_Else BestMove BestMove FarthestInsertion) (If_Then_Else BestMove BestMove FarthestInsertion)) (If_Then_Else BestMove BestMove FarthestInsertion)))
+
+B0 ejecucion 4 BestERP=0.0055716
+(Equal (If_Then_Else (If_Then_Else NearestNeighbor NearestNeighbor BestMove) (If_Then_Else NearestNeighbor NearestNeighbor BestMove) BestMove) (While (If_Then_Else NearestNeighbor NearestNeighbor BestMove) (If_Then_Else (If_Then_Else NearestNeighbor NearestNeighbor BestMove) (While FarthestInsertion WorstMove) (If_Then_Else NearestNeighbor NearestNeighbor BestMove))))
+
+B0 ejecucion 5 BestERP=0.0082929
+(Equal (Equal (Or WorstMove BestMove) (Equal (If_Then FarthestFirstNode FarthestFirstNode) (And FarthestFirstNode FarthestInsertion))) (While (If_Then_Else BestMove FarthestFirstNode NearestNeighbor) (Equal (And FarthestFirstNode FarthestInsertion) (While FarthestFirstNode WorstMove))))
+
+B10 ejecucion 1 BestERP=0.0028605
+(And (While (If_Then_Else (Or CplexTerminal FarthestFirstNode) (If_Then_Else FarthestInsertion FarthestInsertion BestMove) (And CplexTerminal FarthestNeighbor)) BestMove) (If_Then_Else (While NearestInsertion NearestInsertion) (Or CplexTerminal NearestNeighbor) (While FarthestNeighbor NearestInsertion)))
+
+B10 ejecucion 2 BestERP=0.0032206
+(If_Then (And (Or (If_Then FarthestInsertion FarthestFirstNode) NearestFirstNode) (If_Then_Else WorstMove (If_Then FarthestInsertion FarthestFirstNode) (While NearestNeighbor FarthestInsertion))) (While (And (Equal BestMove BestMove) (While CplexTerminal BestMove)) (And (While CplexTerminal BestMove) WorstMove)))
+
+B10 ejecucion 3 BestERP=0.0028839
+(If_Then (If_Then (While (If_Then_Else NearestFirstNode FarthestInsertion CplexTerminal) (Equal WorstMove FarthestInsertion)) (Equal (While BestMove BestMove) FarthestFirstNode)) (If_Then_Else (And (If_Then_Else FarthestFirstNode NearestFirstNode NearestNeighbor) BestMove) (If_Then_Else (Or CplexTerminal NearestFirstNode) (While CplexTerminal FarthestFirstNode) (If_Then_Else FarthestNeighbor WorstMove NearestFirstNode)) (If_Then_Else (Or CplexTerminal NearestFirstNode) (While BestMove BestMove) (Equal FarthestNeighbor FarthestFirstNode))))
+
+B10 ejecucion 4 BestERP=0.0028605
+(Or (While (If_Then_Else (And CplexTerminal BestMove) (Equal FarthestInsertion BestMove) (If_Then FarthestNeighbor WorstMove)) (And (And FarthestNeighbor FarthestNeighbor) (Equal NearestFirstNode NearestNeighbor))) (Equal (And (If_Then_Else FarthestNeighbor NearestNeighbor NearestInsertion) (Or WorstMove FarthestInsertion)) (If_Then (And FarthestFirstNode NearestNeighbor) (Equal FarthestNeighbor NearestInsertion))))
+
+B10 ejecucion 5 BestERP=0.0037749
+(And (If_Then (If_Then_Else (Equal FarthestInsertion WorstMove) WorstMove (If_Then_Else FarthestNeighbor CplexTerminal NearestFirstNode)) (Equal (And BestMove NearestFirstNode) (Equal FarthestNeighbor CplexTerminal))) (If_Then (If_Then_Else (Equal FarthestNeighbor CplexTerminal) BestMove (And CplexTerminal CplexTerminal)) (Equal (If_Then_Else NearestNeighbor BestMove BestMove) (And CplexTerminal CplexTerminal))))
+
+B25 ejecucion 1 BestERP=0.0011857
+(Equal (While (If_Then_Else (Equal CplexTerminal FarthestFirstNode) (If_Then_Else FarthestFirstNode CplexTerminal NearestNeighbor) (If_Then FarthestNeighbor FarthestNeighbor)) BestMove) (If_Then_Else (Equal (If_Then_Else FarthestNeighbor NearestFirstNode FarthestNeighbor) (If_Then FarthestNeighbor FarthestInsertion)) (Or (If_Then BestMove WorstMove) (Or NearestFirstNode FarthestInsertion)) (If_Then_Else (Equal CplexTerminal NearestFirstNode) (If_Then CplexTerminal FarthestNeighbor) (Or CplexTerminal NearestFirstNode))))
+
+B25 ejecucion 2 BestERP=0.0007966
+(If_Then_Else (Equal (While (Equal WorstMove BestMove) FarthestNeighbor) (While (Or NearestNeighbor CplexTerminal) NearestNeighbor)) (While (Or NearestNeighbor CplexTerminal) BestMove) (Equal (Equal NearestNeighbor (Or NearestFirstNode FarthestFirstNode)) (Or NearestNeighbor CplexTerminal)))
+
+B25 ejecucion 3 BestERP=0.0018169
+(If_Then_Else (And (While (Equal NearestNeighbor NearestInsertion) (Or FarthestFirstNode CplexTerminal)) (Equal (Or BestMove NearestInsertion) (If_Then_Else CplexTerminal FarthestInsertion CplexTerminal))) (Equal (Equal (Or BestMove NearestInsertion) (If_Then_Else CplexTerminal FarthestInsertion CplexTerminal)) (If_Then_Else CplexTerminal FarthestInsertion CplexTerminal)) (Equal NearestNeighbor NearestInsertion))
+
+B25 ejecucion 4 BestERP=0.0007966
+(Or (While (Equal (If_Then FarthestFirstNode FarthestNeighbor) (While NearestFirstNode NearestNeighbor)) (Or (And CplexTerminal CplexTerminal) (Equal FarthestInsertion BestMove))) (Or (And CplexTerminal CplexTerminal) (Equal FarthestInsertion BestMove)))
+
+B25 ejecucion 5 BestERP=0.0014686
+(And NearestFirstNode (Equal (If_Then (While NearestFirstNode FarthestNeighbor) (While FarthestFirstNode FarthestNeighbor)) (While (If_Then_Else FarthestNeighbor NearestNeighbor NearestNeighbor) (Equal FarthestNeighbor CplexTerminal))))
+
+B50 ejecucion 1 BestERP=0.0000000
+(If_Then_Else (While (If_Then_Else NearestFirstNode NearestFirstNode (Equal CplexTerminal FarthestInsertion)) (If_Then_Else BestMove BestMove NearestInsertion)) NearestInsertion (Or (While (If_Then CplexTerminal WorstMove) (If_Then FarthestFirstNode CplexTerminal)) NearestFirstNode))
+
+B50 ejecucion 2 BestERP=0.0010204
+(Or (If_Then (And (Or CplexTerminal CplexTerminal) (If_Then_Else BestMove FarthestNeighbor NearestFirstNode)) (And (Equal FarthestInsertion NearestFirstNode) FarthestFirstNode)) (If_Then (And (If_Then_Else NearestInsertion FarthestFirstNode NearestInsertion) (If_Then_Else CplexTerminal FarthestFirstNode NearestInsertion)) (While (If_Then_Else CplexTerminal FarthestFirstNode NearestInsertion) (Or BestMove FarthestFirstNode))))
+
+B50 ejecucion 3 BestERP=0.0023688
+(And (If_Then_Else (Equal (And NearestInsertion CplexTerminal) (And CplexTerminal NearestInsertion)) (While FarthestFirstNode FarthestNeighbor) CplexTerminal) (Equal (Equal (Or CplexTerminal FarthestInsertion) CplexTerminal) (Equal (Or CplexTerminal FarthestInsertion) (Or CplexTerminal FarthestInsertion))))
+
+B50 ejecucion 4 BestERP=0.0000000
+(If_Then_Else (If_Then NearestNeighbor (While (If_Then FarthestNeighbor BestMove) (Equal NearestInsertion NearestInsertion))) (While CplexTerminal (Or BestMove FarthestInsertion)) (If_Then_Else WorstMove FarthestFirstNode CplexTerminal))
+
+B50 ejecucion 5 BestERP=0.0000000
+(And FarthestNeighbor (While (If_Then_Else (Or NearestInsertion NearestFirstNode) (Or NearestInsertion NearestFirstNode) (And CplexTerminal BestMove)) FarthestNeighbor))
+
+B75 ejecucion 1 BestERP=0.0000000
+(Equal (And NearestNeighbor (While NearestInsertion NearestNeighbor)) (Equal (Equal (While CplexTerminal BestMove) (If_Then CplexTerminal CplexTerminal)) BestMove))
+
+B75 ejecucion 2 BestERP=0.0000000
+(Equal (While (If_Then_Else (If_Then NearestFirstNode NearestFirstNode) (If_Then NearestFirstNode NearestFirstNode) (Or NearestInsertion NearestNeighbor)) BestMove) (While (If_Then_Else (Or NearestInsertion NearestNeighbor) CplexTerminal (Equal FarthestNeighbor CplexTerminal)) (If_Then_Else FarthestFirstNode FarthestFirstNode BestMove)))
+
+B75 ejecucion 3 BestERP=0.0000000
+(Or (Equal (While (Equal NearestNeighbor NearestInsertion) (And FarthestFirstNode WorstMove)) (While CplexTerminal BestMove)) FarthestFirstNode)
+
+B75 ejecucion 4 BestERP=0.0000000
+(If_Then (Or (Or (While NearestNeighbor NearestNeighbor) FarthestInsertion) (Equal BestMove NearestFirstNode)) (Or (While CplexTerminal (If_Then_Else BestMove BestMove NearestInsertion)) (Equal FarthestNeighbor FarthestNeighbor)))
+
+B75 ejecucion 5 BestERP=0.0000000
+(Equal (If_Then (While NearestNeighbor NearestInsertion) (If_Then NearestInsertion NearestFirstNode)) (While (Equal (While CplexTerminal BestMove) (While CplexTerminal CplexTerminal)) CplexTerminal))
+
+B100 ejecucion 1 BestERP=0.0000000
+(If_Then (While (Equal (While NearestInsertion NearestNeighbor) (If_Then_Else BestMove NearestInsertion NearestNeighbor)) (Or CplexTerminal FarthestInsertion)) (While (Equal (If_Then_Else FarthestInsertion NearestFirstNode BestMove) (If_Then_Else BestMove NearestInsertion NearestNeighbor)) (Or CplexTerminal FarthestInsertion)))
+
+B100 ejecucion 2 BestERP=0.0000000
+(Equal (While (If_Then_Else (If_Then_Else NearestNeighbor FarthestFirstNode FarthestFirstNode) (Or NearestNeighbor CplexTerminal) (Or NearestNeighbor NearestFirstNode)) (If_Then FarthestInsertion (If_Then NearestInsertion FarthestInsertion))) (Equal (Or (And NearestNeighbor NearestInsertion) (If_Then NearestInsertion FarthestInsertion)) (If_Then (If_Then BestMove NearestNeighbor) (Or CplexTerminal FarthestNeighbor))))
+
+B100 ejecucion 3 BestERP=0.0000000
+(Or (Equal (While (If_Then FarthestFirstNode FarthestNeighbor) (Or FarthestNeighbor NearestFirstNode)) (While (Equal CplexTerminal FarthestInsertion) (If_Then_Else FarthestFirstNode FarthestNeighbor FarthestFirstNode))) (And (If_Then (Or FarthestInsertion BestMove) (If_Then_Else FarthestInsertion BestMove FarthestNeighbor)) (If_Then (While CplexTerminal CplexTerminal) (While NearestNeighbor NearestInsertion))))
+
+B100 ejecucion 4 BestERP=0.0000000
+(If_Then (If_Then (If_Then (While NearestNeighbor NearestFirstNode) (Or CplexTerminal CplexTerminal)) (And (If_Then CplexTerminal CplexTerminal) (And CplexTerminal CplexTerminal))) (And (If_Then CplexTerminal CplexTerminal) (While CplexTerminal CplexTerminal)))
+
+B100 ejecucion 5 BestERP=0.0010204
+(Equal (Equal (Equal (If_Then NearestFirstNode CplexTerminal) CplexTerminal) (Equal (Equal CplexTerminal CplexTerminal) CplexTerminal)) (Equal (Equal (If_Then NearestFirstNode CplexTerminal) CplexTerminal) (Equal BestMove CplexTerminal)))
+

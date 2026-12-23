@@ -1,0 +1,7 @@
+Condicion;D;p;Conclusion
+B0;0,218;0,6273;No se rechaza normalidad
+B10;0,324;0,0875;No se rechaza normalidad
+B25;0,227;0,5478;No se rechaza normalidad
+B50;0,342;0,0519;No se rechaza normalidad
+B75;n/d;n/d;sin variación o sin statsmodels
+B100;0,473;0,0010;Se rechaza normalidad
