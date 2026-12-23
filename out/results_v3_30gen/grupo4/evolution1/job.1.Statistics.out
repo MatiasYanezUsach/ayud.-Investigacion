@@ -1,0 +1,2031 @@
+
+Generation: 0
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.018206967 Adjusted=0.9821186 Hits=1
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "If_Then_Else"];
+n0[label = "Equal"];
+n00[label = "If_Then_Else"];
+n000[label = "And"];
+n0000[label = "FarthestNeighbor"];
+n000 -> n0000;
+n0001[label = "CplexTerminal"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "WorstMove"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "If_Then_Else"];
+n0020[label = "CplexTerminal"];
+n002 -> n0020;
+n0021[label = "NearestNeighbor"];
+n002 -> n0021;
+n0022[label = "FarthestInsertion"];
+n002 -> n0022;
+n00 -> n002;
+n0 -> n00;
+n01[label = "Equal"];
+n010[label = "While"];
+n0100[label = "FarthestFirstNode"];
+n010 -> n0100;
+n0101[label = "FarthestNeighbor"];
+n010 -> n0101;
+n01 -> n010;
+n011[label = "Or"];
+n0110[label = "FarthestInsertion"];
+n011 -> n0110;
+n0111[label = "BestMove"];
+n011 -> n0111;
+n01 -> n011;
+n0 -> n01;
+n -> n0;
+n1[label = "If_Then"];
+n10[label = "While"];
+n100[label = "And"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "FarthestFirstNode"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "If_Then_Else"];
+n1010[label = "NearestFirstNode"];
+n101 -> n1010;
+n1011[label = "CplexTerminal"];
+n101 -> n1011;
+n1012[label = "NearestInsertion"];
+n101 -> n1012;
+n10 -> n101;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "And"];
+n1100[label = "BestMove"];
+n110 -> n1100;
+n1101[label = "FarthestFirstNode"];
+n110 -> n1101;
+n11 -> n110;
+n111[label = "Equal"];
+n1110[label = "FarthestFirstNode"];
+n111 -> n1110;
+n1111[label = "BestMove"];
+n111 -> n1111;
+n11 -> n111;
+n112[label = "Equal"];
+n1120[label = "BestMove"];
+n112 -> n1120;
+n1121[label = "CplexTerminal"];
+n112 -> n1121;
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+n2[label = "Or"];
+n20[label = "While"];
+n200[label = "If_Then_Else"];
+n2000[label = "FarthestFirstNode"];
+n200 -> n2000;
+n2001[label = "CplexTerminal"];
+n200 -> n2001;
+n2002[label = "FarthestInsertion"];
+n200 -> n2002;
+n20 -> n200;
+n201[label = "If_Then_Else"];
+n2010[label = "FarthestFirstNode"];
+n201 -> n2010;
+n2011[label = "FarthestFirstNode"];
+n201 -> n2011;
+n2012[label = "BestMove"];
+n201 -> n2012;
+n20 -> n201;
+n2 -> n20;
+n21[label = "And"];
+n210[label = "Equal"];
+n2100[label = "WorstMove"];
+n210 -> n2100;
+n2101[label = "FarthestFirstNode"];
+n210 -> n2101;
+n21 -> n210;
+n211[label = "And"];
+n2110[label = "NearestFirstNode"];
+n211 -> n2110;
+n2111[label = "FarthestInsertion"];
+n211 -> n2111;
+n21 -> n211;
+n2 -> n21;
+n -> n2;
+}
+
+
+Generation: 1
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.018206967 Adjusted=0.9821186 Hits=1
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "If_Then_Else"];
+n0[label = "Equal"];
+n00[label = "If_Then_Else"];
+n000[label = "And"];
+n0000[label = "FarthestNeighbor"];
+n000 -> n0000;
+n0001[label = "CplexTerminal"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "WorstMove"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "If_Then_Else"];
+n0020[label = "CplexTerminal"];
+n002 -> n0020;
+n0021[label = "NearestNeighbor"];
+n002 -> n0021;
+n0022[label = "FarthestInsertion"];
+n002 -> n0022;
+n00 -> n002;
+n0 -> n00;
+n01[label = "Equal"];
+n010[label = "While"];
+n0100[label = "FarthestFirstNode"];
+n010 -> n0100;
+n0101[label = "FarthestNeighbor"];
+n010 -> n0101;
+n01 -> n010;
+n011[label = "Or"];
+n0110[label = "FarthestInsertion"];
+n011 -> n0110;
+n0111[label = "BestMove"];
+n011 -> n0111;
+n01 -> n011;
+n0 -> n01;
+n -> n0;
+n1[label = "If_Then"];
+n10[label = "While"];
+n100[label = "And"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "FarthestFirstNode"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "If_Then_Else"];
+n1010[label = "NearestFirstNode"];
+n101 -> n1010;
+n1011[label = "CplexTerminal"];
+n101 -> n1011;
+n1012[label = "NearestInsertion"];
+n101 -> n1012;
+n10 -> n101;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "And"];
+n1100[label = "BestMove"];
+n110 -> n1100;
+n1101[label = "FarthestFirstNode"];
+n110 -> n1101;
+n11 -> n110;
+n111[label = "Equal"];
+n1110[label = "FarthestFirstNode"];
+n111 -> n1110;
+n1111[label = "BestMove"];
+n111 -> n1111;
+n11 -> n111;
+n112[label = "Equal"];
+n1120[label = "BestMove"];
+n112 -> n1120;
+n1121[label = "CplexTerminal"];
+n112 -> n1121;
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+n2[label = "Or"];
+n20[label = "While"];
+n200[label = "If_Then_Else"];
+n2000[label = "FarthestFirstNode"];
+n200 -> n2000;
+n2001[label = "CplexTerminal"];
+n200 -> n2001;
+n2002[label = "FarthestInsertion"];
+n200 -> n2002;
+n20 -> n200;
+n201[label = "If_Then_Else"];
+n2010[label = "FarthestFirstNode"];
+n201 -> n2010;
+n2011[label = "FarthestFirstNode"];
+n201 -> n2011;
+n2012[label = "BestMove"];
+n201 -> n2012;
+n20 -> n201;
+n2 -> n20;
+n21[label = "And"];
+n210[label = "Equal"];
+n2100[label = "WorstMove"];
+n210 -> n2100;
+n2101[label = "FarthestFirstNode"];
+n210 -> n2101;
+n21 -> n210;
+n211[label = "And"];
+n2110[label = "NearestFirstNode"];
+n211 -> n2110;
+n2111[label = "FarthestInsertion"];
+n211 -> n2111;
+n21 -> n211;
+n2 -> n21;
+n -> n2;
+}
+
+
+Generation: 2
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.018206967 Adjusted=0.9821186 Hits=1
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "If_Then_Else"];
+n0[label = "Equal"];
+n00[label = "If_Then_Else"];
+n000[label = "And"];
+n0000[label = "FarthestNeighbor"];
+n000 -> n0000;
+n0001[label = "CplexTerminal"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "WorstMove"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "If_Then_Else"];
+n0020[label = "CplexTerminal"];
+n002 -> n0020;
+n0021[label = "NearestNeighbor"];
+n002 -> n0021;
+n0022[label = "FarthestInsertion"];
+n002 -> n0022;
+n00 -> n002;
+n0 -> n00;
+n01[label = "Equal"];
+n010[label = "While"];
+n0100[label = "FarthestFirstNode"];
+n010 -> n0100;
+n0101[label = "FarthestNeighbor"];
+n010 -> n0101;
+n01 -> n010;
+n011[label = "Or"];
+n0110[label = "FarthestInsertion"];
+n011 -> n0110;
+n0111[label = "BestMove"];
+n011 -> n0111;
+n01 -> n011;
+n0 -> n01;
+n -> n0;
+n1[label = "If_Then"];
+n10[label = "CplexTerminal"];
+n1 -> n10;
+n11[label = "CplexTerminal"];
+n1 -> n11;
+n -> n1;
+n2[label = "Or"];
+n20[label = "While"];
+n200[label = "If_Then_Else"];
+n2000[label = "FarthestFirstNode"];
+n200 -> n2000;
+n2001[label = "CplexTerminal"];
+n200 -> n2001;
+n2002[label = "FarthestInsertion"];
+n200 -> n2002;
+n20 -> n200;
+n201[label = "If_Then_Else"];
+n2010[label = "FarthestFirstNode"];
+n201 -> n2010;
+n2011[label = "FarthestFirstNode"];
+n201 -> n2011;
+n2012[label = "BestMove"];
+n201 -> n2012;
+n20 -> n201;
+n2 -> n20;
+n21[label = "And"];
+n210[label = "Equal"];
+n2100[label = "WorstMove"];
+n210 -> n2100;
+n2101[label = "FarthestFirstNode"];
+n210 -> n2101;
+n21 -> n210;
+n211[label = "And"];
+n2110[label = "NearestFirstNode"];
+n211 -> n2110;
+n2111[label = "FarthestInsertion"];
+n211 -> n2111;
+n21 -> n211;
+n2 -> n21;
+n -> n2;
+}
+
+
+Generation: 3
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.018206967 Adjusted=0.9821186 Hits=1
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "If_Then_Else"];
+n0[label = "Equal"];
+n00[label = "If_Then_Else"];
+n000[label = "And"];
+n0000[label = "FarthestNeighbor"];
+n000 -> n0000;
+n0001[label = "CplexTerminal"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "WorstMove"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "If_Then_Else"];
+n0020[label = "CplexTerminal"];
+n002 -> n0020;
+n0021[label = "NearestNeighbor"];
+n002 -> n0021;
+n0022[label = "FarthestInsertion"];
+n002 -> n0022;
+n00 -> n002;
+n0 -> n00;
+n01[label = "Equal"];
+n010[label = "While"];
+n0100[label = "FarthestFirstNode"];
+n010 -> n0100;
+n0101[label = "FarthestNeighbor"];
+n010 -> n0101;
+n01 -> n010;
+n011[label = "Or"];
+n0110[label = "FarthestInsertion"];
+n011 -> n0110;
+n0111[label = "BestMove"];
+n011 -> n0111;
+n01 -> n011;
+n0 -> n01;
+n -> n0;
+n1[label = "If_Then"];
+n10[label = "While"];
+n100[label = "And"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "FarthestFirstNode"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "If_Then_Else"];
+n1010[label = "NearestFirstNode"];
+n101 -> n1010;
+n1011[label = "CplexTerminal"];
+n101 -> n1011;
+n1012[label = "NearestInsertion"];
+n101 -> n1012;
+n10 -> n101;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "And"];
+n1100[label = "BestMove"];
+n110 -> n1100;
+n1101[label = "FarthestFirstNode"];
+n110 -> n1101;
+n11 -> n110;
+n111[label = "Equal"];
+n1110[label = "FarthestFirstNode"];
+n111 -> n1110;
+n1111[label = "BestMove"];
+n111 -> n1111;
+n11 -> n111;
+n112[label = "Equal"];
+n1120[label = "BestMove"];
+n112 -> n1120;
+n1121[label = "CplexTerminal"];
+n112 -> n1121;
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+n2[label = "Or"];
+n20[label = "While"];
+n200[label = "If_Then_Else"];
+n2000[label = "FarthestFirstNode"];
+n200 -> n2000;
+n2001[label = "CplexTerminal"];
+n200 -> n2001;
+n2002[label = "FarthestInsertion"];
+n200 -> n2002;
+n20 -> n200;
+n201[label = "If_Then_Else"];
+n2010[label = "FarthestFirstNode"];
+n201 -> n2010;
+n2011[label = "FarthestFirstNode"];
+n201 -> n2011;
+n2012[label = "BestMove"];
+n201 -> n2012;
+n20 -> n201;
+n2 -> n20;
+n21[label = "And"];
+n210[label = "Equal"];
+n2100[label = "WorstMove"];
+n210 -> n2100;
+n2101[label = "FarthestFirstNode"];
+n210 -> n2101;
+n21 -> n210;
+n211[label = "And"];
+n2110[label = "NearestFirstNode"];
+n211 -> n2110;
+n2111[label = "FarthestInsertion"];
+n211 -> n2111;
+n21 -> n211;
+n2 -> n21;
+n -> n2;
+}
+
+
+Generation: 4
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.009751878 Adjusted=0.99034226 Hits=3
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "FarthestFirstNode"];
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "And"];
+n10[label = "If_Then_Else"];
+n100[label = "If_Then"];
+n1000[label = "NearestFirstNode"];
+n100 -> n1000;
+n1001[label = "NearestFirstNode"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "If_Then"];
+n1010[label = "NearestFirstNode"];
+n101 -> n1010;
+n1011[label = "NearestNeighbor"];
+n101 -> n1011;
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "NearestInsertion"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "Equal"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "BestMove"];
+n11 -> n111;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 5
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.009751878 Adjusted=0.99034226 Hits=3
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "FarthestFirstNode"];
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "And"];
+n10[label = "If_Then_Else"];
+n100[label = "If_Then"];
+n1000[label = "NearestFirstNode"];
+n100 -> n1000;
+n1001[label = "NearestFirstNode"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "If_Then"];
+n1010[label = "NearestFirstNode"];
+n101 -> n1010;
+n1011[label = "NearestNeighbor"];
+n101 -> n1011;
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "NearestInsertion"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "Equal"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "BestMove"];
+n11 -> n111;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 6
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "And"];
+n10[label = "If_Then_Else"];
+n100[label = "If_Then"];
+n1000[label = "NearestFirstNode"];
+n100 -> n1000;
+n1001[label = "NearestFirstNode"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "If_Then"];
+n1010[label = "NearestFirstNode"];
+n101 -> n1010;
+n1011[label = "NearestNeighbor"];
+n101 -> n1011;
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "NearestInsertion"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "Equal"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "BestMove"];
+n11 -> n111;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 7
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "And"];
+n10[label = "If_Then_Else"];
+n100[label = "If_Then"];
+n1000[label = "NearestFirstNode"];
+n100 -> n1000;
+n1001[label = "NearestFirstNode"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "If_Then"];
+n1010[label = "NearestFirstNode"];
+n101 -> n1010;
+n1011[label = "NearestNeighbor"];
+n101 -> n1011;
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "NearestInsertion"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "Equal"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "BestMove"];
+n11 -> n111;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 8
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "And"];
+n10[label = "If_Then_Else"];
+n100[label = "If_Then"];
+n1000[label = "NearestFirstNode"];
+n100 -> n1000;
+n1001[label = "NearestFirstNode"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "If_Then"];
+n1010[label = "NearestFirstNode"];
+n101 -> n1010;
+n1011[label = "NearestNeighbor"];
+n101 -> n1011;
+n10 -> n101;
+n102[label = "While"];
+n1020[label = "FarthestFirstNode"];
+n102 -> n1020;
+n1021[label = "FarthestNeighbor"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "Equal"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "BestMove"];
+n11 -> n111;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 9
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "And"];
+n10[label = "If_Then_Else"];
+n100[label = "If_Then"];
+n1000[label = "NearestFirstNode"];
+n100 -> n1000;
+n1001[label = "NearestFirstNode"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "If_Then"];
+n1010[label = "NearestFirstNode"];
+n101 -> n1010;
+n1011[label = "NearestNeighbor"];
+n101 -> n1011;
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "NearestInsertion"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "Equal"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "BestMove"];
+n11 -> n111;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 10
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "And"];
+n10[label = "FarthestFirstNode"];
+n1 -> n10;
+n11[label = "Equal"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "Equal"];
+n1110[label = "FarthestFirstNode"];
+n111 -> n1110;
+n1111[label = "BestMove"];
+n111 -> n1111;
+n11 -> n111;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 11
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "Equal"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "BestMove"];
+n01 -> n011;
+n0 -> n01;
+n -> n0;
+n1[label = "If_Then_Else"];
+n10[label = "If_Then_Else"];
+n100[label = "FarthestFirstNode"];
+n10 -> n100;
+n101[label = "FarthestFirstNode"];
+n10 -> n101;
+n102[label = "BestMove"];
+n10 -> n102;
+n1 -> n10;
+n11[label = "CplexTerminal"];
+n1 -> n11;
+n12[label = "FarthestInsertion"];
+n1 -> n12;
+n -> n1;
+}
+
+
+Generation: 12
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "BestMove"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "And"];
+n10[label = "If_Then_Else"];
+n100[label = "If_Then_Else"];
+n1000[label = "FarthestFirstNode"];
+n100 -> n1000;
+n1001[label = "FarthestFirstNode"];
+n100 -> n1001;
+n1002[label = "BestMove"];
+n100 -> n1002;
+n10 -> n100;
+n101[label = "If_Then"];
+n1010[label = "NearestFirstNode"];
+n101 -> n1010;
+n1011[label = "NearestNeighbor"];
+n101 -> n1011;
+n10 -> n101;
+n102[label = "While"];
+n1020[label = "FarthestFirstNode"];
+n102 -> n1020;
+n1021[label = "FarthestNeighbor"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "Equal"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "BestMove"];
+n11 -> n111;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 13
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "If_Then_Else"];
+n10[label = "If_Then_Else"];
+n100[label = "FarthestFirstNode"];
+n10 -> n100;
+n101[label = "FarthestFirstNode"];
+n10 -> n101;
+n102[label = "BestMove"];
+n10 -> n102;
+n1 -> n10;
+n11[label = "CplexTerminal"];
+n1 -> n11;
+n12[label = "FarthestInsertion"];
+n1 -> n12;
+n -> n1;
+}
+
+
+Generation: 14
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "And"];
+n10[label = "If_Then"];
+n100[label = "NearestFirstNode"];
+n10 -> n100;
+n101[label = "NearestNeighbor"];
+n10 -> n101;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 15
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "If_Then"];
+n10[label = "Or"];
+n100[label = "NearestFirstNode"];
+n10 -> n100;
+n101[label = "FarthestFirstNode"];
+n10 -> n101;
+n1 -> n10;
+n11[label = "While"];
+n110[label = "NearestInsertion"];
+n11 -> n110;
+n111[label = "Equal"];
+n1110[label = "FarthestInsertion"];
+n111 -> n1110;
+n1111[label = "WorstMove"];
+n111 -> n1111;
+n11 -> n111;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 16
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "If_Then_Else"];
+n10[label = "BestMove"];
+n1 -> n10;
+n11[label = "If_Then"];
+n110[label = "NearestFirstNode"];
+n11 -> n110;
+n111[label = "NearestFirstNode"];
+n11 -> n111;
+n1 -> n11;
+n12[label = "BestMove"];
+n1 -> n12;
+n -> n1;
+}
+
+
+Generation: 17
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "And"];
+n10[label = "If_Then_Else"];
+n100[label = "If_Then"];
+n1000[label = "NearestFirstNode"];
+n100 -> n1000;
+n1001[label = "BestMove"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "If_Then"];
+n1010[label = "NearestFirstNode"];
+n101 -> n1010;
+n1011[label = "NearestNeighbor"];
+n101 -> n1011;
+n10 -> n101;
+n102[label = "BestMove"];
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "If_Then_Else"];
+n1100[label = "FarthestFirstNode"];
+n110 -> n1100;
+n1101[label = "FarthestFirstNode"];
+n110 -> n1101;
+n1102[label = "BestMove"];
+n110 -> n1102;
+n11 -> n110;
+n111[label = "CplexTerminal"];
+n11 -> n111;
+n112[label = "FarthestInsertion"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 18
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "Equal"];
+n0020[label = "FarthestNeighbor"];
+n002 -> n0020;
+n0021[label = "CplexTerminal"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "If_Then_Else"];
+n010[label = "FarthestFirstNode"];
+n01 -> n010;
+n011[label = "FarthestFirstNode"];
+n01 -> n011;
+n012[label = "BestMove"];
+n01 -> n012;
+n0 -> n01;
+n -> n0;
+n1[label = "If_Then_Else"];
+n10[label = "FarthestFirstNode"];
+n1 -> n10;
+n11[label = "FarthestFirstNode"];
+n1 -> n11;
+n12[label = "BestMove"];
+n1 -> n12;
+n -> n1;
+}
+
+
+Generation: 19
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=7.105803E-4 Adjusted=0.9992899 Hits=6
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then_Else"];
+n0000[label = "FarthestFirstNode"];
+n000 -> n0000;
+n0001[label = "FarthestFirstNode"];
+n000 -> n0001;
+n0002[label = "BestMove"];
+n000 -> n0002;
+n00 -> n000;
+n001[label = "CplexTerminal"];
+n00 -> n001;
+n002[label = "FarthestInsertion"];
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "And"];
+n10[label = "If_Then_Else"];
+n100[label = "FarthestFirstNode"];
+n10 -> n100;
+n101[label = "FarthestFirstNode"];
+n10 -> n101;
+n102[label = "BestMove"];
+n10 -> n102;
+n1 -> n10;
+n11[label = "FarthestFirstNode"];
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 20
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then"];
+n0000[label = "NearestFirstNode"];
+n000 -> n0000;
+n0001[label = "NearestFirstNode"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "NearestFirstNode"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "Or"];
+n0020[label = "NearestInsertion"];
+n002 -> n0020;
+n0021[label = "NearestNeighbor"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "While"];
+n10[label = "If_Then_Else"];
+n100[label = "Or"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "NearestNeighbor"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "CplexTerminal"];
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "FarthestNeighbor"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 21
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then"];
+n0000[label = "NearestFirstNode"];
+n000 -> n0000;
+n0001[label = "NearestFirstNode"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "NearestFirstNode"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "Or"];
+n0020[label = "NearestInsertion"];
+n002 -> n0020;
+n0021[label = "NearestNeighbor"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "While"];
+n10[label = "If_Then_Else"];
+n100[label = "Or"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "NearestNeighbor"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "CplexTerminal"];
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "FarthestNeighbor"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 22
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then"];
+n0000[label = "NearestFirstNode"];
+n000 -> n0000;
+n0001[label = "NearestFirstNode"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "NearestFirstNode"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "Or"];
+n0020[label = "NearestInsertion"];
+n002 -> n0020;
+n0021[label = "FarthestNeighbor"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "While"];
+n10[label = "If_Then_Else"];
+n100[label = "Or"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "NearestNeighbor"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "CplexTerminal"];
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "FarthestNeighbor"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 23
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then"];
+n0000[label = "NearestFirstNode"];
+n000 -> n0000;
+n0001[label = "NearestFirstNode"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "NearestFirstNode"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "Or"];
+n0020[label = "NearestInsertion"];
+n002 -> n0020;
+n0021[label = "NearestNeighbor"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "While"];
+n10[label = "If_Then_Else"];
+n100[label = "Or"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "NearestNeighbor"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "CplexTerminal"];
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "FarthestNeighbor"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 24
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then"];
+n0000[label = "NearestFirstNode"];
+n000 -> n0000;
+n0001[label = "NearestFirstNode"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "NearestFirstNode"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "Or"];
+n0020[label = "NearestInsertion"];
+n002 -> n0020;
+n0021[label = "FarthestNeighbor"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "While"];
+n10[label = "If_Then_Else"];
+n100[label = "Or"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "NearestNeighbor"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "CplexTerminal"];
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "FarthestNeighbor"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 25
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then"];
+n0000[label = "NearestFirstNode"];
+n000 -> n0000;
+n0001[label = "NearestFirstNode"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "NearestFirstNode"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "Or"];
+n0020[label = "NearestInsertion"];
+n002 -> n0020;
+n0021[label = "NearestNeighbor"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "While"];
+n10[label = "If_Then_Else"];
+n100[label = "If_Then"];
+n1000[label = "NearestFirstNode"];
+n100 -> n1000;
+n1001[label = "NearestFirstNode"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "CplexTerminal"];
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "FarthestNeighbor"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 26
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then"];
+n0000[label = "NearestFirstNode"];
+n000 -> n0000;
+n0001[label = "NearestFirstNode"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "NearestFirstNode"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "Or"];
+n0020[label = "NearestInsertion"];
+n002 -> n0020;
+n0021[label = "FarthestNeighbor"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "While"];
+n10[label = "If_Then_Else"];
+n100[label = "Or"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "NearestNeighbor"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "CplexTerminal"];
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "FarthestNeighbor"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 27
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then"];
+n0000[label = "NearestFirstNode"];
+n000 -> n0000;
+n0001[label = "NearestFirstNode"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "NearestFirstNode"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "If_Then"];
+n0020[label = "NearestFirstNode"];
+n002 -> n0020;
+n0021[label = "NearestFirstNode"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "While"];
+n10[label = "If_Then_Else"];
+n100[label = "NearestFirstNode"];
+n10 -> n100;
+n101[label = "CplexTerminal"];
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "FarthestNeighbor"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 28
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then"];
+n0000[label = "NearestFirstNode"];
+n000 -> n0000;
+n0001[label = "NearestFirstNode"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "NearestFirstNode"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "Or"];
+n0020[label = "NearestInsertion"];
+n002 -> n0020;
+n0021[label = "FarthestNeighbor"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "While"];
+n10[label = "If_Then_Else"];
+n100[label = "Or"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "NearestNeighbor"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "CplexTerminal"];
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "FarthestNeighbor"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Generation: 29
+Best Individual:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then"];
+n0000[label = "NearestFirstNode"];
+n000 -> n0000;
+n0001[label = "NearestFirstNode"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "NearestFirstNode"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "Or"];
+n0020[label = "NearestInsertion"];
+n002 -> n0020;
+n0021[label = "FarthestNeighbor"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "While"];
+n10[label = "If_Then_Else"];
+n100[label = "Or"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "NearestNeighbor"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "CplexTerminal"];
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "FarthestNeighbor"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+
+
+Best Individual of Run:
+Subpopulation 0:
+Evaluated: true
+Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "While"];
+n00[label = "If_Then_Else"];
+n000[label = "If_Then"];
+n0000[label = "NearestFirstNode"];
+n000 -> n0000;
+n0001[label = "NearestFirstNode"];
+n000 -> n0001;
+n00 -> n000;
+n001[label = "If_Then"];
+n0010[label = "NearestFirstNode"];
+n001 -> n0010;
+n0011[label = "NearestFirstNode"];
+n001 -> n0011;
+n00 -> n001;
+n002[label = "Or"];
+n0020[label = "NearestInsertion"];
+n002 -> n0020;
+n0021[label = "NearestNeighbor"];
+n002 -> n0021;
+n00 -> n002;
+n0 -> n00;
+n01[label = "BestMove"];
+n0 -> n01;
+n -> n0;
+n1[label = "While"];
+n10[label = "If_Then_Else"];
+n100[label = "Or"];
+n1000[label = "NearestInsertion"];
+n100 -> n1000;
+n1001[label = "NearestNeighbor"];
+n100 -> n1001;
+n10 -> n100;
+n101[label = "CplexTerminal"];
+n10 -> n101;
+n102[label = "Equal"];
+n1020[label = "FarthestNeighbor"];
+n102 -> n1020;
+n1021[label = "CplexTerminal"];
+n102 -> n1021;
+n10 -> n102;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "FarthestFirstNode"];
+n11 -> n110;
+n111[label = "FarthestFirstNode"];
+n11 -> n111;
+n112[label = "BestMove"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+

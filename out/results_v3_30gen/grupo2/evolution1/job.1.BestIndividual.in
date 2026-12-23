@@ -1,0 +1,8 @@
+Number of Subpopulations: i1|
+Subpopulation Number: i0|
+Number of Individuals: i1|
+Individual Number: i0|
+Evaluated: F
+Fitness: f978374865|7.9656864E-4|i7|
+Tree 0:
+ (If_Then_Else (Equal (While (Equal WorstMove BestMove) FarthestNeighbor) (While (Or NearestNeighbor CplexTerminal) NearestNeighbor)) (While (Or NearestNeighbor CplexTerminal) BestMove) (Equal (Equal NearestNeighbor (Or NearestFirstNode FarthestFirstNode)) (Or NearestNeighbor CplexTerminal)))

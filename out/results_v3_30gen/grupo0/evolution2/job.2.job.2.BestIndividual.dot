@@ -1,0 +1,59 @@
+label="Individual=1473611564{-1424593236} Fitness=0.02779362 Hits=1 Size=26 Depth=5";
+Evaluated: false
+Fitness: Standardized=0.02779362 Adjusted=0.97295797 Hits=1
+Tree 0:
+digraph g {
+node [shape=rectangle];
+n[label = "Equal"];
+n0[label = "Or"];
+n00[label = "BestMove"];
+n0 -> n00;
+n01[label = "While"];
+n010[label = "If_Then_Else"];
+n0100[label = "NearestInsertion"];
+n010 -> n0100;
+n0101[label = "BestMove"];
+n010 -> n0101;
+n0102[label = "FarthestInsertion"];
+n010 -> n0102;
+n01 -> n010;
+n011[label = "If_Then_Else"];
+n0110[label = "BestMove"];
+n011 -> n0110;
+n0111[label = "BestMove"];
+n011 -> n0111;
+n0112[label = "FarthestInsertion"];
+n011 -> n0112;
+n01 -> n011;
+n0 -> n01;
+n -> n0;
+n1[label = "If_Then"];
+n10[label = "If_Then"];
+n100[label = "If_Then_Else"];
+n1000[label = "BestMove"];
+n100 -> n1000;
+n1001[label = "BestMove"];
+n100 -> n1001;
+n1002[label = "FarthestInsertion"];
+n100 -> n1002;
+n10 -> n100;
+n101[label = "If_Then_Else"];
+n1010[label = "BestMove"];
+n101 -> n1010;
+n1011[label = "BestMove"];
+n101 -> n1011;
+n1012[label = "FarthestInsertion"];
+n101 -> n1012;
+n10 -> n101;
+n1 -> n10;
+n11[label = "If_Then_Else"];
+n110[label = "BestMove"];
+n11 -> n110;
+n111[label = "BestMove"];
+n11 -> n111;
+n112[label = "FarthestInsertion"];
+n11 -> n112;
+n1 -> n11;
+n -> n1;
+}
+

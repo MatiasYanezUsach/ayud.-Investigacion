@@ -1,0 +1,1140 @@
+
+| ECJ
+| An evolutionary computation system (version 21)
+| By Sean Luke
+| Contributors: L. Panait, G. Balan, S. Paus, Z. Skolicki, R. Kicinger,
+|               E. Popovici, K. Sullivan, J. Harrison, J. Bassett, R. Hubley,
+|               A. Desai, A. Chircop, J. Compton, W. Haddon, S. Donnelly,
+|               B. Jamil, J. Zelibor, E. Kangas, F. Abidi, H. Mooers,
+|               J. O'Beirne, L. Manzoni, K. Talukder, and J. McDermott
+| URL: http://cs.gmu.edu/~eclab/projects/ecj/
+| Mail: ecj-help@cs.gmu.edu
+|       (better: join ECJ-INTEREST at URL above)
+| Date: May 1, 2013
+| Current Java: 11.0.33.1 / OpenJDK 64-Bit Server VM-11.0.33.1+1
+| Required Minimum Java: 1.5
+
+
+Threads:  breed/6 eval/6
+Seed: 20266215 20266216 20266217 20266218 20266219 20266220 
+Job: 0
+Setting up
+Processing GP Types
+Processing GP Node Constraints
+Processing GP Function Sets
+Processing GP Tree Constraints
+Usando directorio personalizado: out/results_v3_30gen/grupo5/evolution
+Obteniendo instancias de prueba...
+Carpeta de instancias: data/evolution (offset=0, max=8)
+-reading data\evolution\3C_20_50-02.txt
+Reading optimals
+3C_20_50-02.txt 10054.0
+-reading data\evolution\3C_20_50-03.txt
+Reading optimals
+3C_20_50-03.txt 8387.0
+-reading data\evolution\3C_20_66-01.txt
+Reading optimals
+3C_20_66-01.txt 14578.0
+-reading data\evolution\3C_20_66-02.txt
+Reading optimals
+3C_20_66-02.txt 10861.0
+-reading data\evolution\3C_20_66-03.txt
+Reading optimals
+3C_20_66-03.txt 8160.0
+-reading data\evolution\3C_20_80-01.txt
+Reading optimals
+3C_20_80-01.txt 12802.0
+-reading data\evolution\3C_20_80-02.txt
+Reading optimals
+3C_20_80-02.txt 10087.0
+-reading data\evolution\3C_20_80-03.txt
+Reading optimals
+3C_20_80-03.txt 8317.0
+-reading data\evolution\3C_40_66-01.txt
+Reading optimals
+3C_40_66-01.txt 25981.0
+-reading data\evolution\C101_20_08.txt
+Reading optimals
+C101_20_08.txt 279.0
+-reading data\evolution\CMT1y.txt
+Reading optimals
+CMT1y.txt 510.23
+-reading data\evolution\CON3-0.txt
+Reading optimals
+CON3-0.txt 667.46
+-reading data\evolution\CON3-3.txt
+Reading optimals
+CON3-3.txt 634.93
+-reading data\evolution\Mitra-1-01.txt
+Reading optimals
+Mitra-1-01.txt 210.0
+-reading data\evolution\Mitra-1-06.txt
+Reading optimals
+Mitra-1-06.txt 290.0
+-reading data\evolution\Mitra-1-16.txt
+Reading optimals
+Mitra-1-16.txt 290.0
+-reading data\evolution\Mitra-2-01.txt
+Reading optimals
+Mitra-2-01.txt 244.0
+-reading data\evolution\Mitra-2-06.txt
+Reading optimals
+Mitra-2-06.txt 461.0
+-reading data\evolution\Mitra-2-16.txt
+Reading optimals
+Mitra-2-16.txt 461.0
+-reading data\evolution\R101_20_02.txt
+Reading optimals
+R101_20_02.txt 329.0
+-reading data\evolution\R101_20_08.txt
+Reading optimals
+R101_20_08.txt 338.0
+-reading data\evolution\R121_15_120.txt
+Reading optimals
+R121_15_120.txt 542.2
+-reading data\evolution\R121_17_120.txt
+Reading optimals
+R121_17_120.txt 564.38
+-reading data\evolution\R121_17_80.txt
+Reading optimals
+R121_17_80.txt 726.06
+-reading data\evolution\R121_20_120.txt
+Reading optimals
+R121_20_120.txt 623.67
+-reading data\evolution\R141_15_80.txt
+Reading optimals
+R141_15_80.txt 750.06
+-reading data\evolution\R141_17_120.txt
+Reading optimals
+R141_17_120.txt 757.74
+-reading data\evolution\R141_17_80.txt
+Reading optimals
+R141_17_80.txt 791.1
+-reading data\evolution\R141_20_120.txt
+Reading optimals
+R141_20_120.txt 798.39
+-reading data\evolution\R161_15_120.txt
+Reading optimals
+R161_15_120.txt 1162.58
+-reading data\evolution\R161_17_120.txt
+Reading optimals
+R161_17_120.txt 1192.99
+-reading data\evolution\R161_17_80.txt
+Reading optimals
+R161_17_80.txt 1211.22
+-reading data\evolution\RC101_20_02.txt
+Reading optimals
+RC101_20_02.txt 428.0
+-reading data\evolution\RC101_20_08.txt
+Reading optimals
+RC101_20_08.txt 458.0
+-reading data\evolution\SCA3-2.txt
+Reading optimals
+SCA3-2.txt 731.89
+-reading data\evolution\SCA3-5.txt
+Reading optimals
+SCA3-5.txt 706.25
+Instancias seleccionadas: 8 de 36 leídas en data/evolution (offset 0)
+  - 3C_20_50-02.txt
+  - 3C_20_50-03.txt
+  - 3C_20_66-01.txt
+  - 3C_20_66-02.txt
+  - 3C_20_66-03.txt
+  - 3C_20_80-01.txt
+  - 3C_20_80-02.txt
+  - 3C_20_80-03.txt
+Lectura de los 8 archivo terminada con éxito!
+Actualizando estructuras variables y fijas......
+CplexTerminal: Porcentaje de baseline configurado = 100,0%
+El presupuesto se calculará por instancia como: baseline_instancia × 100,0%
+Hilos: evaluacion=6, CPLEX por llamada=2
+Baseline por instancia cargado: 8 instancias
+CplexUsageLogger inicializado: out/results_v3_30gen/grupo5/evolution0/
+MISProblem: Evolucionando...
+Initializing Generation 0
+Subpop 0 best fitness of generation Fitness: Standardized=0.09013886 Adjusted=0.9173143 Hits=0
+Generation 1
+Subpop 0 best fitness of generation Fitness: Standardized=0.02322914 Adjusted=0.9772982 Hits=0
+Generation 2
+Subpop 0 best fitness of generation Fitness: Standardized=0.02322914 Adjusted=0.9772982 Hits=0
+Generation 3
+Subpop 0 best fitness of generation Fitness: Standardized=5.4525625E-4 Adjusted=0.99945503 Hits=7
+Generation 4
+Subpop 0 best fitness of generation Fitness: Standardized=5.4525625E-4 Adjusted=0.99945503 Hits=7
+Generation 5
+Subpop 0 best fitness of generation Fitness: Standardized=5.4525625E-4 Adjusted=0.99945503 Hits=7
+Generation 6
+Subpop 0 best fitness of generation Fitness: Standardized=5.4525625E-4 Adjusted=0.99945503 Hits=7
+Generation 7
+Subpop 0 best fitness of generation Fitness: Standardized=5.4525625E-4 Adjusted=0.99945503 Hits=7
+Generation 8
+Subpop 0 best fitness of generation Fitness: Standardized=5.4525625E-4 Adjusted=0.99945503 Hits=7
+Generation 9
+Subpop 0 best fitness of generation Fitness: Standardized=5.4525625E-4 Adjusted=0.99945503 Hits=7
+Generation 10
+Subpop 0 best fitness of generation Fitness: Standardized=5.4525625E-4 Adjusted=0.99945503 Hits=7
+Generation 11
+Subpop 0 best fitness of generation Fitness: Standardized=5.4525625E-4 Adjusted=0.99945503 Hits=7
+Generation 12
+Subpop 0 best fitness of generation Fitness: Standardized=5.4525625E-4 Adjusted=0.99945503 Hits=7
+Generation 13
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 14
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 15
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 16
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 17
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 18
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 19
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 20
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 21
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 22
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 23
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 24
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 25
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 26
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 27
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 28
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 29
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Subpop 0 best fitness of run: Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Evolution duration: 44555324 ms
+Duración: 742 minutos
+[BestFitness.csv]30 Escribe...30 OK
+[EstadisticaProm&Mej_a_csv]30 Escribe...30 OK
+[Estadistica_Todos.csv]30 Escribe...30 OK
+Seeds: time seed
+[Semillas_a_csv] Escribe... OK
+out/results_v3_30gen/grupo5/evolution0/job.0.BestIndividual.dot
+
+==============================================
+NOTA: Para generar las imagenes PNG, ejecuta:
+  convert_dots_to_png.bat
+==============================================
+Estadísticas de uso de CPLEX guardadas en: out/results_v3_30gen/grupo5/evolution0/job.0.CplexUsage.statistics.txt
+
+| ECJ
+| An evolutionary computation system (version 21)
+| By Sean Luke
+| Contributors: L. Panait, G. Balan, S. Paus, Z. Skolicki, R. Kicinger,
+|               E. Popovici, K. Sullivan, J. Harrison, J. Bassett, R. Hubley,
+|               A. Desai, A. Chircop, J. Compton, W. Haddon, S. Donnelly,
+|               B. Jamil, J. Zelibor, E. Kangas, F. Abidi, H. Mooers,
+|               J. O'Beirne, L. Manzoni, K. Talukder, and J. McDermott
+| URL: http://cs.gmu.edu/~eclab/projects/ecj/
+| Mail: ecj-help@cs.gmu.edu
+|       (better: join ECJ-INTEREST at URL above)
+| Date: May 1, 2013
+| Current Java: 11.0.33.1 / OpenJDK 64-Bit Server VM-11.0.33.1+1
+| Required Minimum Java: 1.5
+
+
+Threads:  breed/6 eval/6
+Seed: 20266221 20266222 20266223 20266224 20266225 20266226 
+Job: 1
+Setting up
+Processing GP Types
+Processing GP Node Constraints
+Processing GP Function Sets
+Processing GP Tree Constraints
+Usando directorio personalizado: out/results_v3_30gen/grupo5/evolution
+Obteniendo instancias de prueba...
+Carpeta de instancias: data/evolution (offset=0, max=8)
+-reading data\evolution\3C_20_50-02.txt
+Reading optimals
+3C_20_50-02.txt 10054.0
+-reading data\evolution\3C_20_50-03.txt
+Reading optimals
+3C_20_50-03.txt 8387.0
+-reading data\evolution\3C_20_66-01.txt
+Reading optimals
+3C_20_66-01.txt 14578.0
+-reading data\evolution\3C_20_66-02.txt
+Reading optimals
+3C_20_66-02.txt 10861.0
+-reading data\evolution\3C_20_66-03.txt
+Reading optimals
+3C_20_66-03.txt 8160.0
+-reading data\evolution\3C_20_80-01.txt
+Reading optimals
+3C_20_80-01.txt 12802.0
+-reading data\evolution\3C_20_80-02.txt
+Reading optimals
+3C_20_80-02.txt 10087.0
+-reading data\evolution\3C_20_80-03.txt
+Reading optimals
+3C_20_80-03.txt 8317.0
+-reading data\evolution\3C_40_66-01.txt
+Reading optimals
+3C_40_66-01.txt 25981.0
+-reading data\evolution\C101_20_08.txt
+Reading optimals
+C101_20_08.txt 279.0
+-reading data\evolution\CMT1y.txt
+Reading optimals
+CMT1y.txt 510.23
+-reading data\evolution\CON3-0.txt
+Reading optimals
+CON3-0.txt 667.46
+-reading data\evolution\CON3-3.txt
+Reading optimals
+CON3-3.txt 634.93
+-reading data\evolution\Mitra-1-01.txt
+Reading optimals
+Mitra-1-01.txt 210.0
+-reading data\evolution\Mitra-1-06.txt
+Reading optimals
+Mitra-1-06.txt 290.0
+-reading data\evolution\Mitra-1-16.txt
+Reading optimals
+Mitra-1-16.txt 290.0
+-reading data\evolution\Mitra-2-01.txt
+Reading optimals
+Mitra-2-01.txt 244.0
+-reading data\evolution\Mitra-2-06.txt
+Reading optimals
+Mitra-2-06.txt 461.0
+-reading data\evolution\Mitra-2-16.txt
+Reading optimals
+Mitra-2-16.txt 461.0
+-reading data\evolution\R101_20_02.txt
+Reading optimals
+R101_20_02.txt 329.0
+-reading data\evolution\R101_20_08.txt
+Reading optimals
+R101_20_08.txt 338.0
+-reading data\evolution\R121_15_120.txt
+Reading optimals
+R121_15_120.txt 542.2
+-reading data\evolution\R121_17_120.txt
+Reading optimals
+R121_17_120.txt 564.38
+-reading data\evolution\R121_17_80.txt
+Reading optimals
+R121_17_80.txt 726.06
+-reading data\evolution\R121_20_120.txt
+Reading optimals
+R121_20_120.txt 623.67
+-reading data\evolution\R141_15_80.txt
+Reading optimals
+R141_15_80.txt 750.06
+-reading data\evolution\R141_17_120.txt
+Reading optimals
+R141_17_120.txt 757.74
+-reading data\evolution\R141_17_80.txt
+Reading optimals
+R141_17_80.txt 791.1
+-reading data\evolution\R141_20_120.txt
+Reading optimals
+R141_20_120.txt 798.39
+-reading data\evolution\R161_15_120.txt
+Reading optimals
+R161_15_120.txt 1162.58
+-reading data\evolution\R161_17_120.txt
+Reading optimals
+R161_17_120.txt 1192.99
+-reading data\evolution\R161_17_80.txt
+Reading optimals
+R161_17_80.txt 1211.22
+-reading data\evolution\RC101_20_02.txt
+Reading optimals
+RC101_20_02.txt 428.0
+-reading data\evolution\RC101_20_08.txt
+Reading optimals
+RC101_20_08.txt 458.0
+-reading data\evolution\SCA3-2.txt
+Reading optimals
+SCA3-2.txt 731.89
+-reading data\evolution\SCA3-5.txt
+Reading optimals
+SCA3-5.txt 706.25
+Instancias seleccionadas: 8 de 36 leídas en data/evolution (offset 0)
+  - 3C_20_50-02.txt
+  - 3C_20_50-03.txt
+  - 3C_20_66-01.txt
+  - 3C_20_66-02.txt
+  - 3C_20_66-03.txt
+  - 3C_20_80-01.txt
+  - 3C_20_80-02.txt
+  - 3C_20_80-03.txt
+Lectura de los 8 archivo terminada con éxito!
+Actualizando estructuras variables y fijas......
+CplexTerminal: Porcentaje de baseline configurado = 100,0%
+El presupuesto se calculará por instancia como: baseline_instancia × 100,0%
+Hilos: evaluacion=6, CPLEX por llamada=2
+CplexUsageLogger inicializado: out/results_v3_30gen/grupo5/evolution1/
+MISProblem: Evolucionando...
+Initializing Generation 0
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 1
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 2
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 3
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 4
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 5
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 6
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 7
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 8
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 9
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 10
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 11
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 12
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 13
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 14
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 15
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 16
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 17
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 18
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 19
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 20
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 21
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 22
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 23
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 24
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 25
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 26
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 27
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 28
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 29
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Subpop 0 best fitness of run: Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Evolution duration: 60594005 ms
+Duración: 1009 minutos
+[BestFitness.csv]30 Escribe...30 OK
+[EstadisticaProm&Mej_a_csv]30 Escribe...30 OK
+[Estadistica_Todos.csv]30 Escribe...30 OK
+Seeds: time seed
+[Semillas_a_csv] Escribe... OK
+out/results_v3_30gen/grupo5/evolution1/job.1.BestIndividual.dot
+
+==============================================
+NOTA: Para generar las imagenes PNG, ejecuta:
+  convert_dots_to_png.bat
+==============================================
+Estadísticas de uso de CPLEX guardadas en: out/results_v3_30gen/grupo5/evolution1/job.1.CplexUsage.statistics.txt
+
+| ECJ
+| An evolutionary computation system (version 21)
+| By Sean Luke
+| Contributors: L. Panait, G. Balan, S. Paus, Z. Skolicki, R. Kicinger,
+|               E. Popovici, K. Sullivan, J. Harrison, J. Bassett, R. Hubley,
+|               A. Desai, A. Chircop, J. Compton, W. Haddon, S. Donnelly,
+|               B. Jamil, J. Zelibor, E. Kangas, F. Abidi, H. Mooers,
+|               J. O'Beirne, L. Manzoni, K. Talukder, and J. McDermott
+| URL: http://cs.gmu.edu/~eclab/projects/ecj/
+| Mail: ecj-help@cs.gmu.edu
+|       (better: join ECJ-INTEREST at URL above)
+| Date: May 1, 2013
+| Current Java: 11.0.33.1 / OpenJDK 64-Bit Server VM-11.0.33.1+1
+| Required Minimum Java: 1.5
+
+
+Threads:  breed/6 eval/6
+Seed: 20266227 20266228 20266229 20266230 20266231 20266232 
+Job: 2
+Setting up
+Processing GP Types
+Processing GP Node Constraints
+Processing GP Function Sets
+Processing GP Tree Constraints
+Usando directorio personalizado: out/results_v3_30gen/grupo5/evolution
+Obteniendo instancias de prueba...
+Carpeta de instancias: data/evolution (offset=0, max=8)
+-reading data\evolution\3C_20_50-02.txt
+Reading optimals
+3C_20_50-02.txt 10054.0
+-reading data\evolution\3C_20_50-03.txt
+Reading optimals
+3C_20_50-03.txt 8387.0
+-reading data\evolution\3C_20_66-01.txt
+Reading optimals
+3C_20_66-01.txt 14578.0
+-reading data\evolution\3C_20_66-02.txt
+Reading optimals
+3C_20_66-02.txt 10861.0
+-reading data\evolution\3C_20_66-03.txt
+Reading optimals
+3C_20_66-03.txt 8160.0
+-reading data\evolution\3C_20_80-01.txt
+Reading optimals
+3C_20_80-01.txt 12802.0
+-reading data\evolution\3C_20_80-02.txt
+Reading optimals
+3C_20_80-02.txt 10087.0
+-reading data\evolution\3C_20_80-03.txt
+Reading optimals
+3C_20_80-03.txt 8317.0
+-reading data\evolution\3C_40_66-01.txt
+Reading optimals
+3C_40_66-01.txt 25981.0
+-reading data\evolution\C101_20_08.txt
+Reading optimals
+C101_20_08.txt 279.0
+-reading data\evolution\CMT1y.txt
+Reading optimals
+CMT1y.txt 510.23
+-reading data\evolution\CON3-0.txt
+Reading optimals
+CON3-0.txt 667.46
+-reading data\evolution\CON3-3.txt
+Reading optimals
+CON3-3.txt 634.93
+-reading data\evolution\Mitra-1-01.txt
+Reading optimals
+Mitra-1-01.txt 210.0
+-reading data\evolution\Mitra-1-06.txt
+Reading optimals
+Mitra-1-06.txt 290.0
+-reading data\evolution\Mitra-1-16.txt
+Reading optimals
+Mitra-1-16.txt 290.0
+-reading data\evolution\Mitra-2-01.txt
+Reading optimals
+Mitra-2-01.txt 244.0
+-reading data\evolution\Mitra-2-06.txt
+Reading optimals
+Mitra-2-06.txt 461.0
+-reading data\evolution\Mitra-2-16.txt
+Reading optimals
+Mitra-2-16.txt 461.0
+-reading data\evolution\R101_20_02.txt
+Reading optimals
+R101_20_02.txt 329.0
+-reading data\evolution\R101_20_08.txt
+Reading optimals
+R101_20_08.txt 338.0
+-reading data\evolution\R121_15_120.txt
+Reading optimals
+R121_15_120.txt 542.2
+-reading data\evolution\R121_17_120.txt
+Reading optimals
+R121_17_120.txt 564.38
+-reading data\evolution\R121_17_80.txt
+Reading optimals
+R121_17_80.txt 726.06
+-reading data\evolution\R121_20_120.txt
+Reading optimals
+R121_20_120.txt 623.67
+-reading data\evolution\R141_15_80.txt
+Reading optimals
+R141_15_80.txt 750.06
+-reading data\evolution\R141_17_120.txt
+Reading optimals
+R141_17_120.txt 757.74
+-reading data\evolution\R141_17_80.txt
+Reading optimals
+R141_17_80.txt 791.1
+-reading data\evolution\R141_20_120.txt
+Reading optimals
+R141_20_120.txt 798.39
+-reading data\evolution\R161_15_120.txt
+Reading optimals
+R161_15_120.txt 1162.58
+-reading data\evolution\R161_17_120.txt
+Reading optimals
+R161_17_120.txt 1192.99
+-reading data\evolution\R161_17_80.txt
+Reading optimals
+R161_17_80.txt 1211.22
+-reading data\evolution\RC101_20_02.txt
+Reading optimals
+RC101_20_02.txt 428.0
+-reading data\evolution\RC101_20_08.txt
+Reading optimals
+RC101_20_08.txt 458.0
+-reading data\evolution\SCA3-2.txt
+Reading optimals
+SCA3-2.txt 731.89
+-reading data\evolution\SCA3-5.txt
+Reading optimals
+SCA3-5.txt 706.25
+Instancias seleccionadas: 8 de 36 leídas en data/evolution (offset 0)
+  - 3C_20_50-02.txt
+  - 3C_20_50-03.txt
+  - 3C_20_66-01.txt
+  - 3C_20_66-02.txt
+  - 3C_20_66-03.txt
+  - 3C_20_80-01.txt
+  - 3C_20_80-02.txt
+  - 3C_20_80-03.txt
+Lectura de los 8 archivo terminada con éxito!
+Actualizando estructuras variables y fijas......
+CplexTerminal: Porcentaje de baseline configurado = 100,0%
+El presupuesto se calculará por instancia como: baseline_instancia × 100,0%
+Hilos: evaluacion=6, CPLEX por llamada=2
+CplexUsageLogger inicializado: out/results_v3_30gen/grupo5/evolution2/
+MISProblem: Evolucionando...
+Initializing Generation 0
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 1
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 2
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 3
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 4
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 5
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 6
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 7
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 8
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 9
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 10
+Advanced basis not built.
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 11
+Advanced basis not built.
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 12
+Advanced basis not built.
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 13
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 14
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 15
+Advanced basis not built.
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 16
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 17
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 18
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 19
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 20
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 21
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 22
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 23
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 24
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 25
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 26
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 27
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 28
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Generation 29
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Subpop 0 best fitness of run: Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Evolution duration: 58783215 ms
+Duración: 979 minutos
+[BestFitness.csv]30 Escribe...30 OK
+[EstadisticaProm&Mej_a_csv]30 Escribe...30 OK
+[Estadistica_Todos.csv]30 Escribe...30 OK
+Seeds: time seed
+[Semillas_a_csv] Escribe... OK
+out/results_v3_30gen/grupo5/evolution2/job.2.BestIndividual.dot
+
+==============================================
+NOTA: Para generar las imagenes PNG, ejecuta:
+  convert_dots_to_png.bat
+==============================================
+Estadísticas de uso de CPLEX guardadas en: out/results_v3_30gen/grupo5/evolution2/job.2.CplexUsage.statistics.txt
+
+| ECJ
+| An evolutionary computation system (version 21)
+| By Sean Luke
+| Contributors: L. Panait, G. Balan, S. Paus, Z. Skolicki, R. Kicinger,
+|               E. Popovici, K. Sullivan, J. Harrison, J. Bassett, R. Hubley,
+|               A. Desai, A. Chircop, J. Compton, W. Haddon, S. Donnelly,
+|               B. Jamil, J. Zelibor, E. Kangas, F. Abidi, H. Mooers,
+|               J. O'Beirne, L. Manzoni, K. Talukder, and J. McDermott
+| URL: http://cs.gmu.edu/~eclab/projects/ecj/
+| Mail: ecj-help@cs.gmu.edu
+|       (better: join ECJ-INTEREST at URL above)
+| Date: May 1, 2013
+| Current Java: 11.0.33.1 / OpenJDK 64-Bit Server VM-11.0.33.1+1
+| Required Minimum Java: 1.5
+
+
+Threads:  breed/6 eval/6
+Seed: 20266233 20266234 20266235 20266236 20266237 20266238 
+Job: 3
+Setting up
+Processing GP Types
+Processing GP Node Constraints
+Processing GP Function Sets
+Processing GP Tree Constraints
+Usando directorio personalizado: out/results_v3_30gen/grupo5/evolution
+Obteniendo instancias de prueba...
+Carpeta de instancias: data/evolution (offset=0, max=8)
+-reading data\evolution\3C_20_50-02.txt
+Reading optimals
+3C_20_50-02.txt 10054.0
+-reading data\evolution\3C_20_50-03.txt
+Reading optimals
+3C_20_50-03.txt 8387.0
+-reading data\evolution\3C_20_66-01.txt
+Reading optimals
+3C_20_66-01.txt 14578.0
+-reading data\evolution\3C_20_66-02.txt
+Reading optimals
+3C_20_66-02.txt 10861.0
+-reading data\evolution\3C_20_66-03.txt
+Reading optimals
+3C_20_66-03.txt 8160.0
+-reading data\evolution\3C_20_80-01.txt
+Reading optimals
+3C_20_80-01.txt 12802.0
+-reading data\evolution\3C_20_80-02.txt
+Reading optimals
+3C_20_80-02.txt 10087.0
+-reading data\evolution\3C_20_80-03.txt
+Reading optimals
+3C_20_80-03.txt 8317.0
+-reading data\evolution\3C_40_66-01.txt
+Reading optimals
+3C_40_66-01.txt 25981.0
+-reading data\evolution\C101_20_08.txt
+Reading optimals
+C101_20_08.txt 279.0
+-reading data\evolution\CMT1y.txt
+Reading optimals
+CMT1y.txt 510.23
+-reading data\evolution\CON3-0.txt
+Reading optimals
+CON3-0.txt 667.46
+-reading data\evolution\CON3-3.txt
+Reading optimals
+CON3-3.txt 634.93
+-reading data\evolution\Mitra-1-01.txt
+Reading optimals
+Mitra-1-01.txt 210.0
+-reading data\evolution\Mitra-1-06.txt
+Reading optimals
+Mitra-1-06.txt 290.0
+-reading data\evolution\Mitra-1-16.txt
+Reading optimals
+Mitra-1-16.txt 290.0
+-reading data\evolution\Mitra-2-01.txt
+Reading optimals
+Mitra-2-01.txt 244.0
+-reading data\evolution\Mitra-2-06.txt
+Reading optimals
+Mitra-2-06.txt 461.0
+-reading data\evolution\Mitra-2-16.txt
+Reading optimals
+Mitra-2-16.txt 461.0
+-reading data\evolution\R101_20_02.txt
+Reading optimals
+R101_20_02.txt 329.0
+-reading data\evolution\R101_20_08.txt
+Reading optimals
+R101_20_08.txt 338.0
+-reading data\evolution\R121_15_120.txt
+Reading optimals
+R121_15_120.txt 542.2
+-reading data\evolution\R121_17_120.txt
+Reading optimals
+R121_17_120.txt 564.38
+-reading data\evolution\R121_17_80.txt
+Reading optimals
+R121_17_80.txt 726.06
+-reading data\evolution\R121_20_120.txt
+Reading optimals
+R121_20_120.txt 623.67
+-reading data\evolution\R141_15_80.txt
+Reading optimals
+R141_15_80.txt 750.06
+-reading data\evolution\R141_17_120.txt
+Reading optimals
+R141_17_120.txt 757.74
+-reading data\evolution\R141_17_80.txt
+Reading optimals
+R141_17_80.txt 791.1
+-reading data\evolution\R141_20_120.txt
+Reading optimals
+R141_20_120.txt 798.39
+-reading data\evolution\R161_15_120.txt
+Reading optimals
+R161_15_120.txt 1162.58
+-reading data\evolution\R161_17_120.txt
+Reading optimals
+R161_17_120.txt 1192.99
+-reading data\evolution\R161_17_80.txt
+Reading optimals
+R161_17_80.txt 1211.22
+-reading data\evolution\RC101_20_02.txt
+Reading optimals
+RC101_20_02.txt 428.0
+-reading data\evolution\RC101_20_08.txt
+Reading optimals
+RC101_20_08.txt 458.0
+-reading data\evolution\SCA3-2.txt
+Reading optimals
+SCA3-2.txt 731.89
+-reading data\evolution\SCA3-5.txt
+Reading optimals
+SCA3-5.txt 706.25
+Instancias seleccionadas: 8 de 36 leídas en data/evolution (offset 0)
+  - 3C_20_50-02.txt
+  - 3C_20_50-03.txt
+  - 3C_20_66-01.txt
+  - 3C_20_66-02.txt
+  - 3C_20_66-03.txt
+  - 3C_20_80-01.txt
+  - 3C_20_80-02.txt
+  - 3C_20_80-03.txt
+Lectura de los 8 archivo terminada con éxito!
+Actualizando estructuras variables y fijas......
+CplexTerminal: Porcentaje de baseline configurado = 100,0%
+El presupuesto se calculará por instancia como: baseline_instancia × 100,0%
+Hilos: evaluacion=6, CPLEX por llamada=2
+CplexUsageLogger inicializado: out/results_v3_30gen/grupo5/evolution3/
+MISProblem: Evolucionando...
+Initializing Generation 0
+Subpop 0 best fitness of generation Fitness: Standardized=0.027522366 Adjusted=0.97321486 Hits=3
+Generation 1
+Subpop 0 best fitness of generation Fitness: Standardized=0.027522366 Adjusted=0.97321486 Hits=3
+Generation 2
+Subpop 0 best fitness of generation Fitness: Standardized=0.010172902 Adjusted=0.9899296 Hits=3
+Generation 3
+Subpop 0 best fitness of generation Fitness: Standardized=0.010172902 Adjusted=0.9899296 Hits=3
+Generation 4
+Subpop 0 best fitness of generation Fitness: Standardized=0.010172902 Adjusted=0.9899296 Hits=3
+Generation 5
+Subpop 0 best fitness of generation Fitness: Standardized=0.004352475 Adjusted=0.9956664 Hits=4
+Generation 6
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 7
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 8
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 9
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 10
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 11
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 12
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 13
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 14
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 15
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 16
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 17
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 18
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 19
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 20
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 21
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 22
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 23
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 24
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 25
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 26
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 27
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 28
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 29
+Subpop 0 best fitness of generation Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Subpop 0 best fitness of run: Fitness: Standardized=0.0 Adjusted=1.0 Hits=8
+Evolution duration: 34262997 ms
+Duración: 571 minutos
+[BestFitness.csv]30 Escribe...30 OK
+[EstadisticaProm&Mej_a_csv]30 Escribe...30 OK
+[Estadistica_Todos.csv]30 Escribe...30 OK
+Seeds: time seed
+[Semillas_a_csv] Escribe... OK
+out/results_v3_30gen/grupo5/evolution3/job.3.BestIndividual.dot
+
+==============================================
+NOTA: Para generar las imagenes PNG, ejecuta:
+  convert_dots_to_png.bat
+==============================================
+Estadísticas de uso de CPLEX guardadas en: out/results_v3_30gen/grupo5/evolution3/job.3.CplexUsage.statistics.txt
+
+| ECJ
+| An evolutionary computation system (version 21)
+| By Sean Luke
+| Contributors: L. Panait, G. Balan, S. Paus, Z. Skolicki, R. Kicinger,
+|               E. Popovici, K. Sullivan, J. Harrison, J. Bassett, R. Hubley,
+|               A. Desai, A. Chircop, J. Compton, W. Haddon, S. Donnelly,
+|               B. Jamil, J. Zelibor, E. Kangas, F. Abidi, H. Mooers,
+|               J. O'Beirne, L. Manzoni, K. Talukder, and J. McDermott
+| URL: http://cs.gmu.edu/~eclab/projects/ecj/
+| Mail: ecj-help@cs.gmu.edu
+|       (better: join ECJ-INTEREST at URL above)
+| Date: May 1, 2013
+| Current Java: 11.0.33.1 / OpenJDK 64-Bit Server VM-11.0.33.1+1
+| Required Minimum Java: 1.5
+
+
+Threads:  breed/6 eval/6
+Seed: 20266239 20266240 20266241 20266242 20266243 20266244 
+Job: 4
+Setting up
+Processing GP Types
+Processing GP Node Constraints
+Processing GP Function Sets
+Processing GP Tree Constraints
+Usando directorio personalizado: out/results_v3_30gen/grupo5/evolution
+Obteniendo instancias de prueba...
+Carpeta de instancias: data/evolution (offset=0, max=8)
+-reading data\evolution\3C_20_50-02.txt
+Reading optimals
+3C_20_50-02.txt 10054.0
+-reading data\evolution\3C_20_50-03.txt
+Reading optimals
+3C_20_50-03.txt 8387.0
+-reading data\evolution\3C_20_66-01.txt
+Reading optimals
+3C_20_66-01.txt 14578.0
+-reading data\evolution\3C_20_66-02.txt
+Reading optimals
+3C_20_66-02.txt 10861.0
+-reading data\evolution\3C_20_66-03.txt
+Reading optimals
+3C_20_66-03.txt 8160.0
+-reading data\evolution\3C_20_80-01.txt
+Reading optimals
+3C_20_80-01.txt 12802.0
+-reading data\evolution\3C_20_80-02.txt
+Reading optimals
+3C_20_80-02.txt 10087.0
+-reading data\evolution\3C_20_80-03.txt
+Reading optimals
+3C_20_80-03.txt 8317.0
+-reading data\evolution\3C_40_66-01.txt
+Reading optimals
+3C_40_66-01.txt 25981.0
+-reading data\evolution\C101_20_08.txt
+Reading optimals
+C101_20_08.txt 279.0
+-reading data\evolution\CMT1y.txt
+Reading optimals
+CMT1y.txt 510.23
+-reading data\evolution\CON3-0.txt
+Reading optimals
+CON3-0.txt 667.46
+-reading data\evolution\CON3-3.txt
+Reading optimals
+CON3-3.txt 634.93
+-reading data\evolution\Mitra-1-01.txt
+Reading optimals
+Mitra-1-01.txt 210.0
+-reading data\evolution\Mitra-1-06.txt
+Reading optimals
+Mitra-1-06.txt 290.0
+-reading data\evolution\Mitra-1-16.txt
+Reading optimals
+Mitra-1-16.txt 290.0
+-reading data\evolution\Mitra-2-01.txt
+Reading optimals
+Mitra-2-01.txt 244.0
+-reading data\evolution\Mitra-2-06.txt
+Reading optimals
+Mitra-2-06.txt 461.0
+-reading data\evolution\Mitra-2-16.txt
+Reading optimals
+Mitra-2-16.txt 461.0
+-reading data\evolution\R101_20_02.txt
+Reading optimals
+R101_20_02.txt 329.0
+-reading data\evolution\R101_20_08.txt
+Reading optimals
+R101_20_08.txt 338.0
+-reading data\evolution\R121_15_120.txt
+Reading optimals
+R121_15_120.txt 542.2
+-reading data\evolution\R121_17_120.txt
+Reading optimals
+R121_17_120.txt 564.38
+-reading data\evolution\R121_17_80.txt
+Reading optimals
+R121_17_80.txt 726.06
+-reading data\evolution\R121_20_120.txt
+Reading optimals
+R121_20_120.txt 623.67
+-reading data\evolution\R141_15_80.txt
+Reading optimals
+R141_15_80.txt 750.06
+-reading data\evolution\R141_17_120.txt
+Reading optimals
+R141_17_120.txt 757.74
+-reading data\evolution\R141_17_80.txt
+Reading optimals
+R141_17_80.txt 791.1
+-reading data\evolution\R141_20_120.txt
+Reading optimals
+R141_20_120.txt 798.39
+-reading data\evolution\R161_15_120.txt
+Reading optimals
+R161_15_120.txt 1162.58
+-reading data\evolution\R161_17_120.txt
+Reading optimals
+R161_17_120.txt 1192.99
+-reading data\evolution\R161_17_80.txt
+Reading optimals
+R161_17_80.txt 1211.22
+-reading data\evolution\RC101_20_02.txt
+Reading optimals
+RC101_20_02.txt 428.0
+-reading data\evolution\RC101_20_08.txt
+Reading optimals
+RC101_20_08.txt 458.0
+-reading data\evolution\SCA3-2.txt
+Reading optimals
+SCA3-2.txt 731.89
+-reading data\evolution\SCA3-5.txt
+Reading optimals
+SCA3-5.txt 706.25
+Instancias seleccionadas: 8 de 36 leídas en data/evolution (offset 0)
+  - 3C_20_50-02.txt
+  - 3C_20_50-03.txt
+  - 3C_20_66-01.txt
+  - 3C_20_66-02.txt
+  - 3C_20_66-03.txt
+  - 3C_20_80-01.txt
+  - 3C_20_80-02.txt
+  - 3C_20_80-03.txt
+Lectura de los 8 archivo terminada con éxito!
+Actualizando estructuras variables y fijas......
+CplexTerminal: Porcentaje de baseline configurado = 100,0%
+El presupuesto se calculará por instancia como: baseline_instancia × 100,0%
+Hilos: evaluacion=6, CPLEX por llamada=2
+CplexUsageLogger inicializado: out/results_v3_30gen/grupo5/evolution4/
+MISProblem: Evolucionando...
+Initializing Generation 0
+Subpop 0 best fitness of generation Fitness: Standardized=0.05411415 Adjusted=0.9486639 Hits=1
+Generation 1
+Subpop 0 best fitness of generation Fitness: Standardized=0.047249325 Adjusted=0.95488244 Hits=0
+Generation 2
+Subpop 0 best fitness of generation Fitness: Standardized=0.030561967 Adjusted=0.9703444 Hits=1
+Generation 3
+Subpop 0 best fitness of generation Fitness: Standardized=0.016420962 Adjusted=0.98384434 Hits=1
+Generation 4
+Subpop 0 best fitness of generation Fitness: Standardized=0.009841287 Adjusted=0.9902546 Hits=2
+Generation 5
+Subpop 0 best fitness of generation Fitness: Standardized=0.009841287 Adjusted=0.9902546 Hits=2
+Generation 6
+Subpop 0 best fitness of generation Fitness: Standardized=0.0041600694 Adjusted=0.9958572 Hits=3
+Generation 7
+Subpop 0 best fitness of generation Fitness: Standardized=0.0041600694 Adjusted=0.9958572 Hits=3
+Generation 8
+Subpop 0 best fitness of generation Fitness: Standardized=0.0026307586 Adjusted=0.9973762 Hits=5
+Generation 9
+Subpop 0 best fitness of generation Fitness: Standardized=0.0026307586 Adjusted=0.9973762 Hits=5
+Generation 10
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 11
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 12
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 13
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 14
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 15
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 16
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 17
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 18
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 19
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 20
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 21
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 22
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 23
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 24
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 25
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 26
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 27
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 28
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Generation 29
+Subpop 0 best fitness of generation Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Subpop 0 best fitness of run: Fitness: Standardized=0.0010203732 Adjusted=0.9989806 Hits=7
+Evolution duration: 25906037 ms
+Duración: 431 minutos
+[BestFitness.csv]30 Escribe...30 OK
+[EstadisticaProm&Mej_a_csv]30 Escribe...30 OK
+[Estadistica_Todos.csv]30 Escribe...30 OK
+Seeds: time seed
+[Semillas_a_csv] Escribe... OK
+out/results_v3_30gen/grupo5/evolution4/job.4.BestIndividual.dot
+
+==============================================
+NOTA: Para generar las imagenes PNG, ejecuta:
+  convert_dots_to_png.bat
+==============================================
+Estadísticas de uso de CPLEX guardadas en: out/results_v3_30gen/grupo5/evolution4/job.4.CplexUsage.statistics.txt
