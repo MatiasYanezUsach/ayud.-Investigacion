@@ -121,8 +121,8 @@ r3 = node("exa", RX, 174, 290, 92, [(r"¿$\mathit{remaining} \leq 0$?", "n")], "
 r4 = node("exa", RX, 268, BW, 48,
           [(r"$\mathit{timeLimit} \leftarrow 0{,}4 \times \mathit{remaining}$", "n")])
 r1 = node("exa", RX, 402, BW, 170,
-          [("¿Instancia resuelta a", "n"), (r"optimalidad o $\mathit{sol}$ sin cambios", "n"),
-           ("desde la última llamada?", "n")], "diamond")
+          [(r"¿Instancia ya óptima,", "s"), (r"$\mathit{sol}$ aún sin modificar, o llamada", "s"),
+           ("anterior sin mejora ni", "s"), ("heurística posterior?", "s")], "diamond")
 r5 = node("exa", RX, 547, BW, 66,
           [(r"Si $\mathit{sol}$ es completa: warm start $\mathit{sol}$", "n"), ("(MIPStart, esfuerzo SolveMIP)", "s")])
 r6 = node("exa", RX, 639, BW, 66,

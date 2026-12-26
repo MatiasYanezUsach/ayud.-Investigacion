@@ -10,7 +10,10 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib
+matplotlib.use('Agg')
+import matplotlib.ticker as mticker
 matplotlib.rcParams['font.family'] = 'DejaVu Sans'
+COMA = mticker.FuncFormatter(lambda v, _: f'{v:.1f}'.replace('.', ','))
 
 BASE_DIR   = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # raiz del repo
 PRUEBA_DIR = os.path.join(BASE_DIR, "out", "prueba_poblacion")
@@ -95,18 +98,16 @@ def graficar(cplex_pct: int):
         plt.close()
         return None
 
-    titulo = f"Convergencia por Tamaño de Población — CPLEX {cplex_pct}%"
-    ax.set_title(titulo, fontsize=13)
     ax.set_xlabel("Generación", fontsize=11)
-    ax.set_ylabel("Fitness Estandarizado (menor = mejor)", fontsize=11)
+    ax.set_ylabel("BestERP (decimal)", fontsize=11)
+    ax.yaxis.set_major_formatter(COMA)
     ax.legend(fontsize=10)
     ax.grid(True, alpha=0.3)
-    ax.invert_yaxis()
+    ax.set_ylim(bottom=0)
 
     outfile = os.path.join(OUT_DIR, f"convergencia_poblacion_cplex{cplex_pct}.png")
     plt.tight_layout()
     plt.savefig(outfile, dpi=150)
-    plt.show()
     print(f"  Guardado: {outfile}")
     return outfile
 
@@ -130,19 +131,18 @@ def graficar_comparativo_4():
         if encontrados == 0:
             ax.text(0.5, 0.5, "Sin datos", ha="center", va="center",
                     transform=ax.transAxes, fontsize=12)
-        ax.set_title(f"CPLEX {cplex_pct}%", fontsize=12)
+        ax.set_title("$B_0$" if cplex_pct == 0 else "$B_{100}$", fontsize=12)
+        ax.yaxis.set_major_formatter(COMA)
+        ax.set_ylim(bottom=0)
         ax.set_xlabel("Generación", fontsize=10)
         ax.grid(True, alpha=0.3)
-        ax.invert_yaxis()
         ax.legend(fontsize=9)
 
-    axes[0].set_ylabel("Fitness Estandarizado (menor = mejor)", fontsize=10)
-    fig.suptitle("Convergencia por Tamaño de Población", fontsize=14, fontweight="bold")
+    axes[0].set_ylabel("BestERP (decimal)", fontsize=10)
 
     outfile = os.path.join(OUT_DIR, "convergencia_poblacion_comparativo.png")
     plt.tight_layout()
     plt.savefig(outfile, dpi=150)
-    plt.show()
     print(f"Guardado: {outfile}")
 
 
