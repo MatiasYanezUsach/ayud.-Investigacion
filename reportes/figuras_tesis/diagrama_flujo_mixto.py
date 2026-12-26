@@ -124,7 +124,7 @@ r1 = node("exa", RX, 402, BW, 170,
           [("¿Instancia resuelta a", "n"), (r"optimalidad o $\mathit{sol}$ sin cambios", "n"),
            ("desde la última llamada?", "n")], "diamond")
 r5 = node("exa", RX, 547, BW, 66,
-          [(r"Inicializar CPLEX con warm start $\mathit{sol}$", "n"), ("(MIPStart, esfuerzo SolveMIP)", "s")])
+          [(r"Si $\mathit{sol}$ es completa: warm start $\mathit{sol}$", "n"), ("(MIPStart, esfuerzo SolveMIP)", "s")])
 r6 = node("exa", RX, 639, BW, 66,
           [(r"$t_{\mathrm{used}} \leftarrow \mathrm{CPLEX}(i,\ \mathit{timeLimit},$", "n"),
            (r"máx. soluciones $= 2)$", "n")])
