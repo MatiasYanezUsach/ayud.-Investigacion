@@ -1,0 +1,8 @@
+Number of Subpopulations: i1|
+Subpopulation Number: i0|
+Number of Individuals: i1|
+Individual Number: i0|
+Evaluated: F
+Fitness: f1005501048|0.0072854124|i2|
+Tree 0:
+ (And (If_Then_Else (Equal (And NearestInsertion CplexTerminal) (And CplexTerminal NearestInsertion)) (While FarthestFirstNode FarthestNeighbor) CplexTerminal) (Equal (Equal (Or CplexTerminal FarthestInsertion) CplexTerminal) (Equal (Or CplexTerminal FarthestInsertion) (Or CplexTerminal FarthestInsertion))))

@@ -1,0 +1,8 @@
+Number of Subpopulations: i1|
+Subpopulation Number: i0|
+Number of Individuals: i1|
+Individual Number: i0|
+Evaluated: F
+Fitness: f978268104|7.9035433E-4|i6|
+Tree 0:
+ (If_Then (If_Then (If_Then (While NearestNeighbor NearestFirstNode) (Or CplexTerminal CplexTerminal)) (And (If_Then CplexTerminal CplexTerminal) (And CplexTerminal CplexTerminal))) (And (If_Then CplexTerminal CplexTerminal) (While CplexTerminal CplexTerminal)))

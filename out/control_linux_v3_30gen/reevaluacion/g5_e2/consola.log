@@ -1,0 +1,172 @@
+
+| ECJ
+| An evolutionary computation system (version 21)
+| By Sean Luke
+| Contributors: L. Panait, G. Balan, S. Paus, Z. Skolicki, R. Kicinger,
+|               E. Popovici, K. Sullivan, J. Harrison, J. Bassett, R. Hubley,
+|               A. Desai, A. Chircop, J. Compton, W. Haddon, S. Donnelly,
+|               B. Jamil, J. Zelibor, E. Kangas, F. Abidi, H. Mooers,
+|               J. O'Beirne, L. Manzoni, K. Talukder, and J. McDermott
+| URL: http://cs.gmu.edu/~eclab/projects/ecj/
+| Mail: ecj-help@cs.gmu.edu
+|       (better: join ECJ-INTEREST at URL above)
+| Date: May 1, 2013
+| Current Java: 17.0.21.1 / OpenJDK 64-Bit Server VM-17.0.21.1+2-1-24.04.1-Ubuntu
+| Required Minimum Java: 1.5
+
+
+Threads:  breed/1 eval/1
+Seed: 1 
+Job: 0
+Setting up
+Processing GP Types
+Processing GP Node Constraints
+Processing GP Function Sets
+Processing GP Tree Constraints
+Usando directorio personalizado: /tmp/claude-1000/s/449101146399/scratchpad/ablacion/out/con/g5_e2/evolution
+Obteniendo instancias de prueba...
+Carpeta de instancias: data/evolution (offset=0, max=8)
+-reading data/evolution/3C_20_50-02.txt
+Reading optimals
+3C_20_50-02.txt 10054.0
+-reading data/evolution/3C_20_50-03.txt
+Reading optimals
+3C_20_50-03.txt 8387.0
+-reading data/evolution/3C_20_66-01.txt
+Reading optimals
+3C_20_66-01.txt 14578.0
+-reading data/evolution/3C_20_66-02.txt
+Reading optimals
+3C_20_66-02.txt 10861.0
+-reading data/evolution/3C_20_66-03.txt
+Reading optimals
+3C_20_66-03.txt 8160.0
+-reading data/evolution/3C_20_80-01.txt
+Reading optimals
+3C_20_80-01.txt 12802.0
+-reading data/evolution/3C_20_80-02.txt
+Reading optimals
+3C_20_80-02.txt 10087.0
+-reading data/evolution/3C_20_80-03.txt
+Reading optimals
+3C_20_80-03.txt 8317.0
+-reading data/evolution/3C_40_66-01.txt
+Reading optimals
+3C_40_66-01.txt 25981.0
+-reading data/evolution/C101_20_08.txt
+Reading optimals
+C101_20_08.txt 279.0
+-reading data/evolution/CMT1y.txt
+Reading optimals
+CMT1y.txt 510.23
+-reading data/evolution/CON3-0.txt
+Reading optimals
+CON3-0.txt 667.46
+-reading data/evolution/CON3-3.txt
+Reading optimals
+CON3-3.txt 634.93
+-reading data/evolution/Mitra-1-01.txt
+Reading optimals
+Mitra-1-01.txt 210.0
+-reading data/evolution/Mitra-1-06.txt
+Reading optimals
+Mitra-1-06.txt 290.0
+-reading data/evolution/Mitra-1-16.txt
+Reading optimals
+Mitra-1-16.txt 290.0
+-reading data/evolution/Mitra-2-01.txt
+Reading optimals
+Mitra-2-01.txt 244.0
+-reading data/evolution/Mitra-2-06.txt
+Reading optimals
+Mitra-2-06.txt 461.0
+-reading data/evolution/Mitra-2-16.txt
+Reading optimals
+Mitra-2-16.txt 461.0
+-reading data/evolution/R101_20_02.txt
+Reading optimals
+R101_20_02.txt 329.0
+-reading data/evolution/R101_20_08.txt
+Reading optimals
+R101_20_08.txt 338.0
+-reading data/evolution/R121_15_120.txt
+Reading optimals
+R121_15_120.txt 542.2
+-reading data/evolution/R121_17_120.txt
+Reading optimals
+R121_17_120.txt 564.38
+-reading data/evolution/R121_17_80.txt
+Reading optimals
+R121_17_80.txt 726.06
+-reading data/evolution/R121_20_120.txt
+Reading optimals
+R121_20_120.txt 623.67
+-reading data/evolution/R141_15_80.txt
+Reading optimals
+R141_15_80.txt 750.06
+-reading data/evolution/R141_17_120.txt
+Reading optimals
+R141_17_120.txt 757.74
+-reading data/evolution/R141_17_80.txt
+Reading optimals
+R141_17_80.txt 791.1
+-reading data/evolution/R141_20_120.txt
+Reading optimals
+R141_20_120.txt 798.39
+-reading data/evolution/R161_15_120.txt
+Reading optimals
+R161_15_120.txt 1162.58
+-reading data/evolution/R161_17_120.txt
+Reading optimals
+R161_17_120.txt 1192.99
+-reading data/evolution/R161_17_80.txt
+Reading optimals
+R161_17_80.txt 1211.22
+-reading data/evolution/RC101_20_02.txt
+Reading optimals
+RC101_20_02.txt 428.0
+-reading data/evolution/RC101_20_08.txt
+Reading optimals
+RC101_20_08.txt 458.0
+-reading data/evolution/SCA3-2.txt
+Reading optimals
+SCA3-2.txt 731.89
+-reading data/evolution/SCA3-5.txt
+Reading optimals
+SCA3-5.txt 706.25
+Instancias seleccionadas: 8 de 36 leídas en data/evolution (offset 0)
+  - 3C_20_50-02.txt
+  - 3C_20_50-03.txt
+  - 3C_20_66-01.txt
+  - 3C_20_66-02.txt
+  - 3C_20_66-03.txt
+  - 3C_20_80-01.txt
+  - 3C_20_80-02.txt
+  - 3C_20_80-03.txt
+Lectura de los 8 archivo terminada con éxito!
+Actualizando estructuras variables y fijas......
+CplexTerminal: Porcentaje de baseline configurado = 100,0%
+El presupuesto se calculará por instancia como: baseline_instancia × 100,0%
+Hilos: evaluacion=1, CPLEX por llamada=2
+Baseline por instancia cargado: 8 instancias
+CplexUsageLogger inicializado: /tmp/claude-1000/s/449101146399/scratchpad/ablacion/out/con/g5_e2/evolution0/
+MISProblem: Evolucionando...
+Initializing Generation 0
+ONCE-ONLY WARNING:
+On reading subpopulation from text stream, some of the preexisting subpopulation's slots were null.  If you're starting an evolutionary run by reading an existing population from a file, this is expected -- ignore this message.
+Subpop 0 best fitness of generation Fitness: Standardized=2.4509805E-4 Adjusted=0.99975497 Hits=7
+Subpop 0 best fitness of run: Fitness: Standardized=2.4509805E-4 Adjusted=0.99975497 Hits=7
+Evolution duration: 455465 ms
+Duración: 7 minutos
+[BestFitness.csv]1 Escribe...1 OK
+[EstadisticaProm&Mej_a_csv]1 Escribe...1 OK
+[Estadistica_Todos.csv]1 Escribe...1 OK
+Seeds: time seed
+[Semillas_a_csv] Escribe... OK
+/tmp/claude-1000/s/449101146399/scratchpad/ablacion/out/con/g5_e2/evolution0/job.0.BestIndividual.dot
+
+==============================================
+NOTA: Para generar las imagenes PNG, ejecuta:
+  convert_dots_to_png.bat
+==============================================
+Estadísticas de uso de CPLEX guardadas en: /tmp/claude-1000/s/449101146399/scratchpad/ablacion/out/con/g5_e2/evolution0/job.0.CplexUsage.statistics.txt

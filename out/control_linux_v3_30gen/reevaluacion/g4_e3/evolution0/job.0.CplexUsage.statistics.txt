@@ -1,0 +1,21 @@
+================================================================
+ESTADISTICAS DE USO DE CPLEX
+Job: 0
+================================================================
+
+ESTADISTICAS GLOBALES:
+  Individuos evaluados:     1
+  Llamadas totales a CPLEX: 30
+  Tiempo total usado:       301201,549 ticks
+  Porcentaje configurado:   75,0% del baseline por instancia
+  NOTA: El presupuesto se calcula por instancia como: baseline_instancia × 75,0%
+  Promedio llamadas/indiv:  30,00
+  Promedio tiempo/indiv:    301201,549 ticks
+  Promedio tiempo/llamada:  10040,052 ticks
+
+ESTADISTICAS POR GENERACION:
+Gen        Individuos      Llamadas        Tiempo Total (s)     Prom. Tiempo/Indiv  
+--------------------------------------------------------------------------------
+0          1               30              301201,549           301201,549          
+
+================================================================
