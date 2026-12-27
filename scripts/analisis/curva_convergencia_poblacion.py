@@ -19,7 +19,7 @@ BASE_DIR   = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file
 PRUEBA_DIR = os.path.join(BASE_DIR, "out", "prueba_poblacion")
 OUT_DIR    = os.path.join(BASE_DIR, "reportes", "graficos", "convergencia")
 
-POBLACIONES = [100, 75, 50, 25, 20, 15, 10, 5, 1]
+POBLACIONES = [100, 75, 50, 25, 20, 15, 10, 5]  # tamaño 1: un solo punto, no forma curva
 COLORES_POP = {
     100: "#e41a1c",
     75:  "#ff7f00",
